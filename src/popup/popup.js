@@ -13,6 +13,7 @@ import {
 } from '../shared/protocol.js';
 import { followTheme, localize } from '../shared/page.js';
 import { getPausedTabIds, setTabPlaying } from './media.js';
+import { SILENCE_DB, nextMeterLevel } from '../shared/meter.js';
 import { UNITY_POSITION, positionToVolume, volumeToPosition } from '../shared/volume-scale.js';
 
 /**
@@ -252,13 +253,14 @@ function startLevelMeter(tabId, engaged) {
     ui.meter.append(segment);
     return segment;
   });
-  let shown = -Infinity;
+  let shown = SILENCE_DB;
   let busy = false;
 
   setInterval(async () => {
     if (busy) return;
     busy = true;
-    let peak = -Infinity;
+    /** @type {unknown} */
+    let peak = SILENCE_DB;
     let limiting = false;
     if (engaged()) {
       try {
@@ -268,7 +270,7 @@ function startLevelMeter(tabId, engaged) {
       }
     }
     busy = false;
-    shown = Math.max(peak, shown - METER_FALL_DB);
+    shown = nextMeterLevel(shown, peak, METER_FALL_DB);
     segments.forEach((segment, index) => {
       segment.toggleAttribute('data-lit', shown >= METER_FLOOR_DB + index * METER_STEP_DB);
     });

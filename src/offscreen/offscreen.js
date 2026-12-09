@@ -17,6 +17,7 @@ import { Msg, Target, listen, send, toSettings } from '../shared/protocol.js';
 import { balanceGains, createBalanceStage } from './balance.js';
 import { createBassBoost } from './bass-boost.js';
 import { createNightChain } from './night-mode.js';
+import { SILENCE_DB, amplitudeToDecibels } from '../shared/meter.js';
 
 /**
  * @typedef {import('../shared/protocol.js').Settings} Settings
@@ -332,11 +333,11 @@ const levelBuffer = new Float32Array(ANALYSER_SIZE);
  */
 function peakDecibels(tabId) {
   const channel = channels.get(tabId);
-  if (!channel) return -Infinity;
+  if (!channel) return SILENCE_DB;
   channel.analyser.getFloatTimeDomainData(levelBuffer);
   let peak = 0;
   for (const sample of levelBuffer) peak = Math.max(peak, Math.abs(sample));
-  return 20 * Math.log10(peak);
+  return amplitudeToDecibels(peak);
 }
 
 /** @param {number} tabId */

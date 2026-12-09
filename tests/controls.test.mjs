@@ -48,3 +48,18 @@ test('settings from an older version get bass boost off', () => {
   const older = { ...DEFAULT_SETTINGS, bass: undefined };
   assert.equal(toSettings(/** @type {any} */ (older)).bass, false);
 });
+
+test('silence reads as silence on the level meter, even after crossing JSON', async () => {
+  const { SILENCE_DB, amplitudeToDecibels, nextMeterLevel } =
+    await import('../src/shared/meter.js');
+  assert.equal(amplitudeToDecibels(0), SILENCE_DB);
+  assert.equal(amplitudeToDecibels(1), 0);
+  // What a message turns -Infinity or NaN into must not light the meter.
+  for (const reading of [null, undefined, NaN, -Infinity, 'x']) {
+    assert.equal(nextMeterLevel(-60, reading, 1.5), -61.5);
+  }
+  assert.equal(JSON.parse(JSON.stringify({ peak: amplitudeToDecibels(0) })).peak, SILENCE_DB);
+  // It rises at once and falls back gradually.
+  assert.equal(nextMeterLevel(-30, -6, 1.5), -6);
+  assert.equal(nextMeterLevel(-6, -30, 1.5), -7.5);
+});
