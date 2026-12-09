@@ -19,7 +19,7 @@
 **Each item needs**
 
 - **Package**: `dist/sotto-<version>.zip`.
-- **Store listing**: a description (ready-to-paste English and Turkish text is in [store-listing.md](store-listing.md)), at least one screenshot (1280×800 or 640×400), a 128×128 icon (the zip already has one), and a 440×280 small promo tile. `npm run store-assets` renders all of them into `store/images/`: three screenshots each in English and Turkish, plus the promo tile. Each screenshot is the real popup with demo data, so run the script again whenever the UI changes. Upload the Turkish screenshots to the Turkish listing.
+- **Store listing**: a description (ready-to-paste English and Turkish text is in [store-listing.md](store-listing.md)), at least one screenshot (1280×800 or 640×400), a 128×128 icon (the zip already has one), and a 440×280 small promo tile. `npm run store-assets` renders all of them into `store/images/`: four screenshots each in English and Turkish (the popup in a browser in dark and light theme, and the clipping versus limiter comparison), plus the small promo tile and the 1400×560 marquee tile. Each screenshot is the real popup with demo data, so run the script again whenever the UI changes. Upload the Turkish screenshots to the Turkish listing.
 - **Privacy tab**: fill it in with the text below.
 - **Distribution**: public, and all regions unless you want to restrict them.
 

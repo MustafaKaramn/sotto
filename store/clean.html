@@ -1,0 +1,139 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Sotto store screenshot: clean boost</title>
+    <link rel="stylesheet" href="/src/fonts/fonts.css" />
+    <link rel="stylesheet" href="/store/store.css" />
+    <style>
+      body {
+        display: grid;
+        grid-template-columns: 430px 1fr;
+        align-items: center;
+        gap: 60px;
+        padding: 0 88px;
+      }
+
+      .scopes {
+        display: grid;
+        gap: 22px;
+      }
+
+      /* Each waveform sits in a smoked-glass display, like the popup's. */
+      .scope {
+        position: relative;
+        padding: 18px 22px 14px;
+        border-radius: 16px;
+        background: radial-gradient(120% 140% at 30% 0%, #2a241d, #1b1713 60%);
+        box-shadow:
+          inset 0 3px 10px rgb(0 0 0 / 0.6),
+          0 1px 0 rgb(255 255 255 / 0.6);
+      }
+
+      .scope__label {
+        display: flex;
+        justify-content: space-between;
+        color: rgb(255 181 71 / 0.6);
+        font-size: 20px;
+      }
+
+      .scope__label b {
+        font-weight: 600;
+      }
+
+      .scope--clip .scope__label b {
+        color: #ff6b3d;
+        text-shadow: 0 0 8px rgb(255 107 61 / 0.6);
+      }
+
+      .scope--clean .scope__label b {
+        color: #ffb547;
+        text-shadow: 0 0 8px rgb(255 181 71 / 0.6);
+      }
+
+      svg {
+        display: block;
+        width: 100%;
+        height: 200px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="copy">
+      <div class="brand"><img src="/src/icons/icon-128.png" alt="" />Sotto</div>
+      <h1 id="headline"></h1>
+      <p id="body"></p>
+    </main>
+    <div class="scopes">
+      <div class="scope scope--clip">
+        <div class="scope__label"><span id="clip-label"></span><b id="clip-state"></b></div>
+        <svg id="clip" viewBox="0 0 600 200" preserveAspectRatio="none"></svg>
+      </div>
+      <div class="scope scope--clean">
+        <div class="scope__label"><span id="clean-label"></span><b id="clean-state"></b></div>
+        <svg id="clean" viewBox="0 0 600 200" preserveAspectRatio="none"></svg>
+      </div>
+    </div>
+
+    <script>
+      const COPY = {
+        en: {
+          headline: 'No crackle, even at 500%.',
+          body: 'Ordinary boosters cut off loud peaks, and you hear that as crackle. Sotto’s limiter turns them down a moment before they clip.',
+          clip: ['Ordinary boost, 400%', 'Clipping'],
+          clean: ['Sotto, 400%', 'Clean'],
+        },
+        tr: {
+          headline: '%500’de bile cızırtı yok.',
+          body: 'Sıradan yükselticiler yüksek tepeleri keser; bu da cızırtı olarak duyulur. Sotto’nun koruması onları kırpılmadan hemen önce kısar.',
+          clip: ['Sıradan yükseltme, %400', 'Kırpılıyor'],
+          clean: ['Sotto, %400', 'Temiz'],
+        },
+      };
+      const lang = new URLSearchParams(location.search).get('lang') ?? 'en';
+      const copy = COPY[lang];
+      document.documentElement.lang = lang;
+      document.getElementById('headline').textContent = copy.headline;
+      document.getElementById('body').textContent = copy.body;
+      [
+        document.getElementById('clip-label').textContent,
+        document.getElementById('clip-state').textContent,
+      ] = copy.clip;
+      [
+        document.getElementById('clean-label').textContent,
+        document.getElementById('clean-state').textContent,
+      ] = copy.clean;
+
+      // A speech-like test signal, boosted 4x: once hard-clipped, once limited.
+      const N = 900;
+      const signal = Array.from({ length: N }, (_, i) => {
+        const t = i / N;
+        const envelope = 0.18 + 0.2 * Math.max(0, Math.sin(t * Math.PI * 3.2)) ** 2;
+        return (
+          envelope *
+          (Math.sin(i * 0.09) + 0.45 * Math.sin(i * 0.23 + 1) + 0.25 * Math.sin(i * 0.51))
+        );
+      });
+      const boosted = signal.map((x) => x * 4 * 0.8);
+      const clipped = boosted.map((x) => Math.max(-0.92, Math.min(0.92, x)));
+      // Look-ahead gain: the lowest needed gain around each sample, smoothed.
+      const need = boosted.map((x) => Math.min(1, 0.88 / Math.max(Math.abs(x), 1e-6)));
+      const gain = need.map((_, i) => Math.min(...need.slice(Math.max(0, i - 60), i + 60)));
+      const limited = boosted.map((x, i) => x * gain[i]);
+
+      function draw(id, samples, color, ceiling) {
+        const svg = document.getElementById(id);
+        const y = (v) => 100 - v * 96;
+        const points = samples.map(
+          (v, i) => `${((i / (N - 1)) * 600).toFixed(1)},${y(v).toFixed(1)}`,
+        );
+        svg.innerHTML =
+          `<line x1="0" x2="600" y1="${y(ceiling)}" y2="${y(ceiling)}" stroke="rgb(255 181 71 / 0.25)" stroke-dasharray="4 6" vector-effect="non-scaling-stroke"/>` +
+          `<line x1="0" x2="600" y1="${y(-ceiling)}" y2="${y(-ceiling)}" stroke="rgb(255 181 71 / 0.25)" stroke-dasharray="4 6" vector-effect="non-scaling-stroke"/>` +
+          `<polyline points="${points.join(' ')}" fill="none" stroke="${color}" stroke-width="1.6" vector-effect="non-scaling-stroke" style="filter: drop-shadow(0 0 4px ${color})"/>`;
+      }
+      draw('clip', clipped, '#ff6b3d', 0.92);
+      draw('clean', limited, '#ffb547', 0.92);
+    </script>
+  </body>
+</html>
