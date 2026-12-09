@@ -1,12 +1,13 @@
 /**
- * Audio engine. Each controlled tab gets one small graph, and all of them meet
- * in a shared limiter on one AudioContext:
+ * Audio engine. Each controlled tab gets one small graph with its own limiter,
+ * and all of them meet in a master limiter on one AudioContext:
  *
- *   tab stream -> gain (volume) -> [bass] -> [night mode] -> mixer (stereo | mono) -> balance ─┐
- *   tab stream -> gain (volume) -> [bass] -> [night mode] -> mixer (stereo | mono) -> balance ─┴-> limiter -> speakers
+ *   tab stream -> gain (volume) -> [bass] -> [night mode] -> mixer (stereo | mono) -> balance -> limiter ─┐
+ *   tab stream -> gain (volume) -> [bass] -> [night mode] -> mixer (stereo | mono) -> balance -> limiter ─┴-> master -> speakers
  *
- * The limiter keeps boosted audio (and the sum of several tabs) from clipping;
- * below the ceiling it passes audio through untouched.
+ * A tab's limiter keeps its boosted audio from clipping without turning down
+ * the other tabs; the master limiter only catches their sum. Below the
+ * ceiling both pass audio through untouched.
  *
  * Capturing a tab silences its own output, so the graph must always reach the
  * speakers. Releasing a tab stops its tracks, which is what makes Chrome drop
@@ -33,6 +34,8 @@ import { createNightChain } from './night-mode.js';
  * @property {GainNode} mixer
  * @property {BalanceStage} balance
  * @property {AnalyserNode} analyser Taps the tab's output for the popup's level meter.
+ * @property {AudioWorkletNode} limiter This tab's own limiter.
+ * @property {boolean} limiting Whether this tab's limiter is holding it down.
  * @property {BiquadFilterNode | null} bass Created the first time bass boost is used.
  * @property {NightChain | null} night Created the first time night mode is used.
  * @property {{ bass: boolean, night: boolean }} wired Which optional stages are in the path.
@@ -58,8 +61,8 @@ const ANALYSER_SIZE = 1024;
 /** @type {Promise<Engine> | null} */
 let engine = null;
 
-/** Whether the limiter is currently holding the output down. */
-let limiting = false;
+/** Whether the master limiter is holding the sum of all tabs down. */
+let masterLimiting = false;
 
 /** The user's preference; the service worker keeps it and passes it on. */
 let limiterEnabled = true;
@@ -75,14 +78,14 @@ listen(Target.OFFSCREEN, async (message) => {
     case Msg.GET_STATE:
       return {
         tabs: [...channels].map(([tabId, channel]) => describe(tabId, channel)),
-        limiting,
+        limiting: isLimiting(),
       };
     case Msg.CAPTURE:
       setLimiterEnabled(message.limiterEnabled);
       await capture(message.tabId, message.streamId, message.settings, message.meta);
       return { ok: true };
     case Msg.GET_LEVEL:
-      return { peak: peakDecibels(message.tabId), limiting };
+      return { peak: peakDecibels(message.tabId), limiting: isLimiting(message.tabId) };
     case Msg.SET_LIMITER:
       setLimiterEnabled(message.enabled);
       return { ok: true };
@@ -105,28 +108,49 @@ function getEngine() {
 async function createEngine() {
   const context = new AudioContext({ latencyHint: 'interactive' });
   await context.audioWorklet.addModule('limiter-processor.js');
+  const limiter = createLimiter(context, (active) => (masterLimiting = active));
+  limiter.connect(context.destination);
+  return { context, limiter };
+}
+
+/**
+ * @param {BaseAudioContext} context
+ * @param {(limiting: boolean) => void} onChange
+ */
+function createLimiter(context, onChange) {
   const limiter = new AudioWorkletNode(context, 'sotto-limiter', {
     outputChannelCount: [2],
     channelCount: 2,
     channelCountMode: 'explicit',
   });
-  limiter.port.onmessage = (event) => (limiting = event.data.limiting);
+  limiter.port.onmessage = (event) => onChange(event.data.limiting);
   limiter.port.postMessage({ enabled: limiterEnabled });
-  limiter.connect(context.destination);
-  return { context, limiter };
+  return limiter;
+}
+
+/**
+ * Whether audio is being held down: one tab's, or, with no tab given, any.
+ * The master limiter counts for every tab, since it turns them all down.
+ * @param {number} [tabId]
+ */
+function isLimiting(tabId) {
+  if (!limiterEnabled) return false;
+  if (masterLimiting) return true;
+  if (tabId === undefined) return [...channels.values()].some((channel) => channel.limiting);
+  return channels.get(tabId)?.limiting ?? false;
 }
 
 /** @param {boolean} enabled */
 function setLimiterEnabled(enabled) {
   limiterEnabled = enabled;
-  if (!enabled) limiting = false;
+  for (const channel of channels.values()) channel.limiter.port.postMessage({ enabled });
   engine?.then(({ limiter }) => limiter.port.postMessage({ enabled }));
 }
 
 async function closeEngine() {
   const closing = engine;
   engine = null;
-  limiting = false;
+  masterLimiting = false;
   if (closing) await (await closing).context.close();
 }
 
@@ -150,16 +174,21 @@ async function capture(tabId, streamId, settings, meta) {
     const audio = { mandatory: { chromeMediaSource: 'tab', chromeMediaSourceId: streamId } };
     stream = await navigator.mediaDevices.getUserMedia({ audio, video: false });
 
-    const { context, limiter } = await getEngine();
+    const { context, limiter: master } = await getEngine();
     const source = context.createMediaStreamSource(stream);
     const gain = context.createGain();
     const mixer = context.createGain();
     const balance = createBalanceStage(context);
     const analyser = new AnalyserNode(context, { fftSize: ANALYSER_SIZE });
+    const limiter = createLimiter(context, (active) => {
+      const current = channels.get(tabId);
+      if (current) current.limiting = active;
+    });
     source.connect(gain);
     mixer.connect(balance.input);
     balance.output.connect(limiter);
     balance.output.connect(analyser);
+    limiter.connect(master);
     /** @type {Channel} */
     const channel = {
       stream,
@@ -168,6 +197,8 @@ async function capture(tabId, streamId, settings, meta) {
       mixer,
       balance,
       analyser,
+      limiter,
+      limiting: false,
       bass: null,
       night: null,
       wired: { bass: false, night: false },
@@ -208,7 +239,7 @@ function apply(tabId, settings) {
   channel.gain.gain.setTargetAtTime(settings.volume / 100, currentTime, SMOOTHING_SECONDS);
 
   // Mono: force one channel with "speakers" downmix, i.e. (L + R) / 2. The
-  // limiter's input upmixes it back to stereo, so both ears hear everything.
+  // tab's limiter input upmixes it back to stereo, so both ears hear everything.
   channel.mixer.channelCount = settings.mono ? 1 : 2;
   channel.mixer.channelCountMode = settings.mono ? 'explicit' : 'max';
 
@@ -283,6 +314,8 @@ function release(tabId) {
   channel.mixer.disconnect();
   for (const node of channel.balance.nodes) node.disconnect();
   channel.analyser.disconnect();
+  channel.limiter.disconnect();
+  channel.limiter.port.close();
   for (const track of channel.stream.getTracks()) track.stop();
 
   if (channels.size === 0 && pendingCaptures === 0) void closeEngine();
