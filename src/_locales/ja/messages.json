@@ -1,0 +1,239 @@
+{
+  "extName": {
+    "message": "Sotto – 音量ブースター＆タブごとの音量調整"
+  },
+  "extDescription": {
+    "message": "どのタブの音量も音割れせずに最大500%まで上げられます。低音ブースト、ナイトモード、モノラル、左右バランスも搭載。"
+  },
+  "actionTitle": {
+    "message": "Sotto：タブの音量"
+  },
+  "volume": {
+    "message": "音量"
+  },
+  "limiter": {
+    "message": "リミッター"
+  },
+  "limiterHintOn": {
+    "message": "リミッターオン：ブーストした音の音割れを防ぎます。点灯中はさらに上げても大きくならず、音が圧縮されます。クリックでオフ。"
+  },
+  "limiterHintOff": {
+    "message": "リミッターオフ：ブーストした音の大きな部分が、すべてのタブで音割れします。クリックで再びオン。"
+  },
+  "statusIdle": {
+    "message": "オフ"
+  },
+  "statusActive": {
+    "message": "動作中"
+  },
+  "mono": {
+    "message": "モノラル"
+  },
+  "monoHint": {
+    "message": "モノラル音声：左右のチャンネルを両耳で再生します（片側からしか聞こえない音を解消）"
+  },
+  "night": {
+    "message": "ナイト"
+  },
+  "nightHint": {
+    "message": "ナイトモード：大きな効果音を抑え、セリフを聞き取りやすくします"
+  },
+  "balance": {
+    "message": "バランス"
+  },
+  "balanceHint": {
+    "message": "左右バランス。ダブルクリックで中央に戻ります。"
+  },
+  "left": {
+    "message": "左"
+  },
+  "right": {
+    "message": "右"
+  },
+  "balanceCenter": {
+    "message": "中央"
+  },
+  "reset": {
+    "message": "リセット"
+  },
+  "resetHint": {
+    "message": "初期設定に戻す：100%、ステレオ、ナイトモードと低音ブーストはオフ、バランスは中央"
+  },
+  "release": {
+    "message": "オフにする"
+  },
+  "releaseHint": {
+    "message": "このタブで Sotto をオフにします。音は元の状態にそのまま戻ります。"
+  },
+  "otherTabs": {
+    "message": "ほかの使用中のタブ"
+  },
+  "goToTab": {
+    "message": "タブに移動"
+  },
+  "releaseTab": {
+    "message": "このタブでオフにする"
+  },
+  "noticeRestricted": {
+    "message": "このページでは、ブラウザが音声の操作を許可していません。"
+  },
+  "noticeFailed": {
+    "message": "このタブを操作できませんでした。ページを再読み込みしてもう一度お試しください。"
+  },
+  "shortcuts": {
+    "message": "キーボードショートカット"
+  },
+  "commandVolumeUp": {
+    "message": "音量を上げる"
+  },
+  "commandVolumeDown": {
+    "message": "音量を下げる"
+  },
+  "commandMono": {
+    "message": "モノラルのオン／オフ"
+  },
+  "commandReset": {
+    "message": "初期設定に戻す"
+  },
+  "commandRelease": {
+    "message": "現在のタブでオフにする"
+  },
+  "commandNight": {
+    "message": "ナイトモードのオン／オフ"
+  },
+  "bass": {
+    "message": "低音"
+  },
+  "bassHint": {
+    "message": "低音ブースト：ノートパソコンのスピーカーや小型イヤホンで低音を補います"
+  },
+  "presets": {
+    "message": "音量のクイック設定"
+  },
+  "audibleTabs": {
+    "message": "音声を再生中"
+  },
+  "muteTab": {
+    "message": "このタブをミュート"
+  },
+  "unmuteTab": {
+    "message": "このタブのミュートを解除"
+  },
+  "ratingQuestion": {
+    "message": "Sotto は役に立っていますか？"
+  },
+  "ratingYes": {
+    "message": "はい、評価する"
+  },
+  "ratingNo": {
+    "message": "あまり"
+  },
+  "ratingDismiss": {
+    "message": "今後表示しない"
+  },
+  "noticeBusy": {
+    "message": "別の拡張機能がすでにこのタブの音声を使っています。そちらをオフにしてから、もう一度お試しください。"
+  },
+  "commandBass": {
+    "message": "低音ブーストのオン／オフ"
+  },
+  "welcomeTitle": {
+    "message": "Sotto の準備ができました"
+  },
+  "welcomeLead": {
+    "message": "ほかのタブはそのままに、どのタブの音量も上げ下げしたり消したりできます。30 秒でわかる使い方です。"
+  },
+  "welcomePinTitle": {
+    "message": "ツールバーに固定する"
+  },
+  "welcomePinBody": {
+    "message": "ブラウザ右上のパズルピースのアイコンをクリックし、Sotto の横のピンをクリックします。以降はワンクリックで開けます。"
+  },
+  "welcomeTryTitle": {
+    "message": "音が出ているタブで開く"
+  },
+  "welcomeTryBody": {
+    "message": "操作するまで何も変わりません。スライダーの左半分が 0〜100%、右半分は最大 500% までブーストし、リミッターが音をクリアに保ちます。"
+  },
+  "welcomeIndicatorTitle": {
+    "message": "「このタブを共有中」アイコンについて"
+  },
+  "welcomeIndicatorBody": {
+    "message": "拡張機能がタブの音声を処理しているあいだ、Chrome はこのアイコンを表示します。録音や送信は一切ありません。Sotto の電源ボタンを押すとアイコンは消えます。"
+  },
+  "welcomeFullscreenTitle": {
+    "message": "動画が完全な全画面にならないとき"
+  },
+  "welcomeFullscreenBody": {
+    "message": "タブの音声を処理しているあいだ、一部のサイトでは全画面の動画がブラウザのウィンドウ内に収まります。F11（Mac では Ctrl+Cmd+F）で画面全体に表示できます。"
+  },
+  "welcomeShortcutsTitle": {
+    "message": "キーボードショートカット"
+  },
+  "welcomeShortcutsBody": {
+    "message": "ポップアップを開かなくても、Alt+Shift+↑/↓ で音量を変更、Alt+Shift+M でモノラルを切り替え、Alt+Shift+0 でタブの Sotto をオフにできます。"
+  },
+  "welcomeOpenShortcuts": {
+    "message": "ショートカットを変更"
+  },
+  "welcomePrivacy": {
+    "message": "データ収集なし、通信なし、オープンソース。"
+  },
+  "idleHint": {
+    "message": "このタブでは Sotto はオフです。スライダーを動かすと始まります。"
+  },
+  "settingsTitle": {
+    "message": "設定"
+  },
+  "themeTitle": {
+    "message": "外観"
+  },
+  "themeBody": {
+    "message": "「システム」はブラウザのライト／ダークモードに合わせます。"
+  },
+  "themeSystem": {
+    "message": "システム"
+  },
+  "themeLight": {
+    "message": "ライト"
+  },
+  "themeDark": {
+    "message": "ダーク"
+  },
+  "stepTitle": {
+    "message": "ショートカットの変化量"
+  },
+  "stepBody": {
+    "message": "音量を上げる／下げるショートカットを 1 回押したときに変わる音量です。"
+  },
+  "limiterBody": {
+    "message": "すべてのタブで、ブーストした音の音割れを防ぎます。未処理の信号が必要な場合のみオフにしてください。"
+  },
+  "settingOn": {
+    "message": "オン"
+  },
+  "settingOff": {
+    "message": "オフ"
+  },
+  "settingSaved": {
+    "message": "保存しました"
+  },
+  "linksTitle": {
+    "message": "ヘルプと情報"
+  },
+  "linkWelcome": {
+    "message": "はじめに"
+  },
+  "linkRate": {
+    "message": "Sotto を評価"
+  },
+  "linkFeedback": {
+    "message": "問題を報告"
+  },
+  "linkPrivacy": {
+    "message": "プライバシーポリシー"
+  },
+  "linkSource": {
+    "message": "ソースコード"
+  }
+}

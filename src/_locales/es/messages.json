@@ -1,0 +1,239 @@
+{
+  "extName": {
+    "message": "Sotto – Amplificador de volumen y control de volumen por pestaña"
+  },
+  "extDescription": {
+    "message": "Sube el volumen de cualquier pestaña hasta un 500 % sin distorsión. Además: refuerzo de graves, modo noche, mono y balance."
+  },
+  "actionTitle": {
+    "message": "Sotto: volumen de la pestaña"
+  },
+  "volume": {
+    "message": "Volumen"
+  },
+  "limiter": {
+    "message": "Limitador"
+  },
+  "limiterHintOn": {
+    "message": "Limitador activado: evita que el sonido amplificado se distorsione. Mientras está encendido, subir más comprime el sonido en lugar de hacerlo más fuerte. Haz clic para desactivarlo."
+  },
+  "limiterHintOff": {
+    "message": "Limitador desactivado: las partes fuertes del sonido amplificado se saturarán y crepitarán, en todas las pestañas. Haz clic para volver a activarlo."
+  },
+  "statusIdle": {
+    "message": "Apagado"
+  },
+  "statusActive": {
+    "message": "Activo"
+  },
+  "mono": {
+    "message": "Mono"
+  },
+  "monoHint": {
+    "message": "Audio mono: reproduce ambos canales en los dos oídos (soluciona el sonido que se oye solo por un lado)"
+  },
+  "night": {
+    "message": "Noche"
+  },
+  "nightHint": {
+    "message": "Modo noche: suaviza los efectos fuertes y realza los diálogos"
+  },
+  "balance": {
+    "message": "Balance"
+  },
+  "balanceHint": {
+    "message": "Balance izquierda/derecha. Doble clic para centrar."
+  },
+  "left": {
+    "message": "I"
+  },
+  "right": {
+    "message": "D"
+  },
+  "balanceCenter": {
+    "message": "Centro"
+  },
+  "reset": {
+    "message": "Restablecer"
+  },
+  "resetHint": {
+    "message": "Volver a los valores predeterminados: 100 %, estéreo, modo noche y graves desactivados, balance centrado"
+  },
+  "release": {
+    "message": "Apagar"
+  },
+  "releaseHint": {
+    "message": "Apaga Sotto en esta pestaña. Su sonido vuelve a estar exactamente como antes."
+  },
+  "otherTabs": {
+    "message": "Otras pestañas activas"
+  },
+  "goToTab": {
+    "message": "Ir a la pestaña"
+  },
+  "releaseTab": {
+    "message": "Apagar en esta pestaña"
+  },
+  "noticeRestricted": {
+    "message": "El navegador no permite controlar el audio en esta página."
+  },
+  "noticeFailed": {
+    "message": "No se pudo controlar esta pestaña. Recarga la página e inténtalo de nuevo."
+  },
+  "shortcuts": {
+    "message": "Atajos de teclado"
+  },
+  "commandVolumeUp": {
+    "message": "Subir volumen"
+  },
+  "commandVolumeDown": {
+    "message": "Bajar volumen"
+  },
+  "commandMono": {
+    "message": "Activar o desactivar mono"
+  },
+  "commandReset": {
+    "message": "Restablecer valores predeterminados"
+  },
+  "commandRelease": {
+    "message": "Apagar en la pestaña actual"
+  },
+  "commandNight": {
+    "message": "Activar o desactivar modo noche"
+  },
+  "bass": {
+    "message": "Graves"
+  },
+  "bassHint": {
+    "message": "Refuerzo de graves: realza los tonos bajos en altavoces de portátil y auriculares pequeños"
+  },
+  "presets": {
+    "message": "Niveles de volumen rápidos"
+  },
+  "audibleTabs": {
+    "message": "Reproduciendo sonido"
+  },
+  "muteTab": {
+    "message": "Silenciar esta pestaña"
+  },
+  "unmuteTab": {
+    "message": "Activar el sonido de esta pestaña"
+  },
+  "ratingQuestion": {
+    "message": "¿Te resulta útil Sotto?"
+  },
+  "ratingYes": {
+    "message": "Sí, valorar"
+  },
+  "ratingNo": {
+    "message": "No mucho"
+  },
+  "ratingDismiss": {
+    "message": "No volver a preguntar"
+  },
+  "noticeBusy": {
+    "message": "Otra extensión ya está usando el sonido de esta pestaña. Desactívala allí y vuelve a intentarlo."
+  },
+  "commandBass": {
+    "message": "Activar o desactivar refuerzo de graves"
+  },
+  "welcomeTitle": {
+    "message": "Sotto está listo"
+  },
+  "welcomeLead": {
+    "message": "Sube, baja o apaga el sonido de cualquier pestaña sin tocar las demás. Esto es lo que necesitas saber en 30 segundos."
+  },
+  "welcomePinTitle": {
+    "message": "Fíjalo en la barra de herramientas"
+  },
+  "welcomePinBody": {
+    "message": "Haz clic en el icono de la pieza de puzle, arriba a la derecha del navegador, y luego en la chincheta junto a Sotto. A partir de ahí, lo tendrás a un clic."
+  },
+  "welcomeTryTitle": {
+    "message": "Ábrelo en una pestaña con sonido"
+  },
+  "welcomeTryBody": {
+    "message": "Nada cambia hasta que muevas un control. La mitad izquierda del control deslizante va del 0 al 100 %, la mitad derecha amplifica hasta el 500 % y el limitador mantiene el sonido limpio."
+  },
+  "welcomeIndicatorTitle": {
+    "message": "Sobre el icono de «compartiendo esta pestaña»"
+  },
+  "welcomeIndicatorBody": {
+    "message": "Chrome lo muestra siempre que una extensión procesa el sonido de una pestaña. No se graba ni se envía nada. Pulsa el botón de encendido de Sotto y el icono desaparece."
+  },
+  "welcomeFullscreenTitle": {
+    "message": "Si un vídeo no ocupa toda la pantalla"
+  },
+  "welcomeFullscreenBody": {
+    "message": "Mientras se procesa el sonido de una pestaña, algunos sitios mantienen el vídeo a pantalla completa dentro de la ventana del navegador. Pulsa F11 (o Ctrl+Cmd+F en Mac) para llenar la pantalla."
+  },
+  "welcomeShortcutsTitle": {
+    "message": "Atajos de teclado"
+  },
+  "welcomeShortcutsBody": {
+    "message": "Alt+Mayús+Arriba/Abajo cambia el volumen, Alt+Mayús+M activa el mono y Alt+Mayús+0 apaga Sotto en la pestaña, sin abrir la ventana emergente."
+  },
+  "welcomeOpenShortcuts": {
+    "message": "Cambiar atajos"
+  },
+  "welcomePrivacy": {
+    "message": "Sin recopilación de datos, sin conexiones a internet, código abierto."
+  },
+  "idleHint": {
+    "message": "Sotto está apagado en esta pestaña. Mueve el control deslizante para empezar."
+  },
+  "settingsTitle": {
+    "message": "Ajustes"
+  },
+  "themeTitle": {
+    "message": "Apariencia"
+  },
+  "themeBody": {
+    "message": "Sistema sigue el modo claro u oscuro de tu navegador."
+  },
+  "themeSystem": {
+    "message": "Sistema"
+  },
+  "themeLight": {
+    "message": "Claro"
+  },
+  "themeDark": {
+    "message": "Oscuro"
+  },
+  "stepTitle": {
+    "message": "Paso de los atajos"
+  },
+  "stepBody": {
+    "message": "Cuánto cambia el volumen cada vez que pulsas los atajos de subir y bajar volumen."
+  },
+  "limiterBody": {
+    "message": "Evita que el sonido amplificado se distorsione, en todas las pestañas. Desactívalo solo si quieres la señal sin procesar."
+  },
+  "settingOn": {
+    "message": "Activado"
+  },
+  "settingOff": {
+    "message": "Desactivado"
+  },
+  "settingSaved": {
+    "message": "Guardado"
+  },
+  "linksTitle": {
+    "message": "Ayuda e información"
+  },
+  "linkWelcome": {
+    "message": "Primeros pasos"
+  },
+  "linkRate": {
+    "message": "Valorar Sotto"
+  },
+  "linkFeedback": {
+    "message": "Informar de un problema"
+  },
+  "linkPrivacy": {
+    "message": "Política de privacidad"
+  },
+  "linkSource": {
+    "message": "Código fuente"
+  }
+}

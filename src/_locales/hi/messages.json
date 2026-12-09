@@ -1,0 +1,239 @@
+{
+  "extName": {
+    "message": "Sotto – वॉल्यूम बूस्टर और टैब वॉल्यूम कंट्रोल"
+  },
+  "extDescription": {
+    "message": "किसी भी टैब की आवाज़ बिना बिगड़े 500% तक बढ़ाएँ। साथ में बेस बूस्ट, नाइट मोड, मोनो और बैलेंस।"
+  },
+  "actionTitle": {
+    "message": "Sotto: टैब का वॉल्यूम"
+  },
+  "volume": {
+    "message": "वॉल्यूम"
+  },
+  "limiter": {
+    "message": "लिमिटर"
+  },
+  "limiterHintOn": {
+    "message": "लिमिटर चालू: बढ़ाई गई आवाज़ को फटने से बचाता है। जब तक यह जल रहा है, और बढ़ाने पर आवाज़ तेज़ होने के बजाय दब जाती है। बंद करने के लिए क्लिक करें।"
+  },
+  "limiterHintOff": {
+    "message": "लिमिटर बंद: बढ़ाई गई आवाज़ के तेज़ हिस्से हर टैब में फटेंगे और चरचराएँगे। फिर से चालू करने के लिए क्लिक करें।"
+  },
+  "statusIdle": {
+    "message": "बंद"
+  },
+  "statusActive": {
+    "message": "चालू"
+  },
+  "mono": {
+    "message": "मोनो"
+  },
+  "monoHint": {
+    "message": "मोनो ऑडियो: दोनों चैनल दोनों कानों में (एक तरफ़ से आने वाली आवाज़ ठीक करता है)"
+  },
+  "night": {
+    "message": "नाइट"
+  },
+  "nightHint": {
+    "message": "नाइट मोड: तेज़ धमाकों को नरम करता है और बातचीत को साफ़ सुनाता है"
+  },
+  "balance": {
+    "message": "बैलेंस"
+  },
+  "balanceHint": {
+    "message": "बाएँ/दाएँ बैलेंस। बीच में लाने के लिए डबल-क्लिक करें।"
+  },
+  "left": {
+    "message": "बा"
+  },
+  "right": {
+    "message": "दा"
+  },
+  "balanceCenter": {
+    "message": "बीच"
+  },
+  "reset": {
+    "message": "रीसेट"
+  },
+  "resetHint": {
+    "message": "डिफ़ॉल्ट पर वापस: 100%, स्टीरियो, नाइट मोड और बेस बूस्ट बंद, बैलेंस बीच में"
+  },
+  "release": {
+    "message": "बंद करें"
+  },
+  "releaseHint": {
+    "message": "इस टैब के लिए Sotto बंद करें। इसकी आवाज़ बिल्कुल पहले जैसी हो जाएगी।"
+  },
+  "otherTabs": {
+    "message": "दूसरे चालू टैब"
+  },
+  "goToTab": {
+    "message": "टैब पर जाएँ"
+  },
+  "releaseTab": {
+    "message": "इस टैब के लिए बंद करें"
+  },
+  "noticeRestricted": {
+    "message": "ब्राउज़र इस पेज पर आवाज़ कंट्रोल करने की अनुमति नहीं देता।"
+  },
+  "noticeFailed": {
+    "message": "इस टैब को कंट्रोल नहीं किया जा सका। पेज रीलोड करके फिर से कोशिश करें।"
+  },
+  "shortcuts": {
+    "message": "कीबोर्ड शॉर्टकट"
+  },
+  "commandVolumeUp": {
+    "message": "वॉल्यूम बढ़ाएँ"
+  },
+  "commandVolumeDown": {
+    "message": "वॉल्यूम घटाएँ"
+  },
+  "commandMono": {
+    "message": "मोनो चालू/बंद"
+  },
+  "commandReset": {
+    "message": "डिफ़ॉल्ट पर रीसेट करें"
+  },
+  "commandRelease": {
+    "message": "मौजूदा टैब के लिए बंद करें"
+  },
+  "commandNight": {
+    "message": "नाइट मोड चालू/बंद"
+  },
+  "bass": {
+    "message": "बेस"
+  },
+  "bassHint": {
+    "message": "बेस बूस्ट: लैपटॉप स्पीकर और छोटे हेडफ़ोन के लिए धीमी आवाज़ें (लो एंड) उभारता है"
+  },
+  "presets": {
+    "message": "झटपट वॉल्यूम लेवल"
+  },
+  "audibleTabs": {
+    "message": "आवाज़ चला रहे टैब"
+  },
+  "muteTab": {
+    "message": "इस टैब को म्यूट करें"
+  },
+  "unmuteTab": {
+    "message": "इस टैब को अनम्यूट करें"
+  },
+  "ratingQuestion": {
+    "message": "क्या Sotto आपके काम का है?"
+  },
+  "ratingYes": {
+    "message": "हाँ, रेटिंग दें"
+  },
+  "ratingNo": {
+    "message": "ज़्यादा नहीं"
+  },
+  "ratingDismiss": {
+    "message": "दोबारा न पूछें"
+  },
+  "noticeBusy": {
+    "message": "कोई दूसरा एक्सटेंशन पहले से इस टैब की आवाज़ इस्तेमाल कर रहा है। उसे वहाँ बंद करें, फिर कोशिश करें।"
+  },
+  "commandBass": {
+    "message": "बेस बूस्ट चालू/बंद"
+  },
+  "welcomeTitle": {
+    "message": "Sotto तैयार है"
+  },
+  "welcomeLead": {
+    "message": "किसी भी टैब की आवाज़ बढ़ाएँ, घटाएँ या बंद करें, दूसरे टैब को छुए बिना। 30 सेकंड में ज़रूरी बातें।"
+  },
+  "welcomePinTitle": {
+    "message": "टूलबार पर पिन करें"
+  },
+  "welcomePinBody": {
+    "message": "ब्राउज़र के ऊपर दाईं ओर पज़ल वाले आइकन पर क्लिक करें, फिर Sotto के पास पिन पर। इसके बाद यह बस एक क्लिक दूर रहेगा।"
+  },
+  "welcomeTryTitle": {
+    "message": "आवाज़ वाले टैब पर खोलें"
+  },
+  "welcomeTryBody": {
+    "message": "जब तक आप कोई कंट्रोल नहीं हिलाते, कुछ नहीं बदलता। स्लाइडर का बायाँ आधा हिस्सा 0–100% है, दायाँ आधा 500% तक बढ़ाता है, और लिमिटर आवाज़ साफ़ रखता है।"
+  },
+  "welcomeIndicatorTitle": {
+    "message": "\"यह टैब शेयर हो रहा है\" आइकन के बारे में"
+  },
+  "welcomeIndicatorBody": {
+    "message": "जब भी कोई एक्सटेंशन किसी टैब की आवाज़ प्रोसेस करता है, Chrome यह आइकन दिखाता है। कुछ भी रिकॉर्ड या कहीं भेजा नहीं जाता। Sotto में पावर बटन दबाएँ, आइकन हट जाएगा।"
+  },
+  "welcomeFullscreenTitle": {
+    "message": "अगर वीडियो पूरी स्क्रीन पर न खुले"
+  },
+  "welcomeFullscreenBody": {
+    "message": "जब किसी टैब की आवाज़ प्रोसेस हो रही होती है, कुछ साइटें फ़ुल-स्क्रीन वीडियो को ब्राउज़र विंडो के अंदर ही रखती हैं। पूरी स्क्रीन भरने के लिए F11 (Mac पर Ctrl+Cmd+F) दबाएँ।"
+  },
+  "welcomeShortcutsTitle": {
+    "message": "कीबोर्ड शॉर्टकट"
+  },
+  "welcomeShortcutsBody": {
+    "message": "Alt+Shift+Up/Down से वॉल्यूम बदलता है, Alt+Shift+M से मोनो चालू होता है और Alt+Shift+0 से टैब के लिए Sotto बंद होता है, पॉप-अप खोले बिना।"
+  },
+  "welcomeOpenShortcuts": {
+    "message": "शॉर्टकट बदलें"
+  },
+  "welcomePrivacy": {
+    "message": "कोई डेटा इकट्ठा नहीं, कोई नेटवर्क रिक्वेस्ट नहीं, ओपन सोर्स।"
+  },
+  "idleHint": {
+    "message": "इस टैब के लिए Sotto बंद है। शुरू करने के लिए स्लाइडर हिलाएँ।"
+  },
+  "settingsTitle": {
+    "message": "सेटिंग"
+  },
+  "themeTitle": {
+    "message": "रंग-रूप"
+  },
+  "themeBody": {
+    "message": "सिस्टम आपके ब्राउज़र के लाइट या डार्क मोड को अपनाता है।"
+  },
+  "themeSystem": {
+    "message": "सिस्टम"
+  },
+  "themeLight": {
+    "message": "लाइट"
+  },
+  "themeDark": {
+    "message": "डार्क"
+  },
+  "stepTitle": {
+    "message": "शॉर्टकट का कदम"
+  },
+  "stepBody": {
+    "message": "वॉल्यूम बढ़ाने और घटाने वाले शॉर्टकट को हर बार दबाने पर वॉल्यूम कितना बदले।"
+  },
+  "limiterBody": {
+    "message": "बढ़ाई गई आवाज़ को हर टैब में फटने से बचाता है। इसे तभी बंद करें जब आपको बिना प्रोसेस किया सिग्नल चाहिए।"
+  },
+  "settingOn": {
+    "message": "चालू"
+  },
+  "settingOff": {
+    "message": "बंद"
+  },
+  "settingSaved": {
+    "message": "सेव हो गया"
+  },
+  "linksTitle": {
+    "message": "मदद और जानकारी"
+  },
+  "linkWelcome": {
+    "message": "शुरुआत करें"
+  },
+  "linkRate": {
+    "message": "Sotto को रेटिंग दें"
+  },
+  "linkFeedback": {
+    "message": "समस्या बताएँ"
+  },
+  "linkPrivacy": {
+    "message": "निजता नीति"
+  },
+  "linkSource": {
+    "message": "सोर्स कोड"
+  }
+}

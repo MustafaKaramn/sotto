@@ -1,0 +1,239 @@
+{
+  "extName": {
+    "message": "Sotto – Lautstärke-Booster und Lautstärkeregler pro Tab"
+  },
+  "extDescription": {
+    "message": "Lautstärke jedes Tabs auf bis zu 500 % erhöhen, ohne Verzerrung. Dazu Bass-Boost, Nachtmodus, Mono und Balance."
+  },
+  "actionTitle": {
+    "message": "Sotto: Tab-Lautstärke"
+  },
+  "volume": {
+    "message": "Lautstärke"
+  },
+  "limiter": {
+    "message": "Limiter"
+  },
+  "limiterHintOn": {
+    "message": "Limiter an: verhindert, dass verstärkter Ton verzerrt. Solange er leuchtet, wird der Ton beim weiteren Aufdrehen komprimiert statt lauter. Zum Ausschalten klicken."
+  },
+  "limiterHintOff": {
+    "message": "Limiter aus: Laute Stellen im verstärkten Ton übersteuern und knistern, in jedem Tab. Zum Einschalten klicken."
+  },
+  "statusIdle": {
+    "message": "Aus"
+  },
+  "statusActive": {
+    "message": "Aktiv"
+  },
+  "mono": {
+    "message": "Mono"
+  },
+  "monoHint": {
+    "message": "Mono-Ton: beide Kanäle auf beiden Ohren (hilft, wenn Ton nur auf einer Seite kommt)"
+  },
+  "night": {
+    "message": "Nacht"
+  },
+  "nightHint": {
+    "message": "Nachtmodus: dämpft laute Effekte und hebt Dialoge hervor"
+  },
+  "balance": {
+    "message": "Balance"
+  },
+  "balanceHint": {
+    "message": "Balance links/rechts. Doppelklick zum Zentrieren."
+  },
+  "left": {
+    "message": "L"
+  },
+  "right": {
+    "message": "R"
+  },
+  "balanceCenter": {
+    "message": "Mitte"
+  },
+  "reset": {
+    "message": "Zurücksetzen"
+  },
+  "resetHint": {
+    "message": "Zurück zu den Standardwerten: 100 %, Stereo, Nachtmodus und Bass-Boost aus, Balance mittig"
+  },
+  "release": {
+    "message": "Ausschalten"
+  },
+  "releaseHint": {
+    "message": "Sotto für diesen Tab ausschalten. Sein Ton klingt danach genau wie vorher."
+  },
+  "otherTabs": {
+    "message": "Weitere aktive Tabs"
+  },
+  "goToTab": {
+    "message": "Zum Tab wechseln"
+  },
+  "releaseTab": {
+    "message": "Für diesen Tab ausschalten"
+  },
+  "noticeRestricted": {
+    "message": "Der Browser erlaubt auf dieser Seite keine Steuerung des Tons."
+  },
+  "noticeFailed": {
+    "message": "Dieser Tab konnte nicht übernommen werden. Lade die Seite neu und versuche es noch einmal."
+  },
+  "shortcuts": {
+    "message": "Tastenkombinationen"
+  },
+  "commandVolumeUp": {
+    "message": "Lauter"
+  },
+  "commandVolumeDown": {
+    "message": "Leiser"
+  },
+  "commandMono": {
+    "message": "Mono ein/aus"
+  },
+  "commandReset": {
+    "message": "Auf Standard zurücksetzen"
+  },
+  "commandRelease": {
+    "message": "Für den aktuellen Tab ausschalten"
+  },
+  "commandNight": {
+    "message": "Nachtmodus ein/aus"
+  },
+  "bass": {
+    "message": "Bass"
+  },
+  "bassHint": {
+    "message": "Bass-Boost: hebt die Tiefen für Laptop-Lautsprecher und kleine Kopfhörer an"
+  },
+  "presets": {
+    "message": "Schnellwahl Lautstärke"
+  },
+  "audibleTabs": {
+    "message": "Spielt Ton ab"
+  },
+  "muteTab": {
+    "message": "Diesen Tab stummschalten"
+  },
+  "unmuteTab": {
+    "message": "Stummschaltung aufheben"
+  },
+  "ratingQuestion": {
+    "message": "Ist Sotto für dich nützlich?"
+  },
+  "ratingYes": {
+    "message": "Ja, bewerten"
+  },
+  "ratingNo": {
+    "message": "Eher nicht"
+  },
+  "ratingDismiss": {
+    "message": "Nicht mehr fragen"
+  },
+  "noticeBusy": {
+    "message": "Eine andere Erweiterung nutzt bereits den Ton dieses Tabs. Schalte sie dort aus und versuche es dann erneut."
+  },
+  "commandBass": {
+    "message": "Bass-Boost ein/aus"
+  },
+  "welcomeTitle": {
+    "message": "Sotto ist bereit"
+  },
+  "welcomeLead": {
+    "message": "Mach jeden Tab lauter, leiser oder stumm, ohne die anderen anzufassen. Das Wichtigste in 30 Sekunden."
+  },
+  "welcomePinTitle": {
+    "message": "An die Symbolleiste anheften"
+  },
+  "welcomePinBody": {
+    "message": "Klicke oben rechts im Browser auf das Puzzleteil-Symbol und dann auf die Stecknadel neben Sotto. Danach ist es nur einen Klick entfernt."
+  },
+  "welcomeTryTitle": {
+    "message": "In einem Tab mit Ton öffnen"
+  },
+  "welcomeTryBody": {
+    "message": "Nichts ändert sich, bis du einen Regler bewegst. Die linke Hälfte des Schiebereglers reicht von 0 bis 100 %, die rechte verstärkt bis 500 %, und der Limiter hält den Klang sauber."
+  },
+  "welcomeIndicatorTitle": {
+    "message": "Zum Symbol „Dieser Tab wird geteilt“"
+  },
+  "welcomeIndicatorBody": {
+    "message": "Chrome zeigt es immer an, wenn eine Erweiterung den Ton eines Tabs verarbeitet. Nichts wird aufgezeichnet oder gesendet. Drück in Sotto auf den Ein/Aus-Knopf, dann verschwindet das Symbol."
+  },
+  "welcomeFullscreenTitle": {
+    "message": "Wenn ein Video nicht ganz in den Vollbildmodus geht"
+  },
+  "welcomeFullscreenBody": {
+    "message": "Solange der Ton eines Tabs verarbeitet wird, behalten manche Seiten Vollbildvideos im Browserfenster. Drück F11 (oder Ctrl+Cmd+F auf dem Mac), um den Bildschirm zu füllen."
+  },
+  "welcomeShortcutsTitle": {
+    "message": "Tastenkombinationen"
+  },
+  "welcomeShortcutsBody": {
+    "message": "Alt+Umschalt+Pfeil hoch/runter ändert die Lautstärke, Alt+Umschalt+M schaltet Mono um und Alt+Umschalt+0 schaltet Sotto für den Tab aus, ohne das Pop-up zu öffnen."
+  },
+  "welcomeOpenShortcuts": {
+    "message": "Tastenkombinationen ändern"
+  },
+  "welcomePrivacy": {
+    "message": "Keine Datenerfassung, keine Netzwerkanfragen, Open Source."
+  },
+  "idleHint": {
+    "message": "Sotto ist für diesen Tab aus. Bewege den Schieberegler, um zu starten."
+  },
+  "settingsTitle": {
+    "message": "Einstellungen"
+  },
+  "themeTitle": {
+    "message": "Darstellung"
+  },
+  "themeBody": {
+    "message": "System folgt dem hellen oder dunklen Modus deines Browsers."
+  },
+  "themeSystem": {
+    "message": "System"
+  },
+  "themeLight": {
+    "message": "Hell"
+  },
+  "themeDark": {
+    "message": "Dunkel"
+  },
+  "stepTitle": {
+    "message": "Schrittweite der Tasten"
+  },
+  "stepBody": {
+    "message": "Wie stark sich die Lautstärke bei jedem Druck auf die Tastenkombinationen für lauter und leiser ändert."
+  },
+  "limiterBody": {
+    "message": "Verhindert Verzerrungen bei verstärktem Ton, in jedem Tab. Schalte ihn nur aus, wenn du das unbearbeitete Signal willst."
+  },
+  "settingOn": {
+    "message": "An"
+  },
+  "settingOff": {
+    "message": "Aus"
+  },
+  "settingSaved": {
+    "message": "Gespeichert"
+  },
+  "linksTitle": {
+    "message": "Hilfe und Infos"
+  },
+  "linkWelcome": {
+    "message": "Erste Schritte"
+  },
+  "linkRate": {
+    "message": "Sotto bewerten"
+  },
+  "linkFeedback": {
+    "message": "Problem melden"
+  },
+  "linkPrivacy": {
+    "message": "Datenschutzerklärung"
+  },
+  "linkSource": {
+    "message": "Quellcode"
+  }
+}

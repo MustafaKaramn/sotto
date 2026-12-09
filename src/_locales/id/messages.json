@@ -1,0 +1,239 @@
+{
+  "extName": {
+    "message": "Sotto – Penguat Volume & Pengatur Volume per Tab"
+  },
+  "extDescription": {
+    "message": "Naikkan volume tab mana pun hingga 500% tanpa distorsi. Plus penguat bass, mode malam, mono, dan keseimbangan suara."
+  },
+  "actionTitle": {
+    "message": "Sotto: volume tab"
+  },
+  "volume": {
+    "message": "Volume"
+  },
+  "limiter": {
+    "message": "Limiter"
+  },
+  "limiterHintOn": {
+    "message": "Limiter aktif: menjaga suara yang dikeraskan agar tidak pecah. Selama lampunya menyala, menaikkan volume lagi akan memadatkan suara, bukan membuatnya lebih keras. Klik untuk menonaktifkan."
+  },
+  "limiterHintOff": {
+    "message": "Limiter nonaktif: bagian keras dari suara yang dikeraskan akan pecah dan berderak, di semua tab. Klik untuk mengaktifkannya lagi."
+  },
+  "statusIdle": {
+    "message": "Mati"
+  },
+  "statusActive": {
+    "message": "Aktif"
+  },
+  "mono": {
+    "message": "Mono"
+  },
+  "monoHint": {
+    "message": "Audio mono: putar kedua kanal di kedua telinga (mengatasi suara yang hanya keluar di satu sisi)"
+  },
+  "night": {
+    "message": "Malam"
+  },
+  "nightHint": {
+    "message": "Mode malam: meredam efek keras dan menonjolkan dialog"
+  },
+  "balance": {
+    "message": "Keseimbangan"
+  },
+  "balanceHint": {
+    "message": "Keseimbangan kiri/kanan. Klik dua kali untuk ke tengah."
+  },
+  "left": {
+    "message": "Ki"
+  },
+  "right": {
+    "message": "Ka"
+  },
+  "balanceCenter": {
+    "message": "Tengah"
+  },
+  "reset": {
+    "message": "Reset"
+  },
+  "resetHint": {
+    "message": "Kembali ke bawaan: 100%, stereo, mode malam dan penguat bass mati, keseimbangan di tengah"
+  },
+  "release": {
+    "message": "Matikan"
+  },
+  "releaseHint": {
+    "message": "Matikan Sotto untuk tab ini. Suaranya kembali persis seperti semula."
+  },
+  "otherTabs": {
+    "message": "Tab aktif lainnya"
+  },
+  "goToTab": {
+    "message": "Buka tab"
+  },
+  "releaseTab": {
+    "message": "Matikan untuk tab ini"
+  },
+  "noticeRestricted": {
+    "message": "Browser tidak mengizinkan pengaturan audio di halaman ini."
+  },
+  "noticeFailed": {
+    "message": "Tidak dapat mengambil alih tab ini. Muat ulang halaman lalu coba lagi."
+  },
+  "shortcuts": {
+    "message": "Pintasan keyboard"
+  },
+  "commandVolumeUp": {
+    "message": "Naikkan volume"
+  },
+  "commandVolumeDown": {
+    "message": "Turunkan volume"
+  },
+  "commandMono": {
+    "message": "Nyalakan/matikan mono"
+  },
+  "commandReset": {
+    "message": "Kembalikan ke bawaan"
+  },
+  "commandRelease": {
+    "message": "Matikan untuk tab saat ini"
+  },
+  "commandNight": {
+    "message": "Nyalakan/matikan mode malam"
+  },
+  "bass": {
+    "message": "Bass"
+  },
+  "bassHint": {
+    "message": "Penguat bass: mempertebal nada rendah untuk speaker laptop dan headphone kecil"
+  },
+  "presets": {
+    "message": "Level volume cepat"
+  },
+  "audibleTabs": {
+    "message": "Sedang memutar suara"
+  },
+  "muteTab": {
+    "message": "Bisukan tab ini"
+  },
+  "unmuteTab": {
+    "message": "Bunyikan tab ini"
+  },
+  "ratingQuestion": {
+    "message": "Apakah Sotto berguna bagi Anda?"
+  },
+  "ratingYes": {
+    "message": "Ya, beri nilai"
+  },
+  "ratingNo": {
+    "message": "Tidak juga"
+  },
+  "ratingDismiss": {
+    "message": "Jangan tanya lagi"
+  },
+  "noticeBusy": {
+    "message": "Ekstensi lain sudah memakai suara tab ini. Matikan di sana, lalu coba lagi."
+  },
+  "commandBass": {
+    "message": "Nyalakan/matikan penguat bass"
+  },
+  "welcomeTitle": {
+    "message": "Sotto siap dipakai"
+  },
+  "welcomeLead": {
+    "message": "Keraskan, kecilkan, atau matikan suara tab mana pun tanpa mengubah tab lain. Ini yang perlu Anda tahu dalam 30 detik."
+  },
+  "welcomePinTitle": {
+    "message": "Sematkan ke toolbar"
+  },
+  "welcomePinBody": {
+    "message": "Klik ikon kepingan puzzle di kanan atas browser, lalu klik pin di samping Sotto. Setelah itu, Sotto selalu tinggal satu klik."
+  },
+  "welcomeTryTitle": {
+    "message": "Buka di tab yang bersuara"
+  },
+  "welcomeTryBody": {
+    "message": "Tidak ada yang berubah sampai Anda menggeser kontrol. Separuh kiri penggeser adalah 0–100%, separuh kanan menguatkan hingga 500%, dan limiter menjaga suara tetap jernih."
+  },
+  "welcomeIndicatorTitle": {
+    "message": "Tentang ikon \"membagikan tab ini\""
+  },
+  "welcomeIndicatorBody": {
+    "message": "Chrome menampilkannya setiap kali ekstensi memproses suara sebuah tab. Tidak ada yang direkam atau dikirim ke mana pun. Tekan tombol daya di Sotto dan ikonnya hilang."
+  },
+  "welcomeFullscreenTitle": {
+    "message": "Jika video tidak benar-benar layar penuh"
+  },
+  "welcomeFullscreenBody": {
+    "message": "Selama suara tab diproses, beberapa situs menampilkan video layar penuh di dalam jendela browser. Tekan F11 (atau Ctrl+Cmd+F di Mac) untuk memenuhi layar."
+  },
+  "welcomeShortcutsTitle": {
+    "message": "Pintasan keyboard"
+  },
+  "welcomeShortcutsBody": {
+    "message": "Alt+Shift+Atas/Bawah mengubah volume, Alt+Shift+M menyalakan mono, dan Alt+Shift+0 mematikan Sotto untuk tab, tanpa membuka pop-up."
+  },
+  "welcomeOpenShortcuts": {
+    "message": "Ubah pintasan"
+  },
+  "welcomePrivacy": {
+    "message": "Tanpa pengumpulan data, tanpa permintaan jaringan, sumber terbuka."
+  },
+  "idleHint": {
+    "message": "Sotto mati untuk tab ini. Geser penggeser untuk mulai."
+  },
+  "settingsTitle": {
+    "message": "Setelan"
+  },
+  "themeTitle": {
+    "message": "Tampilan"
+  },
+  "themeBody": {
+    "message": "Sistem mengikuti mode terang atau gelap browser Anda."
+  },
+  "themeSystem": {
+    "message": "Sistem"
+  },
+  "themeLight": {
+    "message": "Terang"
+  },
+  "themeDark": {
+    "message": "Gelap"
+  },
+  "stepTitle": {
+    "message": "Langkah pintasan"
+  },
+  "stepBody": {
+    "message": "Seberapa banyak volume berubah setiap kali Anda menekan pintasan naikkan dan turunkan volume."
+  },
+  "limiterBody": {
+    "message": "Menjaga suara yang dikeraskan agar tidak pecah, di semua tab. Matikan hanya jika Anda menginginkan sinyal tanpa olahan."
+  },
+  "settingOn": {
+    "message": "Aktif"
+  },
+  "settingOff": {
+    "message": "Nonaktif"
+  },
+  "settingSaved": {
+    "message": "Tersimpan"
+  },
+  "linksTitle": {
+    "message": "Bantuan dan info"
+  },
+  "linkWelcome": {
+    "message": "Panduan awal"
+  },
+  "linkRate": {
+    "message": "Beri nilai Sotto"
+  },
+  "linkFeedback": {
+    "message": "Laporkan masalah"
+  },
+  "linkPrivacy": {
+    "message": "Kebijakan privasi"
+  },
+  "linkSource": {
+    "message": "Kode sumber"
+  }
+}

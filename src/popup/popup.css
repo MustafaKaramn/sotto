@@ -436,6 +436,8 @@ svg {
     0 2px 3px rgb(0 0 0 / 0.18),
     inset 0 0 0 1px var(--key-edge);
   text-align: left;
+  /* Japanese would otherwise break a word across lines; long labels widen their key. */
+  white-space: nowrap;
   cursor: pointer;
 }
 
