@@ -183,5 +183,8 @@
   },
   "welcomePrivacy": {
     "message": "No data collection, no network requests, open source."
+  },
+  "idleHint": {
+    "message": "Sotto is off for this tab. Move the slider to start."
   }
 }

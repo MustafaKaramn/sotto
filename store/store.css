@@ -1,0 +1,53 @@
+/* Shared look of the store images: Sotto's brushed panel, ink text, amber light. */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  width: 1280px;
+  height: 800px;
+  background:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.06) 0 1px, transparent 1px 3px),
+    linear-gradient(#eceeef, #d6d9db);
+  color: #1f2327;
+  font:
+    500 18px/1.4 'Barlow Semi Condensed',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #4d5358;
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.brand img {
+  width: 44px;
+  height: 44px;
+}
+
+h1 {
+  margin: 36px 0 18px;
+  font:
+    600 68px/1 'Barlow Condensed',
+    sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.copy p {
+  max-width: 400px;
+  margin: 0;
+  color: #50565c;
+  font-size: 24px;
+  line-height: 1.4;
+}

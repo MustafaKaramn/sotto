@@ -23,16 +23,29 @@ const TYPES = {
   '.png': 'image/png',
 };
 
-const SCENES = ['boost', 'tools', 'release'];
+/** Each scene shows the popup in the theme named here, so the listing shows both. */
+const SCENES = [
+  { name: 'boost', page: 'scene', dark: true },
+  { name: 'clean', page: 'clean', dark: false },
+  { name: 'tools', page: 'scene', dark: false },
+  { name: 'release', page: 'scene', dark: true },
+];
 const IMAGES = [
   ...['en', 'tr'].flatMap((lang) =>
-    SCENES.map((scene, index) => ({
-      file: `screenshot-${lang}-${index + 1}-${scene}.png`,
-      page: `/store/scene.html?scene=${scene}&lang=${lang}`,
+    SCENES.map(({ name, page, dark }, index) => ({
+      file: `screenshot-${lang}-${index + 1}-${name}.png`,
+      page: `/store/${page}.html?scene=${name}&lang=${lang}`,
       size: [1280, 800],
+      dark,
     })),
   ),
-  { file: 'promo-small-440x280.png', page: '/store/promo.html', size: [440, 280] },
+  { file: 'promo-small-440x280.png', page: '/store/promo.html', size: [440, 280], dark: true },
+  {
+    file: 'promo-marquee-1400x560.png',
+    page: '/store/promo.html?size=marquee',
+    size: [1400, 560],
+    dark: true,
+  },
 ];
 
 const chrome = findChrome();
@@ -60,8 +73,8 @@ const profile = mkdtempSync(join(tmpdir(), 'sotto-store-'));
 mkdirSync(OUT_DIR, { recursive: true });
 
 try {
-  for (const { file, page, size } of IMAGES) {
-    await screenshot(`${origin}${page}`, join(OUT_DIR, file), size);
+  for (const { file, page, size, dark } of IMAGES) {
+    await screenshot(`${origin}${page}`, join(OUT_DIR, file), size, dark);
     console.log(`store/images/${file}`);
   }
 } finally {
@@ -96,14 +109,14 @@ function reply(response, extension, body) {
  * @param {string} url
  * @param {string} file
  * @param {number[]} size
+ * @param {boolean} dark Whether the popup renders in its dark theme.
  */
-function screenshot(url, file, [width, height]) {
+function screenshot(url, file, [width, height], dark) {
   const args = [
     '--headless=new',
     '--disable-gpu',
     '--hide-scrollbars',
-    '--force-dark-mode',
-    '--blink-settings=preferredColorScheme=0',
+    `--blink-settings=preferredColorScheme=${dark ? 0 : 1}`,
     '--force-device-scale-factor=1',
     `--window-size=${width},${height}`,
     '--virtual-time-budget=3000',

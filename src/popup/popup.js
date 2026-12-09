@@ -31,8 +31,16 @@ const KEY_STEPS = /** @type {Record<string, number>} */ ({
   PageUp: 10,
   PageDown: -10,
 });
-/** How often the popup asks whether the limiter is working, in ms. */
-const LIMITER_POLL_MS = 300;
+/** How often the popup reads the level meter and the limiter, in ms. */
+const LEVEL_POLL_MS = 50;
+/** The meter's segments light from METER_FLOOR_DB up, METER_STEP_DB apart. */
+const METER_SEGMENTS = 24;
+const METER_FLOOR_DB = -42;
+const METER_STEP_DB = 2;
+/** Segments at or above this level show that the limiter is near or at work. */
+const METER_HOT_DB = -1;
+/** How fast the meter falls back after a peak, in dB per reading. */
+const METER_FALL_DB = 1.5;
 /** Balance drags this close to the centre snap onto it. */
 const BALANCE_SNAP = 6;
 /** Pages whose audio the browser lets extensions capture... */
@@ -137,14 +145,19 @@ const ui = {
   favicon: /** @type {HTMLImageElement} */ (document.getElementById('tab-icon')),
   title: /** @type {HTMLElement} */ (document.getElementById('tab-title')),
   status: /** @type {HTMLElement} */ (document.getElementById('status')),
-  readout: /** @type {HTMLElement} */ (document.getElementById('readout')),
+  display: /** @type {HTMLElement} */ (document.getElementById('display')),
+  meter: /** @type {HTMLElement} */ (document.getElementById('meter')),
+  hint: /** @type {HTMLElement} */ (document.getElementById('hint')),
+  lampMono: /** @type {HTMLElement} */ (document.getElementById('lamp-mono')),
+  lampNight: /** @type {HTMLElement} */ (document.getElementById('lamp-night')),
+  lampBass: /** @type {HTMLElement} */ (document.getElementById('lamp-bass')),
   limiter: /** @type {HTMLButtonElement} */ (document.getElementById('limiter')),
   value: /** @type {HTMLOutputElement} */ (document.getElementById('volume-value')),
   volume: /** @type {HTMLInputElement} */ (document.getElementById('volume')),
   mono: /** @type {HTMLButtonElement} */ (document.getElementById('mono')),
   night: /** @type {HTMLButtonElement} */ (document.getElementById('night')),
   bass: /** @type {HTMLButtonElement} */ (document.getElementById('bass')),
-  presets: /** @type {HTMLElement} */ (document.getElementById('presets')),
+  scale: /** @type {HTMLElement} */ (document.getElementById('scale')),
   balance: /** @type {HTMLInputElement} */ (document.getElementById('balance')),
   reset: /** @type {HTMLButtonElement} */ (document.getElementById('reset')),
   release: /** @type {HTMLButtonElement} */ (document.getElementById('release')),
@@ -185,7 +198,6 @@ async function main() {
   void setUpRating();
   showLimiter(limiting, limiterEnabled);
   ui.limiter.addEventListener('click', toggleLimiter);
-  setInterval(pollLimiter, LIMITER_POLL_MS);
   await showShortcuts();
 }
 
@@ -216,14 +228,41 @@ async function showShortcuts() {
   });
 }
 
-async function pollLimiter() {
-  if (ui.limiter.hidden) return;
-  try {
-    const { limiting, limiterEnabled } = await send(Target.BACKGROUND, Msg.GET_STATE);
-    showLimiter(limiting, limiterEnabled);
-  } catch {
-    showLimiter(false, isLimiterEnabled());
-  }
+/**
+ * Drives the display's level meter and limiter lamp from the audio engine
+ * while the popup is open and the tab is controlled.
+ * @param {number} tabId
+ * @param {() => boolean} engaged
+ */
+function startLevelMeter(tabId, engaged) {
+  const segments = Array.from({ length: METER_SEGMENTS }, (_, index) => {
+    const segment = document.createElement('i');
+    segment.toggleAttribute('data-hot', METER_FLOOR_DB + index * METER_STEP_DB >= METER_HOT_DB);
+    ui.meter.append(segment);
+    return segment;
+  });
+  let shown = -Infinity;
+  let busy = false;
+
+  setInterval(async () => {
+    if (busy) return;
+    busy = true;
+    let peak = -Infinity;
+    let limiting = false;
+    if (engaged()) {
+      try {
+        ({ peak, limiting } = await send(Target.OFFSCREEN, Msg.GET_LEVEL, { tabId }));
+      } catch {
+        // The engine is starting or has just closed.
+      }
+    }
+    busy = false;
+    shown = Math.max(peak, shown - METER_FALL_DB);
+    segments.forEach((segment, index) => {
+      segment.toggleAttribute('data-lit', shown >= METER_FLOOR_DB + index * METER_STEP_DB);
+    });
+    showLimiter(limiting, isLimiterEnabled());
+  }, LEVEL_POLL_MS);
 }
 
 /** The limiter is global: turning it off lets boosted audio clip on every tab. */
@@ -243,7 +282,7 @@ function isLimiterEnabled() {
  */
 function showLimiter(limiting, enabled) {
   ui.limiter.setAttribute('aria-pressed', String(enabled));
-  ui.limiter.toggleAttribute('data-active', enabled && limiting);
+  ui.limiter.toggleAttribute('data-on', enabled && limiting);
   ui.limiter.title = i18n(enabled ? 'limiterHintOn' : 'limiterHintOff');
 }
 
@@ -255,7 +294,7 @@ function setUpCurrentTab(tab, controlled) {
   ui.title.textContent = tab.title || tab.url || '';
   showFavicon(ui.favicon, tab.favIconUrl);
   setUpSlider(ui.volume);
-  const presetButtons = createPresetButtons();
+  const presetButtons = createScaleMarks();
 
   const url = tab.url ?? '';
   if (tab.id === undefined || !CAPTURABLE_URL.test(url) || STORE_URL.test(url)) {
@@ -264,6 +303,8 @@ function setUpCurrentTab(tab, controlled) {
       control.disabled = true;
     }
     ui.status.textContent = i18n('statusIdle');
+    ui.limiter.disabled = true;
+    ui.hint.hidden = true;
     renderSlider(ui.volume, Volume.DEFAULT);
     renderBalance(ui.balance, Balance.CENTER);
     showNotice(i18n('noticeRestricted'));
@@ -286,14 +327,15 @@ function setUpCurrentTab(tab, controlled) {
       button.setAttribute('aria-pressed', String(Number(button.value) === volume));
     }
     ui.value.textContent = String(volume);
-    ui.readout.toggleAttribute('data-boost', volume > Volume.DEFAULT);
-    ui.limiter.hidden = !controller.engaged || volume <= Volume.DEFAULT;
+    ui.display.dataset.state = controller.engaged ? 'active' : 'idle';
+    ui.lampMono.toggleAttribute('data-on', mono);
+    ui.lampNight.toggleAttribute('data-on', night);
+    ui.lampBass.toggleAttribute('data-on', bass);
     ui.mono.setAttribute('aria-pressed', String(mono));
     ui.night.setAttribute('aria-pressed', String(night));
     ui.bass.setAttribute('aria-pressed', String(bass));
     ui.reset.disabled = !controller.engaged || isDefault(controller.settings);
     ui.release.disabled = !controller.engaged;
-    ui.status.dataset.state = controller.engaged ? 'active' : 'idle';
     ui.status.textContent = i18n(controller.engaged ? 'statusActive' : 'statusIdle');
   }
 
@@ -307,6 +349,7 @@ function setUpCurrentTab(tab, controlled) {
   bindBalance(ui.balance, controller);
   ui.reset.addEventListener('click', () => controller.set(DEFAULT_SETTINGS));
   ui.release.addEventListener('click', () => controller.release());
+  startLevelMeter(tab.id, () => controller.engaged);
   render();
 }
 
@@ -363,17 +406,19 @@ function createOtherRow(tab) {
   return row;
 }
 
-/** @returns {HTMLButtonElement[]} One button per quick volume level. */
-function createPresetButtons() {
+/** @returns {HTMLButtonElement[]} The scale's marks; each one jumps to its level. */
+function createScaleMarks() {
   return VOLUME_PRESETS.map((volume) => {
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'chip';
+    button.className = 'scale__mark';
     button.value = String(volume);
-    button.textContent = `${volume}%`;
+    button.textContent = String(volume);
+    button.setAttribute('aria-label', `${volume}%`);
+    button.style.setProperty('--at', String(volumeToPosition(volume)));
     button.toggleAttribute('data-boost', volume > Volume.DEFAULT);
     button.setAttribute('aria-pressed', 'false');
-    ui.presets.append(button);
+    ui.scale.append(button);
     return button;
   });
 }

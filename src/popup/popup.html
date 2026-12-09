@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <title>Sotto</title>
+    <link rel="stylesheet" href="../fonts/fonts.css" />
     <link rel="stylesheet" href="popup.css" />
     <script type="module" src="popup.js"></script>
   </head>
@@ -11,9 +12,9 @@
       <header class="head">
         <img class="favicon" id="tab-icon" alt="" width="16" height="16" hidden />
         <p class="head__title" id="tab-title"></p>
-        <span class="status" id="status" data-state="idle"></span>
+        <span class="sr-only" id="status" role="status"></span>
         <button
-          class="icon-btn power"
+          class="power"
           id="release"
           type="button"
           data-i18n-title="releaseHint"
@@ -28,75 +29,75 @@
 
       <section class="control" aria-labelledby="volume-label">
         <h1 class="sr-only" id="volume-label" data-i18n="volume"></h1>
-        <p class="readout" id="readout">
-          <output id="volume-value" for="volume">100</output><span class="readout__unit">%</span>
-          <button
-            class="limiter"
-            id="limiter"
-            type="button"
-            aria-pressed="true"
-            data-i18n="limiter"
-            hidden
-          ></button>
-        </p>
-        <div class="slider-wrap">
-          <input class="slider" id="volume" type="range" aria-labelledby="volume-label" />
+
+        <div class="display" id="display" data-state="idle">
+          <div class="display__main">
+            <p class="readout">
+              <output id="volume-value" for="volume">100</output
+              ><span class="readout__unit">%</span>
+            </p>
+            <div class="lamps">
+              <button
+                class="lamp lamp--button"
+                id="limiter"
+                type="button"
+                aria-pressed="true"
+                data-i18n="limiter"
+              ></button>
+              <span class="lamp" id="lamp-mono" data-i18n="mono" aria-hidden="true"></span>
+              <span class="lamp" id="lamp-night" data-i18n="night" aria-hidden="true"></span>
+              <span class="lamp" id="lamp-bass" data-i18n="bass" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="meter" id="meter" aria-hidden="true"></div>
+          <p class="display__hint" id="hint" data-i18n="idleHint"></p>
         </div>
-        <div class="presets" id="presets" role="group" data-i18n-label="presets"></div>
-        <div class="actions">
+
+        <div class="fader">
+          <div class="slider-wrap">
+            <input class="slider" id="volume" type="range" aria-labelledby="volume-label" />
+          </div>
+          <div class="scale" id="scale" role="group" data-i18n-label="presets"></div>
+        </div>
+
+        <div class="keys">
           <button
-            class="btn"
+            class="key"
             id="mono"
             type="button"
             aria-pressed="false"
             data-i18n-title="monoHint"
           >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M4 15v-3a8 8 0 0 1 16 0v3" />
-              <rect x="3" y="14" width="4.5" height="6.5" rx="1.5" />
-              <rect x="16.5" y="14" width="4.5" height="6.5" rx="1.5" />
-            </svg>
             <span data-i18n="mono"></span>
           </button>
           <button
-            class="btn"
+            class="key"
             id="night"
             type="button"
             aria-pressed="false"
             data-i18n-title="nightHint"
           >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" />
-            </svg>
             <span data-i18n="night"></span>
           </button>
           <button
-            class="btn"
+            class="key"
             id="bass"
             type="button"
             aria-pressed="false"
             data-i18n-title="bassHint"
           >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="5" y="2.5" width="14" height="19" rx="2.5" />
-              <circle cx="12" cy="14.5" r="3.5" />
-              <path d="M12 6.5h.01" />
-            </svg>
             <span data-i18n="bass"></span>
           </button>
-          <button class="btn" id="reset" type="button" data-i18n-title="resetHint">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1" />
-              <path d="M3.5 4v5h5" />
-            </svg>
+          <button class="key key--plain" id="reset" type="button" data-i18n-title="resetHint">
             <span data-i18n="reset"></span>
           </button>
         </div>
+
         <div class="balance">
           <span class="balance__side" data-i18n="left" aria-hidden="true"></span>
-          <div class="slider-wrap">
+          <div class="slider-wrap slider-wrap--mini">
             <input
-              class="slider slider--mini slider--balance"
+              class="slider slider--balance"
               id="balance"
               type="range"
               data-i18n-label="balance"
@@ -109,21 +110,21 @@
 
       <p class="notice" id="notice" role="status" hidden></p>
 
-      <section class="others" id="others" hidden>
-        <h2 class="others__title" data-i18n="otherTabs"></h2>
-        <ul class="others__list" id="other-list"></ul>
+      <section class="tabs" id="others" hidden>
+        <h2 class="tabs__title" data-i18n="otherTabs"></h2>
+        <ul class="tabs__list" id="other-list"></ul>
       </section>
 
-      <section class="others" id="audible" hidden>
-        <h2 class="others__title" data-i18n="audibleTabs"></h2>
-        <ul class="others__list" id="audible-list"></ul>
+      <section class="tabs" id="audible" hidden>
+        <h2 class="tabs__title" data-i18n="audibleTabs"></h2>
+        <ul class="tabs__list" id="audible-list"></ul>
       </section>
 
       <aside class="rating" id="rating" hidden>
         <p class="rating__question" data-i18n="ratingQuestion"></p>
         <div class="rating__actions">
-          <button class="chip" id="rating-yes" type="button" data-i18n="ratingYes"></button>
-          <button class="chip" id="rating-no" type="button" data-i18n="ratingNo"></button>
+          <button class="pill" id="rating-yes" type="button" data-i18n="ratingYes"></button>
+          <button class="pill" id="rating-no" type="button" data-i18n="ratingNo"></button>
           <button
             class="icon-btn"
             id="rating-close"
@@ -137,13 +138,8 @@
       </aside>
 
       <footer class="foot">
-        <button class="link-btn" id="shortcuts" type="button">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="2.5" y="6" width="19" height="12" rx="2" />
-            <path d="M6.5 10h.01M10.5 10h.01M14.5 10h.01M17.5 10h.01M7.5 14h9" />
-          </svg>
-          <span data-i18n="shortcuts"></span>
-        </button>
+        <span class="plate" aria-hidden="true">Sotto</span>
+        <button class="link-btn" id="shortcuts" type="button" data-i18n="shortcuts"></button>
       </footer>
     </main>
 
@@ -162,8 +158,8 @@
         >
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" /></svg>
         </button>
-        <div class="slider-wrap row__slider">
-          <input class="slider slider--mini" type="range" />
+        <div class="slider-wrap slider-wrap--mini row__slider">
+          <input class="slider" type="range" />
         </div>
       </li>
     </template>

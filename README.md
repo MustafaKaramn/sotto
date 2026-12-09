@@ -21,7 +21,8 @@
 - **Clean boost**: a look-ahead limiter keeps boosted audio from clipping or crackling. Below the clipping point it leaves the audio untouched. A **Limiter** badge lights up while it's working. Clicking the badge turns the limiter off for people who want maximum loudness at any cost. On already-loud sources, that adds about 6 dB at 500%, with audible distortion. The choice is remembered.
 - **Mono**: plays both channels in both ears. Useful for videos whose sound comes from one side only.
 - **Balance**: turns the left or right side down, for example for uneven hearing or a single earbud. Unlike a panner, it never moves one side's content into the other. It works together with mono. Drags snap to the centre, and a double-click recentres it. At the centre, audio passes through bit-exact.
-- **Quick levels**: one click for 50%, 100%, 150%, 200% or 300%.
+- **A display that shows what's happening**: the level glows in amber on a smoked-glass display, with lamps for the limiter, mono, night mode and bass, and a live level meter that turns red where the limiter is holding the sound down.
+- **Quick levels**: the numbers on the slider's scale (0, 50, 100, 200 to 500) are buttons; one click jumps to that level.
 - **Bass boost**: lifts the low end by 6 dB below about 120 Hz, for laptop speakers and small headphones. The limiter catches the extra peaks. While it's off, it's out of the audio path.
 - **Night mode**: tames loud effects and brings dialogue forward, for films where the voices are too quiet and the explosions too loud. It lowers the bass a little, lifts the speech range and narrows the dynamic range. Measured in Chrome, quiet speech comes up about 8 dB and full-scale hits drop about 8–10 dB. While it's off, none of its processing runs.
 - **Reset**: back to 100%, stereo, night mode and bass boost off, balance centred.
@@ -38,7 +39,7 @@
 - **Touches nothing until you ask it to.** Opening the popup does nothing to the tab. Sotto only takes control once you move a control.
 - **Leaves nothing behind.** Releasing the last tab closes the audio engine entirely. An idle Sotto has no running page and no background work.
 - **No data, no network.** No analytics, no remote code. The only things stored, locally, are the limiter preference and what the one-time rating question needs. See [PRIVACY.md](PRIVACY.md).
-- **No framework, no build step.** Plain JavaScript modules with JSDoc types. The whole extension is about 15 KB zipped.
+- **No framework, no build step.** Plain JavaScript modules with JSDoc types. The interface font (Barlow, SIL Open Font License) ships inside the extension, so nothing is loaded from the network.
 
 ## How it works
 

@@ -22,9 +22,12 @@ import {
 
 const OFFSCREEN_URL = 'offscreen/offscreen.html';
 const WELCOME_URL = 'welcome/welcome.html';
-const BADGE_COLOR = '#5b5bd6';
-const BADGE_BOOST_COLOR = '#e5701d';
-const BADGE_ERROR_COLOR = '#d6455b';
+/** Badge colours: calm blues, pale up to 100% and deep while boosting. */
+const BADGE = Object.freeze({
+  normal: { background: '#bfd9f2', text: '#163c66' },
+  boost: { background: '#1f4e8c', text: '#ffffff' },
+  error: { background: '#5b6168', text: '#ffffff' },
+});
 /** How long a failed shortcut shows "!" on the toolbar button, in ms. */
 const BADGE_ERROR_MS = 2000;
 /** Usage days kept; only the count matters, for the rating prompt. */
@@ -222,9 +225,17 @@ async function afterRelease(tabId, remaining) {
  * @param {number} volume
  */
 async function setBadge(tabId, volume) {
-  const color = volume > Volume.DEFAULT ? BADGE_BOOST_COLOR : BADGE_COLOR;
-  await chrome.action.setBadgeBackgroundColor({ tabId, color });
+  await paintBadge(tabId, volume > Volume.DEFAULT ? BADGE.boost : BADGE.normal);
   await chrome.action.setBadgeText({ tabId, text: String(volume) });
+}
+
+/**
+ * @param {number} tabId
+ * @param {{ background: string, text: string }} colors
+ */
+async function paintBadge(tabId, colors) {
+  await chrome.action.setBadgeBackgroundColor({ tabId, color: colors.background });
+  await chrome.action.setBadgeTextColor({ tabId, color: colors.text });
 }
 
 /**
@@ -235,15 +246,12 @@ async function setBadge(tabId, volume) {
 async function flashErrorBadge(tabId) {
   try {
     const previous = await chrome.action.getBadgeText({ tabId });
-    await chrome.action.setBadgeBackgroundColor({ tabId, color: BADGE_ERROR_COLOR });
+    await paintBadge(tabId, BADGE.error);
     await chrome.action.setBadgeText({ tabId, text: '!' });
     await new Promise((resolve) => setTimeout(resolve, BADGE_ERROR_MS));
     if ((await chrome.action.getBadgeText({ tabId })) !== '!') return;
     await chrome.action.setBadgeText({ tabId, text: previous });
-    await chrome.action.setBadgeBackgroundColor({
-      tabId,
-      color: Number(previous) > Volume.DEFAULT ? BADGE_BOOST_COLOR : BADGE_COLOR,
-    });
+    await paintBadge(tabId, Number(previous) > Volume.DEFAULT ? BADGE.boost : BADGE.normal);
   } catch {
     // The tab may have closed meanwhile.
   }

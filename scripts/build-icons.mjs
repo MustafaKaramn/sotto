@@ -11,15 +11,32 @@ const OUT_DIR = new URL('../src/icons/', import.meta.url);
 /** Per-axis supersampling for anti-aliased edges. */
 const SAMPLES = 8;
 
-const ACCENT = [0x5b, 0x5b, 0xd6];
-const WHITE = [0xff, 0xff, 0xff];
+const PLATE = [0x2b, 0x2e, 0x32];
+const AMBER = [0xff, 0xb5, 0x47];
+const UNLIT = [0x55, 0x59, 0x5e];
+const KNOB_EDGE = [0xa9, 0xae, 0xb3];
+const KNOB = [0xe9, 0xeb, 0xed];
+const INDEX = [0x2b, 0x2e, 0x32];
 
-/** A horizontal fader, painted back to front in a 0..1 box. */
+/** The scale: a 270° arc around the knob, lit from its start to LIT_END. */
+const ARC_RADIUS = 0.375;
+const ARC_HALF_WIDTH = 0.036;
+const ARC_START = 135;
+const ARC_END = 405;
+const LIT_END = 315;
+
+/** A volume knob on a graphite plate, painted back to front in a 0..1 box. */
 const LAYERS = [
-  { color: ACCENT, alpha: 1, inside: (x, y) => roundedRect(x, y, 0.22) },
-  { color: WHITE, alpha: 0.45, inside: (x, y) => capsule(x, y, 0.2, 0.8, 0.5, 0.06) },
-  { color: WHITE, alpha: 1, inside: (x, y) => capsule(x, y, 0.2, 0.6, 0.5, 0.06) },
-  { color: WHITE, alpha: 1, inside: (x, y) => circle(x, y, 0.6, 0.5, 0.15) },
+  { color: PLATE, alpha: 1, inside: (x, y) => roundedRect(x, y, 0.22) },
+  { color: UNLIT, alpha: 1, inside: (x, y) => arc(x, y, ARC_START, ARC_END) },
+  { color: AMBER, alpha: 1, inside: (x, y) => arc(x, y, ARC_START, LIT_END) },
+  { color: KNOB_EDGE, alpha: 1, inside: (x, y) => circle(x, y, 0.5, 0.5, 0.255) },
+  { color: KNOB, alpha: 1, inside: (x, y) => circle(x, y, 0.5, 0.5, 0.235) },
+  {
+    color: INDEX,
+    alpha: 1,
+    inside: (x, y) => segment(x, y, ...polar(LIT_END, 0.07), ...polar(LIT_END, 0.18), 0.03),
+  },
 ];
 
 mkdirSync(OUT_DIR, { recursive: true });
@@ -83,14 +100,36 @@ function roundedRect(x, y, radius) {
   return dx * dx + dy * dy <= radius * radius;
 }
 
-function capsule(x, y, x0, x1, cy, halfWidth) {
-  const dx = x - Math.min(Math.max(x, x0), x1);
-  const dy = y - cy;
-  return dx * dx + dy * dy <= halfWidth * halfWidth;
+/**
+ * @param {number} degrees Clockwise from 3 o'clock.
+ * @param {number} radius
+ * @returns {[number, number]} A point at that angle and distance from the centre.
+ */
+function polar(degrees, radius) {
+  const angle = (degrees * Math.PI) / 180;
+  return [0.5 + radius * Math.cos(angle), 0.5 + radius * Math.sin(angle)];
 }
 
+/** A band along the scale's circle from one angle to another, with round ends. */
+function arc(x, y, from, to) {
+  const distance = Math.hypot(x - 0.5, y - 0.5);
+  let angle = (Math.atan2(y - 0.5, x - 0.5) * 180) / Math.PI;
+  while (angle < from) angle += 360;
+  if (angle <= to && Math.abs(distance - ARC_RADIUS) <= ARC_HALF_WIDTH) return true;
+  return [from, to].some((end) => circle(x, y, ...polar(end, ARC_RADIUS), ARC_HALF_WIDTH));
+}
+
+/** A disc centred on (cx, cy). */
 function circle(x, y, cx, cy, radius) {
   return (x - cx) ** 2 + (y - cy) ** 2 <= radius * radius;
+}
+
+/** A line from (x0, y0) to (x1, y1) with round ends, halfWidth thick on each side. */
+function segment(x, y, x0, y0, x1, y1, halfWidth) {
+  const dx = x1 - x0;
+  const dy = y1 - y0;
+  const t = Math.max(0, Math.min(1, ((x - x0) * dx + (y - y0) * dy) / (dx * dx + dy * dy)));
+  return (x - x0 - t * dx) ** 2 + (y - y0 - t * dy) ** 2 <= halfWidth * halfWidth;
 }
 
 /**
