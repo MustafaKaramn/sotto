@@ -20,6 +20,9 @@
   "limiterHintOff": {
     "message": "リミッターオフ：ブーストした音の大きな部分が、すべてのタブで音割れします。クリックで再びオン。"
   },
+  "limiterOffLamp": {
+    "message": "リミッターオフ"
+  },
   "statusIdle": {
     "message": "オフ"
   },

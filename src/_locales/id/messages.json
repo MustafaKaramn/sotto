@@ -20,6 +20,9 @@
   "limiterHintOff": {
     "message": "Limiter nonaktif: bagian keras dari suara yang dikeraskan akan pecah dan berderak, di semua tab. Klik untuk mengaktifkannya lagi."
   },
+  "limiterOffLamp": {
+    "message": "Limiter mati"
+  },
   "statusIdle": {
     "message": "Mati"
   },

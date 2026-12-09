@@ -289,6 +289,8 @@ function isLimiterEnabled() {
 function showLimiter(limiting, enabled) {
   ui.limiter.setAttribute('aria-pressed', String(enabled));
   ui.limiter.toggleAttribute('data-on', enabled && limiting);
+  // Off says so in words, so it is never mistaken for "on, but idle".
+  ui.limiter.textContent = i18n(enabled ? 'limiter' : 'limiterOffLamp');
   ui.limiter.title = i18n(enabled ? 'limiterHintOn' : 'limiterHintOff');
 }
 

@@ -20,6 +20,9 @@
   "limiterHintOff": {
     "message": "Limitador desactivado: las partes fuertes del sonido amplificado se saturarán y crepitarán, en todas las pestañas. Haz clic para volver a activarlo."
   },
+  "limiterOffLamp": {
+    "message": "Sin limitador"
+  },
   "statusIdle": {
     "message": "Apagado"
   },

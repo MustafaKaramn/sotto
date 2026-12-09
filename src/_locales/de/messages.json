@@ -20,6 +20,9 @@
   "limiterHintOff": {
     "message": "Limiter aus: Laute Stellen im verstärkten Ton übersteuern und knistern, in jedem Tab. Zum Einschalten klicken."
   },
+  "limiterOffLamp": {
+    "message": "Limiter aus"
+  },
   "statusIdle": {
     "message": "Aus"
   },

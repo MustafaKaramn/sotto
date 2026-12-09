@@ -20,6 +20,9 @@
   "limiterHintOff": {
     "message": "Limitador desligado: as partes altas do som amplificado vão estourar e chiar, em todas as abas. Clique para ligar de novo."
   },
+  "limiterOffLamp": {
+    "message": "Sem limitador"
+  },
   "statusIdle": {
     "message": "Desligado"
   },

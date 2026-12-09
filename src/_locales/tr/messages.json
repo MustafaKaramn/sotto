@@ -20,6 +20,9 @@
   "limiterHintOff": {
     "message": "Koruma kapalı: yükseltilen sesin yüksek kısımları tüm sekmelerde kırpılıp cızırdar. Tekrar açmak için tıklayın."
   },
+  "limiterOffLamp": {
+    "message": "Koruma kapalı"
+  },
   "statusIdle": {
     "message": "Kapalı"
   },

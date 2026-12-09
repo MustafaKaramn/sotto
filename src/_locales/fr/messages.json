@@ -20,6 +20,9 @@
   "limiterHintOff": {
     "message": "Limiteur désactivé : les passages forts du son amplifié vont saturer et grésiller, dans tous les onglets. Cliquez pour le réactiver."
   },
+  "limiterOffLamp": {
+    "message": "Limiteur coupé"
+  },
   "statusIdle": {
     "message": "Éteint"
   },
