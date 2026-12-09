@@ -52,7 +52,7 @@ popup ──► service worker ──► offscreen document (audio engine)
 
 - [`src/popup/`](src/popup): the UI. Updates are optimistic and coalesced, so fast slider drags send at most one request per tab at a time.
 - [`src/background/service-worker.js`](src/background/service-worker.js): the coordinator. It captures tabs, creates the offscreen document on demand, closes it when nothing is controlled, and sets the toolbar badge.
-- [`src/offscreen/`](src/offscreen): the audio engine. One Web Audio graph per tab on a shared `AudioContext`, all feeding one limiter.
+- [`src/offscreen/`](src/offscreen): the audio engine. One Web Audio graph per tab on a shared `AudioContext`, each with its own limiter, all meeting in a master limiter.
 - [`src/offscreen/limiter.js`](src/offscreen/limiter.js): the limiter's DSP. It's plain code with no Web Audio dependency, so [`tests/`](tests) can check it in Node. The tests confirm that no sample exceeds the ceiling at 500%, that audio below the ceiling passes through bit-exact, and that the limiter costs about 0.2% of real time.
 - [`src/shared/protocol.js`](src/shared/protocol.js): message types, shared constants and messaging helpers.
 

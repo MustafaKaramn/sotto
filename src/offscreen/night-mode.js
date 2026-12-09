@@ -10,7 +10,7 @@
  * Browsers apply automatic makeup gain to DynamicsCompressorNode
  * ((1 / full-range gain) ^ 0.6, about +9.6 dB here). With the trim, quiet
  * speech comes up about 7-8 dB while full-scale hits drop about 8-10 dB
- * (measured in Chrome). The shared limiter catches anything that still
+ * (measured in Chrome). The limiter catches anything that still
  * overshoots.
  *
  * All native nodes: negligible CPU, and nothing runs while the mode is off.

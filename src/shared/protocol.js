@@ -22,7 +22,7 @@ export const Msg = Object.freeze({
   APPLY: 'apply',
   /** Offscreen -> service worker: a tab's capture ended on its own (tab closed). */
   TAB_ENDED: 'tab-ended',
-  /** Turn the shared limiter on or off (a global preference). */
+  /** Turn the limiters on or off (a global preference). */
   SET_LIMITER: 'set-limiter',
   /** Popup -> offscreen: a tab's current output level and whether the limiter is working. */
   GET_LEVEL: 'get-level',
@@ -82,7 +82,7 @@ export const VOLUME_PRESETS = Object.freeze([0, 50, 100, 200, 300, 400, 500]);
 
 /** chrome.storage.local keys. */
 export const StorageKey = Object.freeze({
-  /** Whether the shared limiter is on. */
+  /** Whether the limiters are on. */
   LIMITER: 'limiterEnabled',
   /** Distinct days (YYYY-MM-DD) on which Sotto controlled a tab; capped. */
   USAGE_DAYS: 'usageDays',
