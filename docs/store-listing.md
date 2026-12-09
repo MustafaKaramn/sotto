@@ -14,28 +14,51 @@ sentences, never as a list. Never use another extension's name (for example
 
 - **Category**: Tools ("Araçlar" in the Turkish dashboard). The category applies to all languages.
 - **Support URL**: https://github.com/MustafaKaramn/sotto/issues
-- **Language**: English as the default, with Turkish added as a second listing language
+- **Languages**: English is the default. Add a listing for each other language below: Turkish, Spanish, Portuguese (Brazil), German, French, Russian, Hindi, Indonesian and Japanese. The store takes the name and the short description from the extension itself (`_locales`), so only the long description is pasted by hand.
 - **Store page**: https://chromewebstore.google.com/detail/okidoacdfcfididhnajcbeeehpboojhj
 - **Homepage URL**: https://github.com/MustafaKaramn/sotto
 - **Privacy policy URL**: https://github.com/MustafaKaramn/sotto/blob/main/PRIVACY.md
+
+## Search terms per language
+
+Each listing uses the phrases people type in that language, in the name, the
+short description and the first sentence of the long description, always
+inside normal sentences. They were picked from how the top extensions in each
+store word their own listings (December 2026). A native speaker should read
+each listing once before it goes live.
+
+| Language            | Main phrases                                                              | Name in the store                                                |
+| ------------------- | ------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| English             | volume booster, tab volume control, increase volume                       | Sotto – Volume Booster & Tab Volume Control                      |
+| Turkish             | ses yükseltici, ses artırma, sekme ses kontrolü                           | Sotto – Ses Yükseltici ve Sekme Ses Kontrolü                     |
+| Spanish             | amplificador de volumen, subir el volumen, control de volumen por pestaña | Sotto – Amplificador de volumen y control de volumen por pestaña |
+| Portuguese (Brazil) | amplificador de volume, aumentar o volume, controle de volume por aba     | Sotto – Amplificador de volume e controle de volume por aba      |
+| German              | Lautstärke-Booster, Lautstärke erhöhen, Lautstärkeregler pro Tab          | Sotto – Lautstärke-Booster und Lautstärkeregler pro Tab          |
+| French              | amplificateur de volume, augmenter le volume, réglage du son par onglet   | Sotto – Amplificateur de volume et réglage du son par onglet     |
+| Russian             | усилитель громкости, усилитель звука, увеличить громкость                 | Sotto – Усилитель громкости и регулятор звука для вкладок        |
+| Hindi               | वॉल्यूम बूस्टर, आवाज़ बढ़ाएँ (many users also search in English)          | Sotto – वॉल्यूम बूस्टर और टैब वॉल्यूम कंट्रोल                    |
+| Indonesian          | penguat volume, menaikkan volume, pengatur volume per tab                 | Sotto – Penguat Volume & Pengatur Volume per Tab                 |
+| Japanese            | 音量ブースター, 音量を上げる, タブごとの音量                              | Sotto – 音量ブースター＆タブごとの音量調整                       |
 
 ## English
 
 ```text
 A volume booster and per-tab volume control that keeps the sound clean.
 
-Sotto turns each browser tab up or down on its own. Boost quiet videos up to 500%, calm a loud tab without touching the others, and fix how things sound. When you're done, turn it off and the tab plays exactly as it did before.
+Sotto turns each browser tab up or down on its own. Increase the volume of quiet videos up to 500%, calm a loud tab without touching the others, and fix how things sound. When you're done, turn it off and the tab plays exactly as it did before.
 
 WHAT IT DOES
 • Volume per tab, from 0 to 500%. The left half of the slider covers everyday levels and the right half is boost.
-• Clean boost. Increase the volume beyond 100% without the crackle: a built-in limiter keeps boosted audio clean. Want maximum loudness at any cost? Click the Limiter badge to turn it off.
+• Clean boost. Go beyond 100% without the crackle: every tab has its own built-in limiter, so boosting one tab never turns the others down. Want maximum loudness at any cost? Turn the limiter off.
 • Mono. Plays both channels in both ears, for videos whose sound comes from one side only.
 • Bass boost. Lifts the low end for laptop speakers and small headphones.
 • Night mode. Tames loud effects and brings dialogue forward, for films with quiet voices and loud explosions.
 • Balance. Turns the left or right side down, for uneven hearing or a single earbud.
-• Keyboard shortcuts that work without opening the popup: Alt+Shift+Up/Down for volume, Alt+Shift+M for mono, Alt+Shift+0 to turn it off. You can change them at chrome://extensions/shortcuts.
+• Quick levels. Click a mark on the scale to jump to 0, 50, 100, 200, 300, 400 or 500%.
+• Keyboard shortcuts that work without opening the popup: Alt+Shift+Up/Down for volume, Alt+Shift+M for mono, Alt+Shift+0 to turn it off. Change them at chrome://extensions/shortcuts.
 • All controlled tabs in one place, each with its own slider, plus every tab that's playing sound, so you can jump to it or mute it.
-• Quick levels: one click for 50, 100, 150, 200 or 300%.
+• Settings for a light or dark look, how far each shortcut press moves the volume, and the limiter.
+• Available in English, Turkish, Spanish, Portuguese, German, French, Russian, Hindi, Indonesian and Japanese.
 
 GONE WHEN YOU'RE DONE
 Many volume boosters keep running after you close them, and the tab stays marked as "shared". With Sotto, pressing Turn off ends everything for that tab: the sharing indicator disappears and the tab goes back to normal. When no tab is controlled, Sotto runs nothing at all.
@@ -57,14 +80,16 @@ Sotto ile her sekmenin sesini ayrı ayrı açıp kısabilirsiniz. Kısık videol
 
 NELER YAPAR
 • Sekme başına %0 ile %500 arası ses. Kaydırıcının sol yarısı günlük seviyeler, sağ yarısı yükseltme içindir.
-• Temiz yükseltme. Sesi %100'ün üzerine cızırtısız artırın: dahili koruma, yükseltilen sesin temiz kalmasını sağlar. Ne pahasına olursa olsun en yüksek sesi mi istiyorsunuz? Koruma rozetine tıklayıp kapatabilirsiniz.
+• Temiz yükseltme. Sesi %100'ün üzerine cızırtısız artırın: her sekmenin kendi dahili koruması vardır, bu yüzden bir sekmeyi yükseltmek diğerlerinin sesini kısmaz. Ne pahasına olursa olsun en yüksek sesi mi istiyorsunuz? Korumayı kapatabilirsiniz.
 • Mono. İki kanalı da iki kulağa verir; sesi tek taraftan gelen videolar için.
 • Bas güçlendirme. Dizüstü hoparlörleri ve küçük kulaklıklar için kalın sesleri yükseltir.
 • Gece modu. Patlamaları bastırır, diyaloğu öne çıkarır; sesleri kısık, efektleri gürültülü filmler için.
 • Denge. Sol ya da sağ tarafın sesini kısar; işitme farkı ya da tek kulaklık kullanımı için.
+• Hızlı seviyeler. Ölçekteki bir işarete tıklayıp %0, 50, 100, 200, 300, 400 ya da 500'e atlayın.
 • Açılır pencereyi açmadan çalışan klavye kısayolları: ses için Alt+Shift+Yukarı/Aşağı, mono için Alt+Shift+M, kapatmak için Alt+Shift+0. Kısayolları chrome://extensions/shortcuts adresinden değiştirebilirsiniz.
 • Kontrol edilen tüm sekmeler tek yerde, her biri kendi kaydırıcısıyla; ayrıca ses çalan tüm sekmeler, tek tıkla geçmek ya da sessize almak için.
-• Hızlı düzeyler: tek tıkla %50, 100, 150, 200 veya 300.
+• Ayarlar: açık ya da koyu görünüm, kısayolun her basışta sesi ne kadar değiştireceği ve koruma.
+• Türkçe, İngilizce, İspanyolca, Portekizce, Almanca, Fransızca, Rusça, Hintçe, Endonezce ve Japonca.
 
 İŞİNİZ BİTİNCE İZ BIRAKMAZ
 Birçok ses yükseltici eklenti kapattıktan sonra da çalışmaya devam edebilir ve sekme "paylaşılıyor" olarak işaretli kalır. Sotto'da Kapat'a bastığınızda o sekme için her şey biter: paylaşım göstergesi kaybolur, sekme normale döner. Hiçbir sekme kontrol edilmiyorken Sotto hiçbir şey çalıştırmaz.
@@ -74,5 +99,245 @@ Chrome, bir sekmenin sesini yakalayabilen her eklenti için "Tüm web sitelerind
 
 AÇIK KAYNAK
 Sotto ücretsiz ve açık kaynaklıdır (GPL-3.0). Yukarıdakilerin hepsini kendiniz doğrulayabilirsiniz:
+https://github.com/MustafaKaramn/sotto
+```
+
+## Español
+
+```text
+Un amplificador de volumen y control de volumen por pestaña que mantiene el sonido limpio.
+
+Sotto sube o baja el volumen de cada pestaña del navegador por separado. Sube el volumen de los vídeos que se oyen bajo hasta un 500 %, calma una pestaña ruidosa sin tocar las demás y ajusta cómo suena todo. Cuando termines, apágalo y la pestaña sonará exactamente como antes.
+
+QUÉ HACE
+• Volumen por pestaña, del 0 al 500 %. La mitad izquierda del control deslizante cubre los niveles de siempre y la mitad derecha amplifica.
+• Amplificación limpia. Supera el 100 % sin chasquidos: cada pestaña tiene su propio limitador integrado, así que amplificar una pestaña nunca baja las demás. ¿Quieres el máximo volumen a cualquier precio? Desactiva el limitador.
+• Mono. Reproduce ambos canales en los dos oídos, para vídeos cuyo sonido sale solo por un lado.
+• Refuerzo de graves. Realza los tonos bajos en altavoces de portátil y auriculares pequeños.
+• Modo noche. Suaviza los efectos fuertes y realza los diálogos, para películas con voces bajas y explosiones fuertes.
+• Balance. Baja el lado izquierdo o el derecho, para una audición desigual o un solo auricular.
+• Niveles rápidos. Haz clic en una marca de la escala para saltar al 0, 50, 100, 200, 300, 400 o 500 %.
+• Atajos de teclado que funcionan sin abrir la ventana: Alt+Mayús+Arriba/Abajo para el volumen, Alt+Mayús+M para el mono y Alt+Mayús+0 para apagarlo. Puedes cambiarlos en chrome://extensions/shortcuts.
+• Todas las pestañas controladas en un solo lugar, cada una con su control deslizante, además de todas las pestañas que reproducen sonido, para ir a ellas o silenciarlas.
+• Ajustes para el aspecto claro u oscuro, cuánto cambia el volumen cada atajo y el limitador.
+
+DESAPARECE CUANDO TERMINAS
+Muchos amplificadores de volumen siguen funcionando después de cerrarlos y la pestaña queda marcada como "compartida". Con Sotto, al pulsar Apagar termina todo en esa pestaña: el indicador de uso compartido desaparece y la pestaña vuelve a la normalidad. Cuando no controla ninguna pestaña, Sotto no ejecuta nada.
+
+SOBRE EL AVISO DE PERMISOS
+Chrome muestra un aviso sobre leer y cambiar datos de los sitios web para cualquier extensión que pueda capturar el audio de una pestaña. Es el aviso estándar de este permiso. Sotto lo usa para una sola cosa: ajustar el sonido de la pestaña que elijas. El audio se procesa en tu dispositivo y se reproduce al instante. Nunca se graba ni se envía a ningún sitio. Sotto no hace conexiones de red, no incluye analíticas y no inyecta nada en las páginas que visitas.
+
+CÓDIGO ABIERTO
+Sotto es gratuito y de código abierto (GPL-3.0), así que puedes comprobar todo lo anterior:
+https://github.com/MustafaKaramn/sotto
+```
+
+## Português (Brasil)
+
+```text
+Um amplificador de volume e controle de volume por aba que mantém o som limpo.
+
+O Sotto aumenta ou diminui o som de cada aba do navegador separadamente. Aumente o volume de vídeos baixos até 500%, acalme uma aba barulhenta sem mexer nas outras e ajuste o som do seu jeito. Quando terminar, desligue e a aba volta a tocar exatamente como antes.
+
+O QUE ELE FAZ
+• Volume por aba, de 0 a 500%. A metade esquerda do controle deslizante cobre os níveis do dia a dia e a metade direita amplifica.
+• Amplificação limpa. Passe de 100% sem chiado: cada aba tem seu próprio limitador embutido, então amplificar uma aba nunca abaixa as outras. Quer o máximo de volume a qualquer custo? Desligue o limitador.
+• Mono. Toca os dois canais nos dois ouvidos, para vídeos com som saindo de um lado só.
+• Reforço de graves. Realça os tons baixos em alto-falantes de notebook e fones pequenos.
+• Modo noturno. Suaviza efeitos altos e destaca os diálogos, para filmes com vozes baixas e explosões altas.
+• Balanço. Abaixa o lado esquerdo ou direito, para audição desigual ou um fone só.
+• Níveis rápidos. Clique em uma marca da escala para ir direto a 0, 50, 100, 200, 300, 400 ou 500%.
+• Atalhos de teclado que funcionam sem abrir o pop-up: Alt+Shift+Cima/Baixo para o volume, Alt+Shift+M para o mono e Alt+Shift+0 para desligar. Altere em chrome://extensions/shortcuts.
+• Todas as abas controladas em um só lugar, cada uma com seu controle, e todas as abas que estão tocando som, para ir até elas ou silenciá-las.
+• Configurações para aparência clara ou escura, quanto cada atalho muda o volume e o limitador.
+
+SOME QUANDO VOCÊ TERMINA
+Muitos amplificadores de volume continuam rodando depois de fechados, e a aba fica marcada como "compartilhada". No Sotto, apertar Desligar encerra tudo naquela aba: o indicador de compartilhamento some e a aba volta ao normal. Quando nenhuma aba está sendo controlada, o Sotto não executa nada.
+
+SOBRE O AVISO DE PERMISSÃO
+O Chrome mostra um aviso sobre ler e alterar dados de sites para qualquer extensão que possa capturar o áudio de uma aba. É o aviso padrão dessa permissão. O Sotto usa a permissão para uma única coisa: ajustar o som da aba que você escolher. O áudio é processado no seu dispositivo e tocado na hora. Nunca é gravado nem enviado para lugar nenhum. O Sotto não faz conexões de rede, não tem rastreamento e não injeta nada nas páginas que você visita.
+
+CÓDIGO ABERTO
+O Sotto é gratuito e de código aberto (GPL-3.0), então você pode conferir tudo isso:
+https://github.com/MustafaKaramn/sotto
+```
+
+## Deutsch
+
+```text
+Ein Lautstärke-Booster und Lautstärkeregler pro Tab, der den Klang sauber hält.
+
+Mit Sotto machst du jeden Browser-Tab einzeln lauter oder leiser. Erhöhe die Lautstärke leiser Videos auf bis zu 500 %, beruhige einen lauten Tab, ohne die anderen anzufassen, und bring den Klang in Ordnung. Wenn du fertig bist, schalte es aus, und der Tab klingt genau wie vorher.
+
+WAS ES KANN
+• Lautstärke pro Tab, von 0 bis 500 %. Die linke Hälfte des Schiebereglers deckt die normalen Pegel ab, die rechte Hälfte verstärkt.
+• Saubere Verstärkung. Über 100 % ohne Knistern: Jeder Tab hat seinen eigenen eingebauten Limiter, ein verstärkter Tab macht die anderen also nie leiser. Maximale Lautstärke um jeden Preis? Schalte den Limiter aus.
+• Mono. Spielt beide Kanäle auf beiden Ohren, für Videos, deren Ton nur von einer Seite kommt.
+• Bass-Boost. Hebt die Tiefen für Laptop-Lautsprecher und kleine Kopfhörer an.
+• Nachtmodus. Dämpft laute Effekte und hebt Dialoge hervor, für Filme mit leisen Stimmen und lauten Explosionen.
+• Balance. Macht die linke oder rechte Seite leiser, bei ungleichem Hörvermögen oder nur einem Ohrhörer.
+• Schnellwahl. Ein Klick auf eine Markierung der Skala springt auf 0, 50, 100, 200, 300, 400 oder 500 %.
+• Tastenkombinationen, die ohne das Pop-up funktionieren: Alt+Umschalt+Pfeil hoch/runter für die Lautstärke, Alt+Umschalt+M für Mono und Alt+Umschalt+0 zum Ausschalten. Ändern kannst du sie unter chrome://extensions/shortcuts.
+• Alle gesteuerten Tabs an einem Ort, jeder mit eigenem Regler, dazu jeder Tab, der gerade Ton abspielt, damit du hinspringen oder ihn stummschalten kannst.
+• Einstellungen für helle oder dunkle Darstellung, die Schrittweite der Tastenkombinationen und den Limiter.
+
+WEG, WENN DU FERTIG BIST
+Viele Lautstärke-Booster laufen weiter, nachdem du sie geschlossen hast, und der Tab bleibt als „geteilt“ markiert. Bei Sotto beendet Ausschalten alles für diesen Tab: Die Freigabeanzeige verschwindet und der Tab ist wieder normal. Wenn kein Tab gesteuert wird, läuft von Sotto gar nichts.
+
+ZUR BERECHTIGUNGSWARNUNG
+Chrome zeigt für jede Erweiterung, die den Ton eines Tabs aufnehmen kann, eine Warnung zum Lesen und Ändern von Daten auf Websites. Das ist die Standardwarnung für diese Berechtigung. Sotto nutzt sie nur für eines: den Ton des Tabs anzupassen, den du auswählst. Der Ton wird auf deinem Gerät verarbeitet und direkt wiedergegeben. Er wird nie aufgezeichnet oder irgendwohin gesendet. Sotto stellt keine Netzwerkanfragen, enthält keine Analyse-Tools und fügt nichts in die Seiten ein, die du besuchst.
+
+OPEN SOURCE
+Sotto ist kostenlos und Open Source (GPL-3.0), du kannst all das also selbst prüfen:
+https://github.com/MustafaKaramn/sotto
+```
+
+## Français
+
+```text
+Un amplificateur de volume et un réglage du son par onglet qui garde un son net.
+
+Sotto monte ou baisse le son de chaque onglet du navigateur séparément. Augmentez le volume des vidéos trop faibles jusqu'à 500 %, calmez un onglet bruyant sans toucher aux autres et corrigez le rendu du son. Quand vous avez fini, désactivez-le : l'onglet sonne exactement comme avant.
+
+CE QU'IL FAIT
+• Volume par onglet, de 0 à 500 %. La moitié gauche du curseur couvre les niveaux habituels, la moitié droite amplifie.
+• Amplification propre. Dépassez 100 % sans grésillement : chaque onglet a son propre limiteur intégré, donc amplifier un onglet ne baisse jamais les autres. Vous voulez le volume maximal à tout prix ? Désactivez le limiteur.
+• Mono. Diffuse les deux canaux dans les deux oreilles, pour les vidéos dont le son ne sort que d'un côté.
+• Renfort des basses. Relève les graves pour les haut-parleurs d'ordinateur portable et les petits écouteurs.
+• Mode nuit. Atténue les effets forts et met les dialogues en avant, pour les films aux voix faibles et aux explosions fortes.
+• Balance. Baisse le côté gauche ou droit, pour une audition inégale ou un seul écouteur.
+• Niveaux rapides. Cliquez sur un repère de l'échelle pour passer à 0, 50, 100, 200, 300, 400 ou 500 %.
+• Des raccourcis clavier qui fonctionnent sans ouvrir la fenêtre : Alt+Maj+Haut/Bas pour le volume, Alt+Maj+M pour le mono et Alt+Maj+0 pour le désactiver. Modifiez-les dans chrome://extensions/shortcuts.
+• Tous les onglets contrôlés au même endroit, chacun avec son curseur, ainsi que tous les onglets qui diffusent du son, pour y aller ou les couper.
+• Des paramètres pour l'apparence claire ou sombre, le pas des raccourcis et le limiteur.
+
+PARTI QUAND VOUS AVEZ FINI
+Beaucoup d'amplificateurs de volume continuent de tourner une fois fermés, et l'onglet reste marqué comme « partagé ». Avec Sotto, Désactiver met fin à tout pour cet onglet : l'indicateur de partage disparaît et l'onglet redevient normal. Quand aucun onglet n'est contrôlé, Sotto n'exécute rien du tout.
+
+À PROPOS DE L'AVERTISSEMENT D'AUTORISATION
+Chrome affiche un avertissement sur la lecture et la modification des données des sites pour toute extension capable de capturer le son d'un onglet. C'est l'avertissement standard pour cette autorisation. Sotto ne s'en sert que pour une chose : régler le son de l'onglet que vous choisissez. Le son est traité sur votre appareil et restitué aussitôt. Il n'est jamais enregistré ni envoyé nulle part. Sotto ne fait aucune requête réseau, n'a aucun outil d'analyse et n'injecte rien dans les pages que vous visitez.
+
+CODE SOURCE OUVERT
+Sotto est gratuit et open source (GPL-3.0) : vous pouvez tout vérifier vous-même.
+https://github.com/MustafaKaramn/sotto
+```
+
+## Русский
+
+```text
+Усилитель громкости и регулятор звука для каждой вкладки, который сохраняет звук чистым.
+
+Sotto делает каждую вкладку браузера громче или тише по отдельности. Увеличьте громкость тихих видео до 500%, приглушите шумную вкладку, не трогая остальные, и настройте звук под себя. Когда закончите, выключите его, и вкладка зазвучит точно так же, как раньше.
+
+ЧТО УМЕЕТ
+• Громкость для каждой вкладки, от 0 до 500%. Левая половина ползунка — обычные уровни, правая — усиление.
+• Чистое усиление. Больше 100% без хрипа: у каждой вкладки свой встроенный лимитер, поэтому усиление одной вкладки не приглушает остальные. Нужна максимальная громкость любой ценой? Выключите лимитер.
+• Моно. Оба канала в обоих ушах — для видео, где звук идёт только с одной стороны.
+• Усиление басов. Добавляет низких частот динамикам ноутбука и небольшим наушникам.
+• Ночной режим. Приглушает громкие эффекты и выводит речь на первый план — для фильмов с тихими голосами и громкими взрывами.
+• Баланс. Делает тише левую или правую сторону — при разном слухе или одном наушнике.
+• Быстрые уровни. Нажмите на отметку шкалы, чтобы сразу выбрать 0, 50, 100, 200, 300, 400 или 500%.
+• Быстрые клавиши, которые работают без открытия окна: Alt+Shift+Вверх/Вниз — громкость, Alt+Shift+M — моно, Alt+Shift+0 — выключить. Их можно изменить на странице chrome://extensions/shortcuts.
+• Все управляемые вкладки в одном месте, у каждой свой ползунок, а также все вкладки со звуком — чтобы перейти к ним или выключить их звук.
+• Настройки: светлая или тёмная тема, шаг быстрых клавиш и лимитер.
+
+ИСЧЕЗАЕТ, КОГДА ВЫ ЗАКОНЧИЛИ
+Многие усилители звука продолжают работать после закрытия, а вкладка остаётся отмеченной как «общая». В Sotto кнопка «Выключить» завершает всё для этой вкладки: значок доступа исчезает, и вкладка работает как обычно. Когда ни одна вкладка не управляется, Sotto ничего не запускает.
+
+О ПРЕДУПРЕЖДЕНИИ О РАЗРЕШЕНИЯХ
+Chrome показывает предупреждение о чтении и изменении данных на сайтах для любого расширения, которое может захватывать звук вкладки. Это стандартное предупреждение для такого разрешения. Sotto использует его только для одного: чтобы менять звук выбранной вами вкладки. Звук обрабатывается на вашем устройстве и сразу воспроизводится. Он никогда не записывается и никуда не отправляется. Sotto не делает сетевых запросов, не содержит аналитики и ничего не встраивает в страницы, которые вы открываете.
+
+ОТКРЫТЫЙ КОД
+Sotto бесплатный и с открытым исходным кодом (GPL-3.0), поэтому всё это можно проверить самостоятельно:
+https://github.com/MustafaKaramn/sotto
+```
+
+## हिन्दी
+
+```text
+एक वॉल्यूम बूस्टर और हर टैब के लिए अलग वॉल्यूम कंट्रोल, जो आवाज़ को साफ़ रखता है।
+
+Sotto से आप ब्राउज़र के हर टैब की आवाज़ अलग-अलग बढ़ा या घटा सकते हैं। धीमी आवाज़ वाले वीडियो का वॉल्यूम 500% तक बढ़ाएँ, शोर वाले टैब को दूसरे टैब छुए बिना धीमा करें, और आवाज़ को अपने हिसाब से ठीक करें। काम पूरा होने पर इसे बंद करें, टैब बिल्कुल पहले जैसा बजेगा।
+
+यह क्या करता है
+• हर टैब के लिए 0 से 500% तक वॉल्यूम। स्लाइडर का बायाँ आधा हिस्सा रोज़ के लेवल के लिए है और दायाँ आधा बूस्ट के लिए।
+• साफ़ बूस्ट। बिना चरचराहट के 100% से ऊपर जाएँ: हर टैब का अपना बिल्ट-इन लिमिटर है, इसलिए एक टैब को बढ़ाने से दूसरे टैब धीमे नहीं होते। हर हाल में सबसे तेज़ आवाज़ चाहिए? लिमिटर बंद कर दें।
+• मोनो। दोनों चैनल दोनों कानों में, उन वीडियो के लिए जिनकी आवाज़ सिर्फ़ एक तरफ़ से आती है।
+• बेस बूस्ट। लैपटॉप स्पीकर और छोटे हेडफ़ोन के लिए धीमी आवाज़ें (लो एंड) उभारता है।
+• नाइट मोड। तेज़ धमाकों को नरम करता है और बातचीत को आगे लाता है, उन फ़िल्मों के लिए जिनमें आवाज़ें धीमी और धमाके तेज़ होते हैं।
+• बैलेंस। बाईं या दाईं तरफ़ की आवाज़ कम करता है, अलग-अलग सुनने की क्षमता या एक ईयरबड के लिए।
+• झटपट लेवल। स्केल पर किसी निशान पर क्लिक करके सीधे 0, 50, 100, 200, 300, 400 या 500% पर जाएँ।
+• पॉप-अप खोले बिना चलने वाले कीबोर्ड शॉर्टकट: वॉल्यूम के लिए Alt+Shift+Up/Down, मोनो के लिए Alt+Shift+M और बंद करने के लिए Alt+Shift+0। इन्हें chrome://extensions/shortcuts पर बदला जा सकता है।
+• कंट्रोल किए जा रहे सभी टैब एक जगह, हर एक का अपना स्लाइडर, साथ ही आवाज़ चला रहे सभी टैब, ताकि आप उन पर जा सकें या उन्हें म्यूट कर सकें।
+• सेटिंग में लाइट या डार्क लुक, हर शॉर्टकट से वॉल्यूम कितना बदले, और लिमिटर।
+
+काम के बाद कुछ नहीं चलता
+कई वॉल्यूम बूस्टर बंद करने के बाद भी चलते रहते हैं और टैब "शेयर हो रहा है" के रूप में दिखता रहता है। Sotto में बंद करें दबाते ही उस टैब के लिए सब कुछ रुक जाता है: शेयरिंग का निशान हट जाता है और टैब सामान्य हो जाता है। जब कोई टैब कंट्रोल नहीं हो रहा, Sotto कुछ भी नहीं चलाता।
+
+अनुमति वाली चेतावनी के बारे में
+जो भी एक्सटेंशन किसी टैब की आवाज़ कैप्चर कर सकता है, उसके लिए Chrome वेबसाइटों का डेटा पढ़ने और बदलने की चेतावनी दिखाता है। यह इस अनुमति की सामान्य चेतावनी है। Sotto इसका इस्तेमाल सिर्फ़ एक काम के लिए करता है: आपके चुने हुए टैब की आवाज़ बदलना। आवाज़ आपके डिवाइस पर ही प्रोसेस होकर तुरंत बजती है। वह कभी रिकॉर्ड नहीं होती और कहीं भेजी नहीं जाती। Sotto कोई नेटवर्क रिक्वेस्ट नहीं करता, कोई एनालिटिक्स नहीं रखता और आपके खोले गए पेजों में कुछ नहीं जोड़ता।
+
+ओपन सोर्स
+Sotto मुफ़्त और ओपन सोर्स (GPL-3.0) है, इसलिए आप ऊपर लिखी हर बात ख़ुद जाँच सकते हैं:
+https://github.com/MustafaKaramn/sotto
+```
+
+## Bahasa Indonesia
+
+```text
+Penguat volume dan pengatur volume per tab yang menjaga suara tetap jernih.
+
+Sotto mengeraskan atau mengecilkan suara setiap tab browser secara terpisah. Naikkan volume video yang pelan hingga 500%, redam tab yang berisik tanpa mengubah tab lain, dan perbaiki suaranya. Setelah selesai, matikan Sotto dan tab itu kembali berbunyi persis seperti sebelumnya.
+
+FITUR
+• Volume per tab, dari 0 hingga 500%. Separuh kiri penggeser untuk level sehari-hari, separuh kanan untuk penguatan.
+• Penguatan yang jernih. Melewati 100% tanpa suara pecah: setiap tab punya limiter bawaan sendiri, jadi menguatkan satu tab tidak pernah mengecilkan tab lain. Ingin suara paling keras apa pun risikonya? Matikan limiter.
+• Mono. Memutar kedua kanal di kedua telinga, untuk video yang suaranya hanya keluar dari satu sisi.
+• Penguat bass. Mempertebal nada rendah untuk speaker laptop dan headphone kecil.
+• Mode malam. Meredam efek keras dan menonjolkan dialog, untuk film dengan suara pelan dan ledakan keras.
+• Keseimbangan. Mengecilkan sisi kiri atau kanan, untuk pendengaran yang tidak seimbang atau satu earbud.
+• Level cepat. Klik tanda pada skala untuk langsung ke 0, 50, 100, 200, 300, 400, atau 500%.
+• Pintasan keyboard yang bekerja tanpa membuka pop-up: Alt+Shift+Atas/Bawah untuk volume, Alt+Shift+M untuk mono, dan Alt+Shift+0 untuk mematikan. Ubah di chrome://extensions/shortcuts.
+• Semua tab yang dikendalikan di satu tempat, masing-masing dengan penggesernya, plus semua tab yang sedang memutar suara, untuk berpindah ke tab itu atau membisukannya.
+• Setelan untuk tampilan terang atau gelap, langkah pintasan volume, dan limiter.
+
+HILANG SAAT ANDA SELESAI
+Banyak penguat volume tetap berjalan setelah ditutup, dan tab tetap ditandai "dibagikan". Di Sotto, menekan Matikan menghentikan semuanya untuk tab itu: indikator berbagi hilang dan tab kembali normal. Saat tidak ada tab yang dikendalikan, Sotto tidak menjalankan apa pun.
+
+TENTANG PERINGATAN IZIN
+Chrome menampilkan peringatan tentang membaca dan mengubah data situs web untuk setiap ekstensi yang dapat merekam audio tab. Itu peringatan standar untuk izin ini. Sotto memakainya hanya untuk satu hal: mengatur suara tab yang Anda pilih. Audio diproses di perangkat Anda dan langsung diputar kembali. Audio tidak pernah direkam atau dikirim ke mana pun. Sotto tidak membuat permintaan jaringan, tidak memiliki analitik, dan tidak menyisipkan apa pun ke halaman yang Anda kunjungi.
+
+SUMBER TERBUKA
+Sotto gratis dan bersumber terbuka (GPL-3.0), jadi Anda bisa memeriksa semua hal di atas sendiri:
+https://github.com/MustafaKaramn/sotto
+```
+
+## 日本語
+
+```text
+音をクリアに保つ音量ブースター＆タブごとの音量調整ツール。
+
+Sotto なら、ブラウザのタブごとに音量を個別に上げ下げできます。音が小さい動画は最大 500% まで音量を上げ、うるさいタブはほかのタブに触れずに静かにし、聞こえ方も整えられます。使い終わったらオフにするだけで、タブは元どおりの音に戻ります。
+
+できること
+• タブごとの音量を 0〜500% で調整。スライダーの左半分はふだんの音量、右半分はブーストです。
+• 音割れしないブースト。100% を超えてもバリバリしません。タブごとにリミッターを内蔵しているので、あるタブをブーストしてもほかのタブの音量は下がりません。とにかく最大音量がほしいときはリミッターをオフにできます。
+• モノラル。左右のチャンネルを両耳で再生。片側からしか聞こえない動画に。
+• 低音ブースト。ノートパソコンのスピーカーや小型イヤホンで低音を補います。
+• ナイトモード。大きな効果音を抑えてセリフを聞き取りやすくします。声が小さく爆発音が大きい映画に。
+• 左右バランス。左右どちらかの音を下げます。聞こえ方に左右差があるときや、イヤホンを片耳だけ使うときに。
+• クイック設定。目盛りをクリックすると 0、50、100、200、300、400、500% に切り替わります。
+• ポップアップを開かずに使えるキーボードショートカット：Alt+Shift+↑/↓ で音量、Alt+Shift+M でモノラル、Alt+Shift+0 でオフ。chrome://extensions/shortcuts で変更できます。
+• 操作中のタブをまとめて表示し、それぞれにスライダーを用意。音が出ているタブも一覧表示され、移動やミュートができます。
+• 設定でライト／ダーク表示、ショートカット 1 回あたりの音量の変化量、リミッターを選べます。
+
+使い終わったら何も残らない
+多くの音量ブースターは閉じたあとも動き続け、タブに「共有中」の表示が残ります。Sotto では「オフにする」を押すとそのタブの処理がすべて終わり、共有中の表示が消えてタブは元に戻ります。操作中のタブがないとき、Sotto は何も動かしません。
+
+権限の警告について
+タブの音声を取得できる拡張機能には、Chrome がウェブサイト上のデータの読み取りと変更に関する警告を表示します。これはこの権限の標準的な警告です。Sotto がこの権限を使うのは、選んだタブの音を調整するためだけです。音声はお使いのデバイス上で処理され、そのまま再生されます。録音や送信は一切ありません。Sotto は通信を行わず、解析ツールも含まず、閲覧中のページに何も挿入しません。
+
+オープンソース
+Sotto は無料のオープンソース（GPL-3.0）なので、上記の内容はすべてご自身で確認できます。
 https://github.com/MustafaKaramn/sotto
 ```
