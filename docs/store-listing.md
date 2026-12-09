@@ -30,10 +30,12 @@ WHAT IT DOES
 • Volume per tab, from 0 to 500%. The left half of the slider covers everyday levels and the right half is boost.
 • Clean boost. Increase the volume beyond 100% without the crackle: a built-in limiter keeps boosted audio clean. Want maximum loudness at any cost? Click the Limiter badge to turn it off.
 • Mono. Plays both channels in both ears, for videos whose sound comes from one side only.
+• Bass boost. Lifts the low end for laptop speakers and small headphones.
 • Night mode. Tames loud effects and brings dialogue forward, for films with quiet voices and loud explosions.
 • Balance. Turns the left or right side down, for uneven hearing or a single earbud.
 • Keyboard shortcuts that work without opening the popup: Alt+Shift+Up/Down for volume, Alt+Shift+M for mono, Alt+Shift+0 to turn it off. You can change them at chrome://extensions/shortcuts.
-• All controlled tabs in one place, each with its own slider.
+• All controlled tabs in one place, each with its own slider, plus every tab that's playing sound, so you can jump to it or mute it.
+• Quick levels: one click for 50, 100, 150, 200 or 300%.
 
 GONE WHEN YOU'RE DONE
 Many volume boosters keep running after you close them, and the tab stays marked as "shared". With Sotto, pressing Turn off ends everything for that tab: the sharing indicator disappears and the tab goes back to normal. When no tab is controlled, Sotto runs nothing at all.
@@ -57,10 +59,12 @@ NELER YAPAR
 • Sekme başına %0 ile %500 arası ses. Kaydırıcının sol yarısı günlük seviyeler, sağ yarısı yükseltme içindir.
 • Temiz yükseltme. Sesi %100'ün üzerine cızırtısız artırın: dahili koruma, yükseltilen sesin temiz kalmasını sağlar. Ne pahasına olursa olsun en yüksek sesi mi istiyorsunuz? Koruma rozetine tıklayıp kapatabilirsiniz.
 • Mono. İki kanalı da iki kulağa verir; sesi tek taraftan gelen videolar için.
+• Bas güçlendirme. Dizüstü hoparlörleri ve küçük kulaklıklar için kalın sesleri yükseltir.
 • Gece modu. Patlamaları bastırır, diyaloğu öne çıkarır; sesleri kısık, efektleri gürültülü filmler için.
 • Denge. Sol ya da sağ tarafın sesini kısar; işitme farkı ya da tek kulaklık kullanımı için.
 • Açılır pencereyi açmadan çalışan klavye kısayolları: ses için Alt+Shift+Yukarı/Aşağı, mono için Alt+Shift+M, kapatmak için Alt+Shift+0. Kısayolları chrome://extensions/shortcuts adresinden değiştirebilirsiniz.
-• Kontrol edilen tüm sekmeler tek yerde, her biri kendi kaydırıcısıyla.
+• Kontrol edilen tüm sekmeler tek yerde, her biri kendi kaydırıcısıyla; ayrıca ses çalan tüm sekmeler, tek tıkla geçmek ya da sessize almak için.
+• Hızlı düzeyler: tek tıkla %50, 100, 150, 200 veya 300.
 
 İŞİNİZ BİTİNCE İZ BIRAKMAZ
 Birçok ses yükseltici eklenti kapattıktan sonra da çalışmaya devam edebilir ve sekme "paylaşılıyor" olarak işaretli kalır. Sotto'da Kapat'a bastığınızda o sekme için her şey biter: paylaşım göstergesi kaybolur, sekme normale döner. Hiçbir sekme kontrol edilmiyorken Sotto hiçbir şey çalıştırmaz.

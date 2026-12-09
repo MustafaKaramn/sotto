@@ -5,7 +5,7 @@
 1. Bump `version` in **both** `src/manifest.json` and `package.json`. Every upload needs a version higher than the last one.
 2. Run `npm run check`.
 3. Run `npm run pack`. This produces `dist/sotto-<version>.zip`.
-4. Load `src/` unpacked one last time and test: volume, boost, mono, night mode, balance, reset, turn off (the sharing indicator must disappear), and closing a controlled tab.
+4. Load `src/` unpacked one last time and test: volume, quick levels, boost, mono, night mode, bass, balance, reset, turn off (the sharing indicator must disappear), closing a controlled tab, the "Playing sound" list (jump and mute), and full-screen video on a controlled tab. Remove and re-add the extension once to see the welcome page.
 5. Commit, tag the release (`git tag v<version>`) and push.
 6. Upload the zip to the stores (see below).
 
@@ -35,7 +35,7 @@ Reviews usually take from a few hours to a few days. Narrow permissions and a cl
 
 - `activeTab`: Read the title and icon of the tab the user opened the popup on, and allow capturing that tab's audio when the user moves a control.
 - `tabCapture`: Capture the audio of the tab the user chose, so the extension can change its volume and channel layout. The audio is processed locally and played back immediately. It is never recorded or transmitted.
-- `storage`: Remember one user preference, whether the limiter is on or off. Nothing else is stored.
+- `storage`: Remember whether the limiter is on or off, and the days (dates only) on which the extension was used, so it can ask once whether it is useful. Nothing leaves the device.
 - `offscreen`: Host the Web Audio engine that processes the captured tab audio. Manifest V3 service workers cannot process or play audio.
 
 **Remote code**: No, I am not using remote code.

@@ -21,26 +21,31 @@
 - **Clean boost**: a look-ahead limiter keeps boosted audio from clipping or crackling. Below the clipping point it leaves the audio untouched. A **Limiter** badge lights up while it's working. Clicking the badge turns the limiter off for people who want maximum loudness at any cost. On already-loud sources, that adds about 6 dB at 500%, with audible distortion. The choice is remembered.
 - **Mono**: plays both channels in both ears. Useful for videos whose sound comes from one side only.
 - **Balance**: turns the left or right side down, for example for uneven hearing or a single earbud. Unlike a panner, it never moves one side's content into the other. It works together with mono. Drags snap to the centre, and a double-click recentres it. At the centre, audio passes through bit-exact.
+- **Quick levels**: one click for 50%, 100%, 150%, 200% or 300%.
+- **Bass boost**: lifts the low end by 6 dB below about 120 Hz, for laptop speakers and small headphones. The limiter catches the extra peaks. While it's off, it's out of the audio path.
 - **Night mode**: tames loud effects and brings dialogue forward, for films where the voices are too quiet and the explosions too loud. It lowers the bass a little, lifts the speech range and narrows the dynamic range. Measured in Chrome, quiet speech comes up about 8 dB and full-scale hits drop about 8–10 dB. While it's off, none of its processing runs.
-- **Reset**: back to 100%, stereo, night mode off, balance centred.
-- **Turn off** (the power button): stops controlling the tab completely. The capture ends, Chrome's "sharing this tab" indicator goes away, and the tab plays exactly as it did before.
-- **Keyboard shortcuts** that work without opening the popup: <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd> change the volume by 10%, <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> toggles mono, and <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>0</kbd> releases the tab. Reset and night mode have no default keys but can be assigned. You can change all of them at `chrome://extensions/shortcuts`.
+- **Reset**: back to 100%, stereo, night mode and bass boost off, balance centred.
+- **Turn off** (the power button in the header): stops controlling the tab completely. The capture ends, Chrome's "sharing this tab" indicator goes away, and the tab plays exactly as it did before.
+- **Keyboard shortcuts** that work without opening the popup: <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd> change the volume by 10%, <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> toggles mono, and <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>0</kbd> releases the tab. Reset, night mode and bass boost have no default keys but can be assigned. You can change all of them at `chrome://extensions/shortcuts`.
 - **All controlled tabs in one place**: every tab Sotto is controlling appears in the popup, with its own slider.
+- **Tabs playing sound**: other tabs that are playing sound are listed too, so you can jump to one or mute it.
+- **Welcome page** on first install: how to pin Sotto, what Chrome's sharing indicator means, and what to do if a video won't fill the screen.
+- **A one-time question** after five days of use: is Sotto useful? Yes opens the store's review page, no opens the issue tracker. It never comes back after an answer or a dismissal.
 - **English and Turkish** UI; it follows the browser language.
 
 ## Principles
 
 - **Touches nothing until you ask it to.** Opening the popup does nothing to the tab. Sotto only takes control once you move a control.
 - **Leaves nothing behind.** Releasing the last tab closes the audio engine entirely. An idle Sotto has no running page and no background work.
-- **No data, no network.** No analytics, no remote code. The only thing stored is the limiter on/off preference, locally. See [PRIVACY.md](PRIVACY.md).
+- **No data, no network.** No analytics, no remote code. The only things stored, locally, are the limiter preference and what the one-time rating question needs. See [PRIVACY.md](PRIVACY.md).
 - **No framework, no build step.** Plain JavaScript modules with JSDoc types. The whole extension is about 15 KB zipped.
 
 ## How it works
 
 ```
 popup ──► service worker ──► offscreen document (audio engine)
-            │                   tab stream → gain → [night] → mixer (stereo | mono) → balance ─┐
-            │                   tab stream → gain → [night] → mixer (stereo | mono) → balance ─┴─► limiter → speakers
+            │                   tab stream → gain → [bass] → [night] → mixer (stereo | mono) → balance ─┐
+            │                   tab stream → gain → [bass] → [night] → mixer (stereo | mono) → balance ─┴─► limiter → speakers
             └─ chrome.tabCapture.getMediaStreamId
 ```
 
@@ -92,7 +97,7 @@ The version lives in both `src/manifest.json` and `package.json`. `npm run pack`
 | `activeTab`  | Read the current tab's title and icon when you open the popup, and allow capturing it.   |
 | `tabCapture` | Capture the tab's audio so its volume and channels can be changed.                       |
 | `offscreen`  | Run the Web Audio engine in a hidden page. Manifest V3 service workers can't play audio. |
-| `storage`    | Remember whether the limiter is on or off.                                               |
+| `storage`    | Remember the limiter preference, and the data the one-time rating question needs.        |
 
 Sotto doesn't request host permissions and doesn't inject scripts into pages.
 
