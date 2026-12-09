@@ -13,16 +13,42 @@ const SAMPLES = 8;
 
 const PLATE = [0x2b, 0x2e, 0x32];
 const AMBER = [0xff, 0xb5, 0x47];
-const CAP = [0xf2, 0xf3, 0xf4];
-const WHITE = [0xff, 0xff, 0xff];
+const UNLIT = [0x5b, 0x5f, 0x64];
+const KNOB_EDGE = [0xa9, 0xae, 0xb3];
+const KNOB = [0xe9, 0xeb, 0xed];
 
-/** A lit fader on a graphite plate, painted back to front in a 0..1 box. */
+/** Nine dots on a 270° arc around the knob; the first six are lit. */
+const DOTS = Array.from({ length: 9 }, (_, i) => {
+  const angle = ((-225 + i * 33.75) * Math.PI) / 180;
+  return { x: 0.5 + 0.375 * Math.cos(angle), y: 0.5 + 0.375 * Math.sin(angle), lit: i < 6 };
+});
+/** The knob's index points at the last lit dot. */
+const INDEX_ANGLE = ((-225 + 5 * 33.75) * Math.PI) / 180;
+
+/** A volume knob on a graphite plate, painted back to front in a 0..1 box. */
 const LAYERS = [
   { color: PLATE, alpha: 1, inside: (x, y) => roundedRect(x, y, 0.22) },
-  { color: WHITE, alpha: 0.22, inside: (x, y) => capsule(x, y, 0.2, 0.8, 0.5, 0.06) },
-  { color: AMBER, alpha: 1, inside: (x, y) => capsule(x, y, 0.2, 0.6, 0.5, 0.06) },
-  { color: CAP, alpha: 1, inside: (x, y) => roundedBox(x, y, 0.6, 0.5, 0.09, 0.2, 0.04) },
-  { color: AMBER, alpha: 1, inside: (x, y) => roundedBox(x, y, 0.6, 0.5, 0.06, 0.025, 0.01) },
+  ...DOTS.map((dot) => ({
+    color: dot.lit ? AMBER : UNLIT,
+    alpha: 1,
+    inside: (/** @type {number} */ x, /** @type {number} */ y) => circle(x, y, dot.x, dot.y, 0.045),
+  })),
+  { color: KNOB_EDGE, alpha: 1, inside: (x, y) => circle(x, y, 0.5, 0.5, 0.265) },
+  { color: KNOB, alpha: 1, inside: (x, y) => circle(x, y, 0.5, 0.5, 0.245) },
+  {
+    color: AMBER,
+    alpha: 1,
+    inside: (x, y) =>
+      segment(
+        x,
+        y,
+        0.5 + 0.06 * Math.cos(INDEX_ANGLE),
+        0.5 + 0.06 * Math.sin(INDEX_ANGLE),
+        0.5 + 0.19 * Math.cos(INDEX_ANGLE),
+        0.5 + 0.19 * Math.sin(INDEX_ANGLE),
+        0.035,
+      ),
+  },
 ];
 
 mkdirSync(OUT_DIR, { recursive: true });
@@ -86,17 +112,17 @@ function roundedRect(x, y, radius) {
   return dx * dx + dy * dy <= radius * radius;
 }
 
-function capsule(x, y, x0, x1, cy, halfWidth) {
-  const dx = x - Math.min(Math.max(x, x0), x1);
-  const dy = y - cy;
-  return dx * dx + dy * dy <= halfWidth * halfWidth;
+/** A disc centred on (cx, cy). */
+function circle(x, y, cx, cy, radius) {
+  return (x - cx) ** 2 + (y - cy) ** 2 <= radius * radius;
 }
 
-/** A rounded rectangle centred on (cx, cy) with half sizes hw, hh. */
-function roundedBox(x, y, cx, cy, hw, hh, radius) {
-  const dx = Math.max(Math.abs(x - cx) - (hw - radius), 0);
-  const dy = Math.max(Math.abs(y - cy) - (hh - radius), 0);
-  return dx * dx + dy * dy <= radius * radius;
+/** A line from (x0, y0) to (x1, y1) with round ends, halfWidth thick on each side. */
+function segment(x, y, x0, y0, x1, y1, halfWidth) {
+  const dx = x1 - x0;
+  const dy = y1 - y0;
+  const t = Math.max(0, Math.min(1, ((x - x0) * dx + (y - y0) * dy) / (dx * dx + dy * dy)));
+  return (x - x0 - t * dx) ** 2 + (y - y0 - t * dy) ** 2 <= halfWidth * halfWidth;
 }
 
 /**
