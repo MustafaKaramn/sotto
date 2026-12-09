@@ -28,7 +28,7 @@
   --amber-glow: rgb(255 181 71 / 0.55);
   --amber-unlit: rgb(255 181 71 / 0.2);
   --amber-ink: #a8650c;
-  --hot: #ff6b3d;
+  --hot: #ffe3ad;
 
   --font: 'Barlow Semi Condensed', system-ui, sans-serif;
   --font-display: 'Barlow Condensed', 'Barlow Semi Condensed', system-ui, sans-serif;
@@ -299,7 +299,7 @@ svg {
 
 .meter i[data-lit][data-hot] {
   background: var(--hot);
-  box-shadow: 0 0 5px rgb(255 107 61 / 0.7);
+  box-shadow: 0 0 7px rgb(255 227 173 / 0.8);
 }
 
 .display__hint {
