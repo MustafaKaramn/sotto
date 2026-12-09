@@ -13,41 +13,29 @@ const SAMPLES = 8;
 
 const PLATE = [0x2b, 0x2e, 0x32];
 const AMBER = [0xff, 0xb5, 0x47];
-const UNLIT = [0x5b, 0x5f, 0x64];
+const UNLIT = [0x55, 0x59, 0x5e];
 const KNOB_EDGE = [0xa9, 0xae, 0xb3];
 const KNOB = [0xe9, 0xeb, 0xed];
+const INDEX = [0x2b, 0x2e, 0x32];
 
-/** Nine dots on a 270° arc around the knob; the first six are lit. */
-const DOTS = Array.from({ length: 9 }, (_, i) => {
-  const angle = ((-225 + i * 33.75) * Math.PI) / 180;
-  return { x: 0.5 + 0.375 * Math.cos(angle), y: 0.5 + 0.375 * Math.sin(angle), lit: i < 6 };
-});
-/** The knob's index points at the last lit dot. */
-const INDEX_ANGLE = ((-225 + 5 * 33.75) * Math.PI) / 180;
+/** The scale: a 270° arc around the knob, lit from its start to LIT_END. */
+const ARC_RADIUS = 0.375;
+const ARC_HALF_WIDTH = 0.036;
+const ARC_START = 135;
+const ARC_END = 405;
+const LIT_END = 315;
 
 /** A volume knob on a graphite plate, painted back to front in a 0..1 box. */
 const LAYERS = [
   { color: PLATE, alpha: 1, inside: (x, y) => roundedRect(x, y, 0.22) },
-  ...DOTS.map((dot) => ({
-    color: dot.lit ? AMBER : UNLIT,
-    alpha: 1,
-    inside: (/** @type {number} */ x, /** @type {number} */ y) => circle(x, y, dot.x, dot.y, 0.045),
-  })),
-  { color: KNOB_EDGE, alpha: 1, inside: (x, y) => circle(x, y, 0.5, 0.5, 0.265) },
-  { color: KNOB, alpha: 1, inside: (x, y) => circle(x, y, 0.5, 0.5, 0.245) },
+  { color: UNLIT, alpha: 1, inside: (x, y) => arc(x, y, ARC_START, ARC_END) },
+  { color: AMBER, alpha: 1, inside: (x, y) => arc(x, y, ARC_START, LIT_END) },
+  { color: KNOB_EDGE, alpha: 1, inside: (x, y) => circle(x, y, 0.5, 0.5, 0.255) },
+  { color: KNOB, alpha: 1, inside: (x, y) => circle(x, y, 0.5, 0.5, 0.235) },
   {
-    color: AMBER,
+    color: INDEX,
     alpha: 1,
-    inside: (x, y) =>
-      segment(
-        x,
-        y,
-        0.5 + 0.06 * Math.cos(INDEX_ANGLE),
-        0.5 + 0.06 * Math.sin(INDEX_ANGLE),
-        0.5 + 0.19 * Math.cos(INDEX_ANGLE),
-        0.5 + 0.19 * Math.sin(INDEX_ANGLE),
-        0.035,
-      ),
+    inside: (x, y) => segment(x, y, ...polar(LIT_END, 0.07), ...polar(LIT_END, 0.18), 0.03),
   },
 ];
 
@@ -110,6 +98,25 @@ function roundedRect(x, y, radius) {
   const dx = Math.max(radius - x, x - (1 - radius), 0);
   const dy = Math.max(radius - y, y - (1 - radius), 0);
   return dx * dx + dy * dy <= radius * radius;
+}
+
+/**
+ * @param {number} degrees Clockwise from 3 o'clock.
+ * @param {number} radius
+ * @returns {[number, number]} A point at that angle and distance from the centre.
+ */
+function polar(degrees, radius) {
+  const angle = (degrees * Math.PI) / 180;
+  return [0.5 + radius * Math.cos(angle), 0.5 + radius * Math.sin(angle)];
+}
+
+/** A band along the scale's circle from one angle to another, with round ends. */
+function arc(x, y, from, to) {
+  const distance = Math.hypot(x - 0.5, y - 0.5);
+  let angle = (Math.atan2(y - 0.5, x - 0.5) * 180) / Math.PI;
+  while (angle < from) angle += 360;
+  if (angle <= to && Math.abs(distance - ARC_RADIUS) <= ARC_HALF_WIDTH) return true;
+  return [from, to].some((end) => circle(x, y, ...polar(end, ARC_RADIUS), ARC_HALF_WIDTH));
 }
 
 /** A disc centred on (cx, cy). */
