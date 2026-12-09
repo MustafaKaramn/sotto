@@ -75,24 +75,11 @@
       </div>
     </div>
 
+    <script src="copy.js"></script>
     <script>
-      const COPY = {
-        en: {
-          headline: 'No crackle, even at 500%.',
-          body: 'Ordinary boosters cut off loud peaks, and you hear that as crackle. Sotto’s limiter turns them down a moment before they clip.',
-          clip: ['Ordinary boost, 400%', 'Clipping'],
-          clean: ['Sotto, 400%', 'Clean'],
-        },
-        tr: {
-          headline: '%500’de bile cızırtı yok.',
-          body: 'Sıradan yükselticiler yüksek tepeleri keser; bu da cızırtı olarak duyulur. Sotto’nun koruması onları kırpılmadan hemen önce kısar.',
-          clip: ['Sıradan yükseltme, %400', 'Kırpılıyor'],
-          clean: ['Sotto, %400', 'Temiz'],
-        },
-      };
       const lang = new URLSearchParams(location.search).get('lang') ?? 'en';
-      const copy = COPY[lang];
-      document.documentElement.lang = lang;
+      const copy = window.STORE_COPY[lang].clean;
+      document.documentElement.lang = lang.replace('_', '-');
       document.getElementById('headline').textContent = copy.headline;
       document.getElementById('body').textContent = copy.body;
       [

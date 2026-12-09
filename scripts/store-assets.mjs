@@ -23,6 +23,9 @@ const TYPES = {
   '.png': 'image/png',
 };
 
+/** Store languages; each needs src/_locales/<lang> and an entry in store/copy.js. */
+const LANGUAGES = ['en', 'tr', 'es', 'pt_BR', 'de', 'fr', 'ru', 'hi', 'id', 'ja'];
+
 /** Each scene shows the popup in the theme named here, so the listing shows both. */
 const SCENES = [
   { name: 'boost', page: 'scene', dark: true },
@@ -31,7 +34,7 @@ const SCENES = [
   { name: 'release', page: 'scene', dark: true },
 ];
 const IMAGES = [
-  ...['en', 'tr'].flatMap((lang) =>
+  ...LANGUAGES.flatMap((lang) =>
     SCENES.map(({ name, page, dark }, index) => ({
       file: `screenshot-${lang}-${index + 1}-${name}.png`,
       page: `/store/${page}.html?scene=${name}&lang=${lang}`,
@@ -90,7 +93,8 @@ function previewPopup() {
   const html = readFileSync(join(ROOT, 'src', 'popup', 'popup.html'), 'utf8');
   return html.replace(
     '<head>',
-    '<head><base href="/src/popup/" /><script src="/store/stub.js"></script>' +
+    '<head><base href="/src/popup/" /><script src="/store/copy.js"></script>' +
+      '<script src="/store/stub.js"></script>' +
       '<style>*, *::before, *::after { transition: none !important; }</style>',
   );
 }
