@@ -1,8 +1,8 @@
 /** First-run page: how to pin Sotto, what the sharing icon means, and shortcuts. */
+import { followTheme, localize } from '../shared/page.js';
 
-for (const el of document.querySelectorAll('[data-i18n]')) {
-  el.textContent = chrome.i18n.getMessage(/** @type {HTMLElement} */ (el).dataset.i18n ?? '');
-}
+void followTheme();
+localize(document);
 document.documentElement.lang = chrome.i18n.getUILanguage();
 document.title = `Sotto – ${chrome.i18n.getMessage('welcomeTitle')}`;
 

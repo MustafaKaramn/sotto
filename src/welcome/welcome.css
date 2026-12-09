@@ -1,33 +1,4 @@
 /* The welcome page uses the popup's panel: brushed plate, smoked glass, amber light. */
-:root {
-  color-scheme: light dark;
-
-  --plate-top: #eceeef;
-  --plate-bottom: #d6d9db;
-  --brush: rgb(255 255 255 / 0.06);
-  --ink: #1f2327;
-  --engrave: #5a6066;
-  --emboss: rgb(255 255 255 / 0.65);
-  --inset: rgb(0 0 0 / 0.04);
-  --edge: #c3c7ca;
-  --amber: #ffb547;
-  --amber-ink: #a8650c;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --plate-top: #34373b;
-    --plate-bottom: #222528;
-    --brush: rgb(255 255 255 / 0.025);
-    --ink: #eceef0;
-    --engrave: #a2a8ae;
-    --emboss: rgb(0 0 0 / 0.6);
-    --inset: rgb(0 0 0 / 0.18);
-    --edge: #191b1d;
-    --amber-ink: #ffb547;
-  }
-}
-
 * {
   box-sizing: border-box;
 }

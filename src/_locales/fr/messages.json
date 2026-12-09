@@ -1,0 +1,248 @@
+{
+  "extName": {
+    "message": "Sotto – Amplificateur de volume et réglage du son par onglet"
+  },
+  "extDescription": {
+    "message": "Augmentez le volume de chaque onglet jusqu'à 500 % sans distorsion. En plus : renfort des basses, mode nuit, mono et balance."
+  },
+  "actionTitle": {
+    "message": "Sotto : volume de l'onglet"
+  },
+  "volume": {
+    "message": "Volume"
+  },
+  "limiter": {
+    "message": "Limiteur"
+  },
+  "limiterHintOn": {
+    "message": "Limiteur activé : empêche le son amplifié de saturer. Tant qu'il est allumé, monter davantage compresse le son au lieu de le rendre plus fort. Cliquez pour le désactiver."
+  },
+  "limiterHintOff": {
+    "message": "Limiteur désactivé : les passages forts du son amplifié vont saturer et grésiller, dans tous les onglets. Cliquez pour le réactiver."
+  },
+  "limiterOffLamp": {
+    "message": "Limiteur coupé"
+  },
+  "statusIdle": {
+    "message": "Éteint"
+  },
+  "statusActive": {
+    "message": "Actif"
+  },
+  "mono": {
+    "message": "Mono"
+  },
+  "monoHint": {
+    "message": "Son mono : les deux canaux dans les deux oreilles (corrige un son qui ne sort que d'un côté)"
+  },
+  "night": {
+    "message": "Nuit"
+  },
+  "nightHint": {
+    "message": "Mode nuit : atténue les effets forts et met les dialogues en avant"
+  },
+  "balance": {
+    "message": "Balance"
+  },
+  "balanceHint": {
+    "message": "Balance gauche/droite. Double-cliquez pour centrer."
+  },
+  "left": {
+    "message": "G"
+  },
+  "right": {
+    "message": "D"
+  },
+  "balanceCenter": {
+    "message": "Centre"
+  },
+  "reset": {
+    "message": "Réinitialiser"
+  },
+  "resetHint": {
+    "message": "Retour aux réglages par défaut : 100 %, stéréo, mode nuit et basses désactivés, balance centrée"
+  },
+  "release": {
+    "message": "Désactiver"
+  },
+  "releaseHint": {
+    "message": "Désactive Sotto pour cet onglet. Son son redevient exactement comme avant."
+  },
+  "otherTabs": {
+    "message": "Autres onglets actifs"
+  },
+  "goToTab": {
+    "message": "Aller à l'onglet"
+  },
+  "releaseTab": {
+    "message": "Désactiver pour cet onglet"
+  },
+  "noticeRestricted": {
+    "message": "Le navigateur ne permet pas de contrôler le son sur cette page."
+  },
+  "noticeFailed": {
+    "message": "Impossible de prendre le contrôle de cet onglet. Rechargez la page et réessayez."
+  },
+  "shortcuts": {
+    "message": "Raccourcis clavier"
+  },
+  "commandVolumeUp": {
+    "message": "Monter le volume"
+  },
+  "commandVolumeDown": {
+    "message": "Baisser le volume"
+  },
+  "commandMono": {
+    "message": "Activer/désactiver le mono"
+  },
+  "commandReset": {
+    "message": "Rétablir les réglages par défaut"
+  },
+  "commandRelease": {
+    "message": "Désactiver pour l'onglet actuel"
+  },
+  "commandNight": {
+    "message": "Activer/désactiver le mode nuit"
+  },
+  "bass": {
+    "message": "Basses"
+  },
+  "bassHint": {
+    "message": "Renfort des basses : relève les graves pour les haut-parleurs d'ordinateur portable et les petits écouteurs"
+  },
+  "presets": {
+    "message": "Niveaux de volume rapides"
+  },
+  "audibleTabs": {
+    "message": "Diffusent du son"
+  },
+  "muteTab": {
+    "message": "Couper le son de cet onglet"
+  },
+  "unmuteTab": {
+    "message": "Réactiver le son de cet onglet"
+  },
+  "pauseTab": {
+    "message": "Mettre cet onglet en pause"
+  },
+  "playTab": {
+    "message": "Lire cet onglet"
+  },
+  "ratingQuestion": {
+    "message": "Sotto vous est-il utile ?"
+  },
+  "ratingYes": {
+    "message": "Oui, le noter"
+  },
+  "ratingNo": {
+    "message": "Pas vraiment"
+  },
+  "ratingDismiss": {
+    "message": "Ne plus demander"
+  },
+  "noticeBusy": {
+    "message": "Une autre extension utilise déjà le son de cet onglet. Désactivez-la, puis réessayez."
+  },
+  "commandBass": {
+    "message": "Activer/désactiver le renfort des basses"
+  },
+  "welcomeTitle": {
+    "message": "Sotto est prêt"
+  },
+  "welcomeLead": {
+    "message": "Montez, baissez ou coupez le son de n'importe quel onglet sans toucher aux autres. L'essentiel en 30 secondes."
+  },
+  "welcomePinTitle": {
+    "message": "Épinglez-le à la barre d'outils"
+  },
+  "welcomePinBody": {
+    "message": "Cliquez sur l'icône en forme de pièce de puzzle en haut à droite du navigateur, puis sur l'épingle à côté de Sotto. Il sera ensuite à un clic."
+  },
+  "welcomeTryTitle": {
+    "message": "Ouvrez-le sur un onglet qui diffuse du son"
+  },
+  "welcomeTryBody": {
+    "message": "Rien ne change tant que vous ne touchez pas à un réglage. La moitié gauche du curseur va de 0 à 100 %, la moitié droite amplifie jusqu'à 500 %, et le limiteur garde un son propre."
+  },
+  "welcomeIndicatorTitle": {
+    "message": "À propos de l'icône « partage de cet onglet »"
+  },
+  "welcomeIndicatorBody": {
+    "message": "Chrome l'affiche dès qu'une extension traite le son d'un onglet. Rien n'est enregistré ni envoyé. Appuyez sur le bouton marche/arrêt de Sotto et l'icône disparaît."
+  },
+  "welcomeFullscreenTitle": {
+    "message": "Si une vidéo ne passe pas vraiment en plein écran"
+  },
+  "welcomeFullscreenBody": {
+    "message": "Pendant que le son d'un onglet est traité, certains sites gardent la vidéo plein écran dans la fenêtre du navigateur. Appuyez sur F11 (ou Ctrl+Cmd+F sur Mac) pour remplir l'écran."
+  },
+  "welcomeShortcutsTitle": {
+    "message": "Raccourcis clavier"
+  },
+  "welcomeShortcutsBody": {
+    "message": "Alt+Maj+Haut/Bas règle le volume, Alt+Maj+M active le mono et Alt+Maj+0 désactive Sotto pour l'onglet, sans ouvrir la fenêtre."
+  },
+  "welcomeOpenShortcuts": {
+    "message": "Modifier les raccourcis"
+  },
+  "welcomePrivacy": {
+    "message": "Aucune collecte de données, aucune requête réseau, code source ouvert."
+  },
+  "idleHint": {
+    "message": "Sotto est désactivé pour cet onglet. Déplacez le curseur pour commencer."
+  },
+  "settingsTitle": {
+    "message": "Paramètres"
+  },
+  "themeTitle": {
+    "message": "Apparence"
+  },
+  "themeBody": {
+    "message": "Système suit le mode clair ou sombre de votre navigateur."
+  },
+  "themeSystem": {
+    "message": "Système"
+  },
+  "themeLight": {
+    "message": "Clair"
+  },
+  "themeDark": {
+    "message": "Sombre"
+  },
+  "stepTitle": {
+    "message": "Pas des raccourcis"
+  },
+  "stepBody": {
+    "message": "De combien le volume change à chaque appui sur les raccourcis pour monter et baisser le volume."
+  },
+  "limiterBody": {
+    "message": "Empêche le son amplifié de saturer, dans tous les onglets. Ne le désactivez que si vous voulez le signal brut."
+  },
+  "settingOn": {
+    "message": "Activé"
+  },
+  "settingOff": {
+    "message": "Désactivé"
+  },
+  "settingSaved": {
+    "message": "Enregistré"
+  },
+  "linksTitle": {
+    "message": "Aide et informations"
+  },
+  "linkWelcome": {
+    "message": "Prise en main"
+  },
+  "linkRate": {
+    "message": "Noter Sotto"
+  },
+  "linkFeedback": {
+    "message": "Signaler un problème"
+  },
+  "linkPrivacy": {
+    "message": "Politique de confidentialité"
+  },
+  "linkSource": {
+    "message": "Code source"
+  }
+}

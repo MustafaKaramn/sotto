@@ -23,6 +23,10 @@
   "limiterHintOff": {
     "message": "Limiter off: loud parts of boosted sound will clip and crackle, for every tab. Click to turn it back on."
   },
+  "limiterOffLamp": {
+    "message": "Limiter off",
+    "description": "Shown on the display in place of \"Limiter\" while the limiter is turned off."
+  },
   "statusIdle": {
     "message": "Off",
     "description": "Sotto is not doing anything to this tab."
@@ -89,10 +93,10 @@
     "message": "Keyboard shortcuts"
   },
   "commandVolumeUp": {
-    "message": "Volume up (10%)"
+    "message": "Volume up"
   },
   "commandVolumeDown": {
-    "message": "Volume down (10%)"
+    "message": "Volume down"
   },
   "commandMono": {
     "message": "Toggle mono"
@@ -123,6 +127,12 @@
   },
   "unmuteTab": {
     "message": "Unmute this tab"
+  },
+  "pauseTab": {
+    "message": "Pause this tab"
+  },
+  "playTab": {
+    "message": "Play this tab"
   },
   "ratingQuestion": {
     "message": "Is Sotto useful to you?"
@@ -186,5 +196,61 @@
   },
   "idleHint": {
     "message": "Sotto is off for this tab. Move the slider to start."
+  },
+  "settingsTitle": {
+    "message": "Settings",
+    "description": "Title of the settings page and the popup link to it."
+  },
+  "themeTitle": {
+    "message": "Appearance"
+  },
+  "themeBody": {
+    "message": "System follows your browser's light or dark mode."
+  },
+  "themeSystem": {
+    "message": "System"
+  },
+  "themeLight": {
+    "message": "Light"
+  },
+  "themeDark": {
+    "message": "Dark"
+  },
+  "stepTitle": {
+    "message": "Shortcut step"
+  },
+  "stepBody": {
+    "message": "How much each press of the volume up and down shortcuts changes the volume."
+  },
+  "limiterBody": {
+    "message": "Keeps boosted sound from distorting, on every tab. Turn it off only if you want the unprocessed signal."
+  },
+  "settingOn": {
+    "message": "On"
+  },
+  "settingOff": {
+    "message": "Off"
+  },
+  "settingSaved": {
+    "message": "Saved",
+    "description": "Announced to screen readers after a setting changes."
+  },
+  "linksTitle": {
+    "message": "Help and info"
+  },
+  "linkWelcome": {
+    "message": "Getting started"
+  },
+  "linkRate": {
+    "message": "Rate Sotto"
+  },
+  "linkFeedback": {
+    "message": "Report a problem"
+  },
+  "linkPrivacy": {
+    "message": "Privacy policy"
+  },
+  "linkSource": {
+    "message": "Source code"
   }
 }

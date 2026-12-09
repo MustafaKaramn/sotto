@@ -1,0 +1,248 @@
+{
+  "extName": {
+    "message": "Sotto – Amplificador de volume e controle de volume por aba"
+  },
+  "extDescription": {
+    "message": "Aumente o volume de qualquer aba até 500% sem distorção. E mais: reforço de graves, modo noturno, mono e balanço."
+  },
+  "actionTitle": {
+    "message": "Sotto: volume da aba"
+  },
+  "volume": {
+    "message": "Volume"
+  },
+  "limiter": {
+    "message": "Limitador"
+  },
+  "limiterHintOn": {
+    "message": "Limitador ligado: impede que o som amplificado distorça. Enquanto ele está aceso, aumentar mais comprime o som em vez de deixá-lo mais alto. Clique para desligar."
+  },
+  "limiterHintOff": {
+    "message": "Limitador desligado: as partes altas do som amplificado vão estourar e chiar, em todas as abas. Clique para ligar de novo."
+  },
+  "limiterOffLamp": {
+    "message": "Sem limitador"
+  },
+  "statusIdle": {
+    "message": "Desligado"
+  },
+  "statusActive": {
+    "message": "Ativo"
+  },
+  "mono": {
+    "message": "Mono"
+  },
+  "monoHint": {
+    "message": "Áudio mono: toca os dois canais nos dois ouvidos (resolve o som que sai só de um lado)"
+  },
+  "night": {
+    "message": "Noite"
+  },
+  "nightHint": {
+    "message": "Modo noturno: suaviza efeitos altos e destaca os diálogos"
+  },
+  "balance": {
+    "message": "Balanço"
+  },
+  "balanceHint": {
+    "message": "Balanço esquerda/direita. Clique duas vezes para centralizar."
+  },
+  "left": {
+    "message": "E"
+  },
+  "right": {
+    "message": "D"
+  },
+  "balanceCenter": {
+    "message": "Centro"
+  },
+  "reset": {
+    "message": "Redefinir"
+  },
+  "resetHint": {
+    "message": "Voltar ao padrão: 100%, estéreo, modo noturno e graves desligados, balanço centralizado"
+  },
+  "release": {
+    "message": "Desligar"
+  },
+  "releaseHint": {
+    "message": "Desliga o Sotto nesta aba. O som dela volta a ser exatamente como era."
+  },
+  "otherTabs": {
+    "message": "Outras abas ativas"
+  },
+  "goToTab": {
+    "message": "Ir para a aba"
+  },
+  "releaseTab": {
+    "message": "Desligar nesta aba"
+  },
+  "noticeRestricted": {
+    "message": "O navegador não permite controlar o áudio nesta página."
+  },
+  "noticeFailed": {
+    "message": "Não foi possível controlar esta aba. Recarregue a página e tente de novo."
+  },
+  "shortcuts": {
+    "message": "Atalhos de teclado"
+  },
+  "commandVolumeUp": {
+    "message": "Aumentar volume"
+  },
+  "commandVolumeDown": {
+    "message": "Diminuir volume"
+  },
+  "commandMono": {
+    "message": "Ligar/desligar mono"
+  },
+  "commandReset": {
+    "message": "Redefinir para o padrão"
+  },
+  "commandRelease": {
+    "message": "Desligar na aba atual"
+  },
+  "commandNight": {
+    "message": "Ligar/desligar modo noturno"
+  },
+  "bass": {
+    "message": "Graves"
+  },
+  "bassHint": {
+    "message": "Reforço de graves: realça os tons baixos em alto-falantes de notebook e fones pequenos"
+  },
+  "presets": {
+    "message": "Níveis de volume rápidos"
+  },
+  "audibleTabs": {
+    "message": "Tocando som"
+  },
+  "muteTab": {
+    "message": "Silenciar esta aba"
+  },
+  "unmuteTab": {
+    "message": "Reativar o som desta aba"
+  },
+  "pauseTab": {
+    "message": "Pausar esta aba"
+  },
+  "playTab": {
+    "message": "Reproduzir esta aba"
+  },
+  "ratingQuestion": {
+    "message": "O Sotto é útil para você?"
+  },
+  "ratingYes": {
+    "message": "Sim, avaliar"
+  },
+  "ratingNo": {
+    "message": "Nem tanto"
+  },
+  "ratingDismiss": {
+    "message": "Não perguntar de novo"
+  },
+  "noticeBusy": {
+    "message": "Outra extensão já está usando o som desta aba. Desligue-a lá e tente de novo."
+  },
+  "commandBass": {
+    "message": "Ligar/desligar reforço de graves"
+  },
+  "welcomeTitle": {
+    "message": "O Sotto está pronto"
+  },
+  "welcomeLead": {
+    "message": "Aumente, diminua ou desligue o som de qualquer aba sem mexer nas outras. Veja o que saber em 30 segundos."
+  },
+  "welcomePinTitle": {
+    "message": "Fixe na barra de ferramentas"
+  },
+  "welcomePinBody": {
+    "message": "Clique no ícone de quebra-cabeça no canto superior direito do navegador e depois no alfinete ao lado do Sotto. A partir daí, ele fica a um clique."
+  },
+  "welcomeTryTitle": {
+    "message": "Abra em uma aba com som"
+  },
+  "welcomeTryBody": {
+    "message": "Nada muda até você mexer em um controle. A metade esquerda do controle deslizante vai de 0 a 100%, a metade direita amplifica até 500%, e o limitador mantém o som limpo."
+  },
+  "welcomeIndicatorTitle": {
+    "message": "Sobre o ícone de \"compartilhando esta aba\""
+  },
+  "welcomeIndicatorBody": {
+    "message": "O Chrome mostra esse ícone sempre que uma extensão processa o som de uma aba. Nada é gravado nem enviado. Aperte o botão de desligar do Sotto e o ícone some."
+  },
+  "welcomeFullscreenTitle": {
+    "message": "Se um vídeo não ocupar a tela inteira"
+  },
+  "welcomeFullscreenBody": {
+    "message": "Enquanto o som de uma aba está sendo processado, alguns sites mantêm o vídeo em tela cheia dentro da janela do navegador. Aperte F11 (ou Ctrl+Cmd+F no Mac) para preencher a tela."
+  },
+  "welcomeShortcutsTitle": {
+    "message": "Atalhos de teclado"
+  },
+  "welcomeShortcutsBody": {
+    "message": "Alt+Shift+Cima/Baixo muda o volume, Alt+Shift+M liga o mono e Alt+Shift+0 desliga o Sotto na aba, sem abrir o pop-up."
+  },
+  "welcomeOpenShortcuts": {
+    "message": "Alterar atalhos"
+  },
+  "welcomePrivacy": {
+    "message": "Sem coleta de dados, sem conexões à internet, código aberto."
+  },
+  "idleHint": {
+    "message": "O Sotto está desligado nesta aba. Mova o controle deslizante para começar."
+  },
+  "settingsTitle": {
+    "message": "Configurações"
+  },
+  "themeTitle": {
+    "message": "Aparência"
+  },
+  "themeBody": {
+    "message": "Sistema segue o modo claro ou escuro do navegador."
+  },
+  "themeSystem": {
+    "message": "Sistema"
+  },
+  "themeLight": {
+    "message": "Claro"
+  },
+  "themeDark": {
+    "message": "Escuro"
+  },
+  "stepTitle": {
+    "message": "Passo dos atalhos"
+  },
+  "stepBody": {
+    "message": "Quanto o volume muda a cada vez que você aperta os atalhos de aumentar e diminuir o volume."
+  },
+  "limiterBody": {
+    "message": "Impede que o som amplificado distorça, em todas as abas. Desligue só se quiser o sinal sem processamento."
+  },
+  "settingOn": {
+    "message": "Ligado"
+  },
+  "settingOff": {
+    "message": "Desligado"
+  },
+  "settingSaved": {
+    "message": "Salvo"
+  },
+  "linksTitle": {
+    "message": "Ajuda e informações"
+  },
+  "linkWelcome": {
+    "message": "Primeiros passos"
+  },
+  "linkRate": {
+    "message": "Avaliar o Sotto"
+  },
+  "linkFeedback": {
+    "message": "Relatar um problema"
+  },
+  "linkPrivacy": {
+    "message": "Política de privacidade"
+  },
+  "linkSource": {
+    "message": "Código-fonte"
+  }
+}

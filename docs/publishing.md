@@ -5,7 +5,7 @@
 1. Bump `version` in **both** `src/manifest.json` and `package.json`. Every upload needs a version higher than the last one.
 2. Run `npm run check`.
 3. Run `npm run pack`. This produces `dist/sotto-<version>.zip`.
-4. Load `src/` unpacked one last time and test: volume, quick levels, boost, mono, night mode, bass, balance, reset, turn off (the sharing indicator must disappear), closing a controlled tab, the "Playing sound" list (jump and mute), and full-screen video on a controlled tab. Remove and re-add the extension once to see the welcome page.
+4. Load `src/` unpacked one last time and test: volume, quick levels, boost, mono, night mode, bass, balance, reset, turn off (the sharing indicator must disappear), closing a controlled tab, the "Playing sound" list (jump, pause/play and mute), the settings page, and full-screen video on a controlled tab. Remove and re-add the extension once to see the welcome page.
 5. Commit, tag the release (`git tag v<version>`) and push.
 6. Upload the zip to the stores (see below).
 
@@ -19,7 +19,7 @@
 **Each item needs**
 
 - **Package**: `dist/sotto-<version>.zip`.
-- **Store listing**: a description (ready-to-paste English and Turkish text is in [store-listing.md](store-listing.md)), at least one screenshot (1280×800 or 640×400), a 128×128 icon (the zip already has one), and a 440×280 small promo tile. `npm run store-assets` renders all of them into `store/images/`: four screenshots each in English and Turkish (the popup in a browser in dark and light theme, and the clipping versus limiter comparison), plus the small promo tile and the 1400×560 marquee tile. Each screenshot is the real popup with demo data, so run the script again whenever the UI changes. Upload the Turkish screenshots to the Turkish listing.
+- **Store listing**: a description (ready-to-paste text for all ten languages, with the search terms each one uses, is in [store-listing.md](store-listing.md)), at least one screenshot (1280×800 or 640×400), a 128×128 icon (the zip already has one), and a 440×280 small promo tile. `npm run store-assets` renders all of them into `store/images/`: four screenshots for each of the ten languages (the popup in a browser in dark and light theme, and the clipping versus limiter comparison), plus the small promo tile and the 1400×560 marquee tile. Each screenshot is the real popup with demo data, so run the script again whenever the UI changes. Upload each language's screenshots (`screenshot-<lang>-…`) to that language's listing.
 - **Privacy tab**: fill it in with the text below.
 - **Distribution**: public, and all regions unless you want to restrict them.
 
@@ -29,14 +29,17 @@ Reviews usually take from a few hours to a few days. Narrow permissions and a cl
 
 **Single purpose**
 
-> Sotto adjusts the audio of individual browser tabs the user chooses: volume (including boost above 100% with a limiter), mono, night mode (dialogue clarity) and left/right balance. It can also restore or release those tabs.
+> Sotto controls the sound of individual browser tabs the user chooses: volume (including boost above 100% with a limiter), bass boost, mono, night mode (dialogue clarity) and left/right balance. It also lists tabs that are playing sound so the user can switch to, pause or mute them.
 
 **Permission justifications**
 
 - `activeTab`: Read the title and icon of the tab the user opened the popup on, and allow capturing that tab's audio when the user moves a control.
 - `tabCapture`: Capture the audio of the tab the user chose, so the extension can change its volume and channel layout. The audio is processed locally and played back immediately. It is never recorded or transmitted.
-- `storage`: Remember whether the limiter is on or off, and the days (dates only) on which the extension was used, so it can ask once whether it is useful. Nothing leaves the device.
+- `storage`: Remember the user's settings (limiter on or off, light or dark look, shortcut step), the days (dates only) on which the extension was used, so it can ask once whether it is useful, and, until the browser closes, which tabs the user paused from the popup. Nothing leaves the device.
 - `offscreen`: Host the Web Audio engine that processes the captured tab audio. Manifest V3 service workers cannot process or play audio.
+- `tabs`: Show the title and icon of each tab that is playing sound, in the popup's list, so the user can tell them apart. Nothing is stored or transmitted.
+- `scripting`: When the user presses a tab's play/pause button in the popup, run a short function in that tab that pauses or resumes its video and audio elements. No other code is injected and nothing is read from the page.
+- **Host permission** (`<all_urls>`, optional, requested the first time the user presses play/pause): needed for `scripting` to reach the tab the user chose, which can be on any site. It is never used for anything else.
 
 **Remote code**: No, I am not using remote code.
 

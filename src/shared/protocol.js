@@ -22,7 +22,7 @@ export const Msg = Object.freeze({
   APPLY: 'apply',
   /** Offscreen -> service worker: a tab's capture ended on its own (tab closed). */
   TAB_ENDED: 'tab-ended',
-  /** Turn the shared limiter on or off (a global preference). */
+  /** Turn the limiters on or off (a global preference). */
   SET_LIMITER: 'set-limiter',
   /** Popup -> offscreen: a tab's current output level and whether the limiter is working. */
   GET_LEVEL: 'get-level',
@@ -82,13 +82,24 @@ export const VOLUME_PRESETS = Object.freeze([0, 50, 100, 200, 300, 400, 500]);
 
 /** chrome.storage.local keys. */
 export const StorageKey = Object.freeze({
-  /** Whether the shared limiter is on. */
+  /** Whether the limiters are on. */
   LIMITER: 'limiterEnabled',
   /** Distinct days (YYYY-MM-DD) on which Sotto controlled a tab; capped. */
   USAGE_DAYS: 'usageDays',
   /** Whether the rating prompt was answered or dismissed. */
   RATING_DONE: 'ratingPromptDone',
+  /** 'system', 'light' or 'dark'. */
+  THEME: 'theme',
+  /** Percent the volume shortcuts change the volume by. */
+  SHORTCUT_STEP: 'shortcutStep',
 });
+
+/** Colour themes the settings page offers; 'system' follows the browser. */
+export const THEMES = Object.freeze(['system', 'light', 'dark']);
+
+/** Steps the volume shortcuts can use, in percent. */
+export const SHORTCUT_STEPS = Object.freeze([5, 10, 25]);
+export const DEFAULT_SHORTCUT_STEP = 10;
 
 /** @param {number} volume */
 export function clampVolume(volume) {

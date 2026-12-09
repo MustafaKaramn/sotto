@@ -1,6 +1,6 @@
 /**
  * Bass boost: a low shelf that lifts everything below about 120 Hz by 6 dB,
- * for small speakers and laptops that lose the low end. The shared limiter
+ * for small speakers and laptops that lose the low end. The limiter
  * catches the extra peaks, so boosted bass never clips.
  *
  * One native node: negligible CPU, and it is out of the path while off.

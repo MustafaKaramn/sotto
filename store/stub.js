@@ -1,5 +1,6 @@
 // A fake `chrome` API that feeds the real popup with demo data for the store
-// images. Loaded before popup.js by scripts/store-assets.mjs; never shipped.
+// images. Loaded after store/copy.js and before popup.js by
+// scripts/store-assets.mjs; never shipped.
 (() => {
   const params = new URLSearchParams(location.search);
   const lang = params.get('lang') ?? 'en';
@@ -16,20 +17,7 @@
       `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><rect width="16" height="16" rx="4" fill="${color}"/><path d="M6.5 4.5l5 3.5-5 3.5z" fill="white"/></svg>`,
     );
 
-  const titles = {
-    en: [
-      'Late-night documentary: Episode 3',
-      'Lo-fi radio · beats to study to',
-      'Weekly tech podcast #142',
-      'Live concert recording',
-    ],
-    tr: [
-      'Gece belgeseli: 3. bölüm',
-      'Lo-fi radyo · çalışma müzikleri',
-      "Haftalık teknoloji podcast'i #142",
-      'Canlı konser kaydı',
-    ],
-  }[lang];
+  const { titles } = window.STORE_COPY[lang];
 
   const settings = (volume, mono = false, night = false, balance = 0, bass = false) => ({
     volume,
@@ -65,7 +53,7 @@
   window.chrome = {
     i18n: {
       getMessage: (key) => messages[key]?.message ?? key,
-      getUILanguage: () => lang,
+      getUILanguage: () => lang.replace('_', '-'),
     },
     tabs: {
       query: async (query) =>
@@ -88,6 +76,7 @@
                 favIconUrl: currentIcon,
               },
             ],
+      get: async (id) => ({ id }),
       update: async () => undefined,
       create: async () => undefined,
     },
@@ -100,11 +89,18 @@
         { name: 'release', shortcut: 'Alt+Shift+0' },
       ],
     },
-    storage: { local: { get: async () => ({}), set: async () => undefined } },
+    storage: {
+      local: { get: async () => ({}), set: async () => undefined },
+      onChanged: { addListener: () => undefined },
+      session: { get: async () => ({}), set: async () => undefined },
+    },
     runtime: {
       id: 'store-preview',
+      getManifest: () => ({ version: '1.2.0' }),
+      openOptionsPage: async () => undefined,
       sendMessage: async (message) => {
-        if (message.type === 'get-state') return { tabs, limiting, limiterEnabled: true };
+        if (message.type === 'get-state')
+          return { tabs, limiting, limiterEnabled: params.get('limiter') !== 'off' };
         if (message.type === 'get-level') return { peak: limiting ? 1.5 : -9, limiting };
         return { ok: true };
       },

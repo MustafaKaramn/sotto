@@ -5,6 +5,8 @@
  */
 import {
   DEFAULT_SETTINGS,
+  DEFAULT_SHORTCUT_STEP,
+  SHORTCUT_STEPS,
   Msg,
   StorageKey,
   Target,
@@ -32,8 +34,6 @@ const BADGE = Object.freeze({
 const BADGE_ERROR_MS = 2000;
 /** Usage days kept; only the count matters, for the rating prompt. */
 const USAGE_DAYS_KEPT = 30;
-/** Volume change per keyboard shortcut press, in percent. */
-const SHORTCUT_VOLUME_STEP = 10;
 
 /**
  * Captures in progress, so rapid slider input never captures a tab twice.
@@ -97,12 +97,12 @@ async function runCommand(command, tabId) {
     case 'volume-up':
       return update(tabId, {
         ...settings,
-        volume: clampVolume(settings.volume + SHORTCUT_VOLUME_STEP),
+        volume: clampVolume(settings.volume + (await getShortcutStep())),
       });
     case 'volume-down':
       return update(tabId, {
         ...settings,
-        volume: clampVolume(settings.volume - SHORTCUT_VOLUME_STEP),
+        volume: clampVolume(settings.volume - (await getShortcutStep())),
       });
     case 'toggle-mono':
       return update(tabId, { ...settings, mono: !settings.mono });
@@ -121,6 +121,14 @@ async function getState() {
   const limiterEnabled = await isLimiterEnabled();
   if (!(await hasOffscreenDocument())) return { tabs: [], limiting: false, limiterEnabled };
   return { ...(await send(Target.OFFSCREEN, Msg.GET_STATE)), limiterEnabled };
+}
+
+/** Volume change per keyboard shortcut press, in percent, as chosen in settings. */
+async function getShortcutStep() {
+  const { [StorageKey.SHORTCUT_STEP]: step } = await chrome.storage.local.get(
+    StorageKey.SHORTCUT_STEP,
+  );
+  return typeof step === 'number' && SHORTCUT_STEPS.includes(step) ? step : DEFAULT_SHORTCUT_STEP;
 }
 
 async function isLimiterEnabled() {

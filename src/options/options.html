@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sotto</title>
+    <link rel="icon" href="../icons/icon-32.png?v=arc" />
+    <link rel="stylesheet" href="../fonts/fonts.css" />
+    <link rel="stylesheet" href="../shared/panel.css" />
+    <link rel="stylesheet" href="options.css" />
+    <script type="module" src="options.js"></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="head">
+        <span class="badge" aria-hidden="true"
+          ><img src="../icons/icon-48.png?v=arc" alt=""
+        /></span>
+        <h1 data-i18n="settingsTitle"></h1>
+        <span class="version" id="version"></span>
+      </header>
+
+      <section class="board">
+        <div class="setting">
+          <div class="setting__text">
+            <h2 id="theme-title" data-i18n="themeTitle"></h2>
+            <p data-i18n="themeBody"></p>
+          </div>
+          <div class="selector" role="radiogroup" aria-labelledby="theme-title" id="theme">
+            <label class="key"
+              ><input type="radio" name="theme" value="system" /><span
+                data-i18n="themeSystem"
+              ></span
+            ></label>
+            <label class="key"
+              ><input type="radio" name="theme" value="light" /><span data-i18n="themeLight"></span
+            ></label>
+            <label class="key"
+              ><input type="radio" name="theme" value="dark" /><span data-i18n="themeDark"></span
+            ></label>
+          </div>
+        </div>
+
+        <div class="setting">
+          <div class="setting__text">
+            <h2 id="step-title" data-i18n="stepTitle"></h2>
+            <p data-i18n="stepBody"></p>
+          </div>
+          <div class="selector" role="radiogroup" aria-labelledby="step-title" id="step"></div>
+        </div>
+
+        <div class="setting">
+          <div class="setting__text">
+            <h2 id="limiter-title" data-i18n="limiter"></h2>
+            <p data-i18n="limiterBody"></p>
+          </div>
+          <div class="selector" role="radiogroup" aria-labelledby="limiter-title" id="limiter">
+            <label class="key"
+              ><input type="radio" name="limiter" value="on" /><span data-i18n="settingOn"></span
+            ></label>
+            <label class="key"
+              ><input type="radio" name="limiter" value="off" /><span data-i18n="settingOff"></span
+            ></label>
+          </div>
+        </div>
+      </section>
+
+      <nav class="links" aria-labelledby="links-title">
+        <h2 id="links-title" data-i18n="linksTitle"></h2>
+        <ul>
+          <li><button class="link" id="shortcuts" type="button" data-i18n="shortcuts"></button></li>
+          <li><a class="link" href="../welcome/welcome.html" data-i18n="linkWelcome"></a></li>
+          <li>
+            <a class="link" id="rate" target="_blank" rel="noopener" data-i18n="linkRate"></a>
+          </li>
+          <li>
+            <a
+              class="link"
+              href="https://github.com/MustafaKaramn/sotto/issues/new"
+              target="_blank"
+              rel="noopener"
+              data-i18n="linkFeedback"
+            ></a>
+          </li>
+          <li>
+            <a
+              class="link"
+              href="https://github.com/MustafaKaramn/sotto/blob/main/PRIVACY.md"
+              target="_blank"
+              rel="noopener"
+              data-i18n="linkPrivacy"
+            ></a>
+          </li>
+          <li>
+            <a
+              class="link"
+              href="https://github.com/MustafaKaramn/sotto"
+              target="_blank"
+              rel="noopener"
+              data-i18n="linkSource"
+            ></a>
+          </li>
+        </ul>
+      </nav>
+
+      <p class="sr-only" id="status" role="status"></p>
+    </main>
+  </body>
+</html>

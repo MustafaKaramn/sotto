@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <title>Sotto</title>
     <link rel="stylesheet" href="../fonts/fonts.css" />
+    <link rel="stylesheet" href="../shared/panel.css" />
     <link rel="stylesheet" href="popup.css" />
     <script type="module" src="popup.js"></script>
   </head>
@@ -43,6 +44,7 @@
                 type="button"
                 aria-pressed="true"
                 data-i18n="limiter"
+                data-i18n-label="limiter"
               ></button>
               <span class="lamp" id="lamp-mono" data-i18n="mono" aria-hidden="true"></span>
               <span class="lamp" id="lamp-night" data-i18n="night" aria-hidden="true"></span>
@@ -139,7 +141,10 @@
 
       <footer class="foot">
         <span class="plate" aria-hidden="true">Sotto</span>
-        <button class="link-btn" id="shortcuts" type="button" data-i18n="shortcuts"></button>
+        <span class="foot__links">
+          <button class="link-btn" id="shortcuts" type="button" data-i18n="shortcuts"></button>
+          <button class="link-btn" id="settings" type="button" data-i18n="settingsTitle"></button>
+        </span>
       </footer>
     </main>
 
@@ -150,8 +155,16 @@
           <span class="row__title"></span>
         </button>
         <span class="row__value"></span>
+        <button class="icon-btn row__play" type="button" aria-pressed="false">
+          <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 6v12M15 6v12" />
+          </svg>
+          <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 5.5v13l10.5-6.5z" />
+          </svg>
+        </button>
         <button
-          class="icon-btn"
+          class="icon-btn row__release"
           type="button"
           data-i18n-title="releaseTab"
           data-i18n-label="releaseTab"
@@ -169,6 +182,14 @@
         <button class="row__tab" type="button" data-i18n-title="goToTab">
           <img class="favicon" alt="" width="16" height="16" hidden />
           <span class="row__title"></span>
+        </button>
+        <button class="icon-btn row__play" type="button" aria-pressed="false">
+          <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 6v12M15 6v12" />
+          </svg>
+          <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 5.5v13l10.5-6.5z" />
+          </svg>
         </button>
         <button class="icon-btn row__mute" type="button" aria-pressed="false">
           <svg class="icon-sound" viewBox="0 0 24 24" aria-hidden="true">

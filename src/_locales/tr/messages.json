@@ -20,6 +20,9 @@
   "limiterHintOff": {
     "message": "Koruma kapalı: yükseltilen sesin yüksek kısımları tüm sekmelerde kırpılıp cızırdar. Tekrar açmak için tıklayın."
   },
+  "limiterOffLamp": {
+    "message": "Koruma kapalı"
+  },
   "statusIdle": {
     "message": "Kapalı"
   },
@@ -84,10 +87,10 @@
     "message": "Klavye kısayolları"
   },
   "commandVolumeUp": {
-    "message": "Sesi artır (%10)"
+    "message": "Sesi artır"
   },
   "commandVolumeDown": {
-    "message": "Sesi azalt (%10)"
+    "message": "Sesi azalt"
   },
   "commandMono": {
     "message": "Mono aç/kapat"
@@ -118,6 +121,12 @@
   },
   "unmuteTab": {
     "message": "Sekmenin sesini aç"
+  },
+  "pauseTab": {
+    "message": "Bu sekmeyi duraklat"
+  },
+  "playTab": {
+    "message": "Bu sekmeyi oynat"
   },
   "ratingQuestion": {
     "message": "Sotto işinize yarıyor mu?"
@@ -181,5 +190,59 @@
   },
   "idleHint": {
     "message": "Sotto bu sekmede kapalı. Başlamak için kaydırıcıyı oynatın."
+  },
+  "settingsTitle": {
+    "message": "Ayarlar"
+  },
+  "themeTitle": {
+    "message": "Görünüm"
+  },
+  "themeBody": {
+    "message": "Sistem, tarayıcının açık ya da koyu moduna uyar."
+  },
+  "themeSystem": {
+    "message": "Sistem"
+  },
+  "themeLight": {
+    "message": "Açık"
+  },
+  "themeDark": {
+    "message": "Koyu"
+  },
+  "stepTitle": {
+    "message": "Kısayol adımı"
+  },
+  "stepBody": {
+    "message": "Sesi artırma ve azaltma kısayollarına her basışta sesin ne kadar değişeceği."
+  },
+  "limiterBody": {
+    "message": "Yükseltilen sesin bozulmasını tüm sekmelerde önler. Yalnızca işlenmemiş sesi istiyorsanız kapatın."
+  },
+  "settingOn": {
+    "message": "Etkin"
+  },
+  "settingOff": {
+    "message": "Kapalı"
+  },
+  "settingSaved": {
+    "message": "Kaydedildi"
+  },
+  "linksTitle": {
+    "message": "Yardım ve bilgi"
+  },
+  "linkWelcome": {
+    "message": "Başlangıç rehberi"
+  },
+  "linkRate": {
+    "message": "Sotto'yu puanla"
+  },
+  "linkFeedback": {
+    "message": "Sorun bildir"
+  },
+  "linkPrivacy": {
+    "message": "Gizlilik politikası"
+  },
+  "linkSource": {
+    "message": "Kaynak kodu"
   }
 }

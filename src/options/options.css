@@ -1,0 +1,217 @@
+/*
+ * Settings, drawn as the back panel of the same component: engraved labels on
+ * a brushed plate, and selector keys whose LED shows the current choice.
+ */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background:
+    repeating-linear-gradient(90deg, var(--brush) 0 1px, transparent 1px 3px),
+    linear-gradient(var(--plate-top), var(--plate-bottom)) fixed;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font:
+    500 16px/1.45 'Barlow Semi Condensed',
+    system-ui,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.page {
+  display: grid;
+  gap: 28px;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 56px 24px 48px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.badge img {
+  display: block;
+  width: 44px;
+  height: 44px;
+}
+
+.head h1 {
+  flex: 1;
+  font:
+    600 44px/1 'Barlow Condensed',
+    system-ui,
+    sans-serif;
+}
+
+.version {
+  color: var(--engrave);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 0 var(--emboss);
+}
+
+.board {
+  border-radius: 12px;
+  background: var(--inset);
+  box-shadow:
+    inset 0 1px 3px rgb(0 0 0 / 0.12),
+    0 1px 0 var(--emboss);
+}
+
+.setting {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 24px;
+  padding: 20px 22px;
+}
+
+/* Engraved rule between settings: a dark line over a light one. */
+.setting + .setting {
+  border-top: 1px solid var(--rule);
+  box-shadow: inset 0 1px 0 var(--emboss);
+}
+
+.setting h2,
+.links h2 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.setting p {
+  max-width: 32em;
+  margin-top: 2px;
+  color: var(--engrave);
+  font-size: 15px;
+}
+
+/* Selector keys: one per choice, the chosen one pressed in with its LED lit. */
+.selector {
+  display: flex;
+  gap: 6px;
+}
+
+.key {
+  position: relative;
+  display: grid;
+  gap: 5px;
+  justify-items: start;
+  min-width: 68px;
+  padding: 8px 11px 7px;
+  border-radius: 8px;
+  background: linear-gradient(var(--key-top), var(--key-bottom));
+  box-shadow:
+    var(--panel-shadow),
+    0 2px 3px rgb(0 0 0 / 0.18),
+    inset 0 0 0 1px var(--key-edge);
+  font-size: 15px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.key::before {
+  content: '';
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+  background: rgb(127 127 127 / 0.25);
+  transition:
+    background 0.15s,
+    box-shadow 0.15s;
+}
+
+.key input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.key:has(input:checked) {
+  background: var(--key-bottom);
+  box-shadow:
+    inset 0 2px 3px rgb(0 0 0 / 0.25),
+    inset 0 0 0 1px var(--key-edge);
+}
+
+.key:has(input:checked)::before {
+  background: var(--amber);
+  box-shadow: 0 0 6px var(--amber);
+}
+
+.key:has(input:focus-visible) {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.links {
+  display: grid;
+  gap: 10px;
+  padding: 0 22px;
+}
+
+.links ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 6px 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--amber-ink);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .setting {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .key::before {
+    transition: none;
+  }
+}
