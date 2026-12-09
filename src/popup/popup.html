@@ -12,6 +12,18 @@
         <img class="favicon" id="tab-icon" alt="" width="16" height="16" hidden />
         <p class="head__title" id="tab-title"></p>
         <span class="status" id="status" data-state="idle"></span>
+        <button
+          class="icon-btn power"
+          id="release"
+          type="button"
+          data-i18n-title="releaseHint"
+          data-i18n-label="release"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v8" />
+            <path d="M6.3 7.3a8 8 0 1 0 11.4 0" />
+          </svg>
+        </button>
       </header>
 
       <section class="control" aria-labelledby="volume-label">
@@ -30,6 +42,7 @@
         <div class="slider-wrap">
           <input class="slider" id="volume" type="range" aria-labelledby="volume-label" />
         </div>
+        <div class="presets" id="presets" role="group" data-i18n-label="presets"></div>
         <div class="actions">
           <button
             class="btn"
@@ -57,19 +70,26 @@
             </svg>
             <span data-i18n="night"></span>
           </button>
+          <button
+            class="btn"
+            id="bass"
+            type="button"
+            aria-pressed="false"
+            data-i18n-title="bassHint"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="5" y="2.5" width="14" height="19" rx="2.5" />
+              <circle cx="12" cy="14.5" r="3.5" />
+              <path d="M12 6.5h.01" />
+            </svg>
+            <span data-i18n="bass"></span>
+          </button>
           <button class="btn" id="reset" type="button" data-i18n-title="resetHint">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1" />
               <path d="M3.5 4v5h5" />
             </svg>
             <span data-i18n="reset"></span>
-          </button>
-          <button class="btn" id="release" type="button" data-i18n-title="releaseHint">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 3v8" />
-              <path d="M6.3 7.3a8 8 0 1 0 11.4 0" />
-            </svg>
-            <span data-i18n="release"></span>
           </button>
         </div>
         <div class="balance">
@@ -93,6 +113,28 @@
         <h2 class="others__title" data-i18n="otherTabs"></h2>
         <ul class="others__list" id="other-list"></ul>
       </section>
+
+      <section class="others" id="audible" hidden>
+        <h2 class="others__title" data-i18n="audibleTabs"></h2>
+        <ul class="others__list" id="audible-list"></ul>
+      </section>
+
+      <aside class="rating" id="rating" hidden>
+        <p class="rating__question" data-i18n="ratingQuestion"></p>
+        <div class="rating__actions">
+          <button class="chip" id="rating-yes" type="button" data-i18n="ratingYes"></button>
+          <button class="chip" id="rating-no" type="button" data-i18n="ratingNo"></button>
+          <button
+            class="icon-btn"
+            id="rating-close"
+            type="button"
+            data-i18n-title="ratingDismiss"
+            data-i18n-label="ratingDismiss"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" /></svg>
+          </button>
+        </div>
+      </aside>
 
       <footer class="foot">
         <button class="link-btn" id="shortcuts" type="button">
@@ -123,6 +165,25 @@
         <div class="slider-wrap row__slider">
           <input class="slider slider--mini" type="range" />
         </div>
+      </li>
+    </template>
+
+    <template id="audible-row">
+      <li class="row row--audible">
+        <button class="row__tab" type="button" data-i18n-title="goToTab">
+          <img class="favicon" alt="" width="16" height="16" hidden />
+          <span class="row__title"></span>
+        </button>
+        <button class="icon-btn row__mute" type="button" aria-pressed="false">
+          <svg class="icon-sound" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" />
+            <path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" />
+          </svg>
+          <svg class="icon-muted" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" />
+            <path d="M16 9.5l5 5M21 9.5l-5 5" />
+          </svg>
+        </button>
       </li>
     </template>
   </body>

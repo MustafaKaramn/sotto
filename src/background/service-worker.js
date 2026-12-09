@@ -6,7 +6,9 @@
 import {
   DEFAULT_SETTINGS,
   Msg,
+  StorageKey,
   Target,
+  Volume,
   clampVolume,
   listen,
   send,
@@ -19,9 +21,14 @@ import {
  */
 
 const OFFSCREEN_URL = 'offscreen/offscreen.html';
-/** chrome.storage.local key for the limiter preference. */
-const LIMITER_KEY = 'limiterEnabled';
+const WELCOME_URL = 'welcome/welcome.html';
 const BADGE_COLOR = '#5b5bd6';
+const BADGE_BOOST_COLOR = '#e5701d';
+const BADGE_ERROR_COLOR = '#d6455b';
+/** How long a failed shortcut shows "!" on the toolbar button, in ms. */
+const BADGE_ERROR_MS = 2000;
+/** Usage days kept; only the count matters, for the rating prompt. */
+const USAGE_DAYS_KEPT = 30;
 /** Volume change per keyboard shortcut press, in percent. */
 const SHORTCUT_VOLUME_STEP = 10;
 
@@ -51,6 +58,12 @@ listen(Target.BACKGROUND, (message) => {
   }
 });
 
+chrome.runtime.onInstalled.addListener(({ reason }) => {
+  if (reason === chrome.runtime.OnInstalledReason.INSTALL) {
+    chrome.tabs.create({ url: WELCOME_URL }).catch(() => {});
+  }
+});
+
 // Safety net; the offscreen engine also notices when a captured tab goes away.
 chrome.tabs.onRemoved.addListener((tabId) => {
   release(tabId).catch(() => {});
@@ -60,7 +73,11 @@ chrome.tabs.onRemoved.addListener((tabId) => {
 // on the toolbar button, so it may take control of the tab without the popup.
 chrome.commands.onCommand.addListener((command, tab) => {
   if (tab?.id === undefined) return;
-  runCommand(command, tab.id).catch((error) => console.warn(`Sotto: "${command}" failed`, error));
+  const tabId = tab.id;
+  runCommand(command, tabId).catch((error) => {
+    console.warn(`Sotto: "${command}" failed`, error);
+    void flashErrorBadge(tabId);
+  });
 });
 
 /**
@@ -88,6 +105,8 @@ async function runCommand(command, tabId) {
       return update(tabId, { ...settings, mono: !settings.mono });
     case 'toggle-night':
       return update(tabId, { ...settings, night: !settings.night });
+    case 'toggle-bass':
+      return update(tabId, { ...settings, bass: !settings.bass });
     case 'reset':
       return controlled && update(tabId, { ...DEFAULT_SETTINGS });
     case 'release':
@@ -102,13 +121,15 @@ async function getState() {
 }
 
 async function isLimiterEnabled() {
-  const { [LIMITER_KEY]: enabled = true } = await chrome.storage.local.get(LIMITER_KEY);
+  const { [StorageKey.LIMITER]: enabled = true } = await chrome.storage.local.get(
+    StorageKey.LIMITER,
+  );
   return enabled;
 }
 
 /** @param {boolean} enabled */
 async function setLimiterEnabled(enabled) {
-  await chrome.storage.local.set({ [LIMITER_KEY]: enabled });
+  await chrome.storage.local.set({ [StorageKey.LIMITER]: enabled });
   if (await hasOffscreenDocument()) await send(Target.OFFSCREEN, Msg.SET_LIMITER, { enabled });
   return { ok: true };
 }
@@ -123,7 +144,22 @@ async function update(tabId, settings) {
     (await send(Target.OFFSCREEN, Msg.APPLY, { tabId, settings })).applied;
   if (!applied) await captureOnce(tabId, settings);
   await setBadge(tabId, settings.volume);
+  void recordUsageDay();
   return { ok: true };
+}
+
+/**
+ * Remembers that Sotto was used today. Only the number of distinct days is
+ * ever read, to decide when to ask for a rating; it never leaves the device.
+ */
+async function recordUsageDay() {
+  const today = new Date().toISOString().slice(0, 10);
+  const stored = await chrome.storage.local.get(StorageKey.USAGE_DAYS);
+  const days = /** @type {string[]} */ (stored[StorageKey.USAGE_DAYS] ?? []);
+  if (days.includes(today)) return;
+  await chrome.storage.local.set({
+    [StorageKey.USAGE_DAYS]: [...days, today].slice(-USAGE_DAYS_KEPT),
+  });
 }
 
 /**
@@ -186,8 +222,31 @@ async function afterRelease(tabId, remaining) {
  * @param {number} volume
  */
 async function setBadge(tabId, volume) {
-  await chrome.action.setBadgeBackgroundColor({ tabId, color: BADGE_COLOR });
+  const color = volume > Volume.DEFAULT ? BADGE_BOOST_COLOR : BADGE_COLOR;
+  await chrome.action.setBadgeBackgroundColor({ tabId, color });
   await chrome.action.setBadgeText({ tabId, text: String(volume) });
+}
+
+/**
+ * Shows "!" on the toolbar button for a moment, so a shortcut that can't work
+ * on this page (such as a browser settings page) doesn't fail silently.
+ * @param {number} tabId
+ */
+async function flashErrorBadge(tabId) {
+  try {
+    const previous = await chrome.action.getBadgeText({ tabId });
+    await chrome.action.setBadgeBackgroundColor({ tabId, color: BADGE_ERROR_COLOR });
+    await chrome.action.setBadgeText({ tabId, text: '!' });
+    await new Promise((resolve) => setTimeout(resolve, BADGE_ERROR_MS));
+    if ((await chrome.action.getBadgeText({ tabId })) !== '!') return;
+    await chrome.action.setBadgeText({ tabId, text: previous });
+    await chrome.action.setBadgeBackgroundColor({
+      tabId,
+      color: Number(previous) > Volume.DEFAULT ? BADGE_BOOST_COLOR : BADGE_COLOR,
+    });
+  } catch {
+    // The tab may have closed meanwhile.
+  }
 }
 
 async function hasOffscreenDocument() {

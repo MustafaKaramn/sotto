@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sotto</title>
+    <link rel="icon" href="../icons/icon-32.png" />
+    <link rel="stylesheet" href="welcome.css" />
+    <script type="module" src="welcome.js"></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <img class="hero__icon" src="../icons/icon-128.png" alt="" width="64" height="64" />
+        <h1 data-i18n="welcomeTitle"></h1>
+        <p class="hero__lead" data-i18n="welcomeLead"></p>
+      </header>
+
+      <ol class="steps">
+        <li class="step">
+          <span class="step__number">1</span>
+          <div>
+            <h2 data-i18n="welcomePinTitle"></h2>
+            <p data-i18n="welcomePinBody"></p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step__number">2</span>
+          <div>
+            <h2 data-i18n="welcomeTryTitle"></h2>
+            <p data-i18n="welcomeTryBody"></p>
+          </div>
+        </li>
+      </ol>
+
+      <section class="notes">
+        <article class="note">
+          <h2 data-i18n="welcomeIndicatorTitle"></h2>
+          <p data-i18n="welcomeIndicatorBody"></p>
+        </article>
+        <article class="note">
+          <h2 data-i18n="welcomeFullscreenTitle"></h2>
+          <p data-i18n="welcomeFullscreenBody"></p>
+        </article>
+        <article class="note">
+          <h2 data-i18n="welcomeShortcutsTitle"></h2>
+          <p data-i18n="welcomeShortcutsBody"></p>
+          <button
+            class="link"
+            id="shortcuts"
+            type="button"
+            data-i18n="welcomeOpenShortcuts"
+          ></button>
+        </article>
+      </section>
+
+      <footer class="foot">
+        <span data-i18n="welcomePrivacy"></span>
+        <a href="https://github.com/MustafaKaramn/sotto" target="_blank" rel="noopener">GitHub</a>
+      </footer>
+    </main>
+  </body>
+</html>

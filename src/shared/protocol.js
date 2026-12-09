@@ -45,6 +45,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   volume: Volume.DEFAULT,
   mono: false,
   night: false,
+  bass: false,
   balance: Balance.CENTER,
 });
 
@@ -58,6 +59,7 @@ export function toSettings(source) {
     volume: source.volume,
     mono: source.mono,
     night: source.night,
+    bass: source.bass ?? false,
     balance: source.balance,
   };
 }
@@ -68,9 +70,23 @@ export function isDefault(settings) {
     settings.volume === DEFAULT_SETTINGS.volume &&
     settings.mono === DEFAULT_SETTINGS.mono &&
     settings.night === DEFAULT_SETTINGS.night &&
+    settings.bass === DEFAULT_SETTINGS.bass &&
     settings.balance === DEFAULT_SETTINGS.balance
   );
 }
+
+/** Quick volume levels offered under the slider, in percent. */
+export const VOLUME_PRESETS = Object.freeze([50, 100, 150, 200, 300]);
+
+/** chrome.storage.local keys. */
+export const StorageKey = Object.freeze({
+  /** Whether the shared limiter is on. */
+  LIMITER: 'limiterEnabled',
+  /** Distinct days (YYYY-MM-DD) on which Sotto controlled a tab; capped. */
+  USAGE_DAYS: 'usageDays',
+  /** Whether the rating prompt was answered or dismissed. */
+  RATING_DONE: 'ratingPromptDone',
+});
 
 /** @param {number} volume */
 export function clampVolume(volume) {
@@ -82,6 +98,7 @@ export function clampVolume(volume) {
  * @property {number} volume Percent, `Volume.MIN`..`Volume.MAX`.
  * @property {boolean} mono Downmix to a single channel played in both ears.
  * @property {boolean} night Night mode: tame loud effects, bring dialogue forward.
+ * @property {boolean} bass Bass boost: lift the low end.
  * @property {number} balance -100 (left only) .. 0 (centre) .. 100 (right only).
  */
 

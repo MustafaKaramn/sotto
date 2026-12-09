@@ -4,7 +4,7 @@
     "description": "Extension name shown in the browser and the store."
   },
   "extDescription": {
-    "message": "Volume booster and per-tab volume control: up to 500% without distortion, plus mono, night mode and balance. Lets go when done.",
+    "message": "Volume booster and tab volume control: up to 500% without distortion, plus bass boost, night mode, mono and balance.",
     "description": "Short description, max 132 characters."
   },
   "actionTitle": {
@@ -62,7 +62,7 @@
     "message": "Reset"
   },
   "resetHint": {
-    "message": "Back to defaults: 100%, stereo, night mode off, balance centred"
+    "message": "Back to defaults: 100%, stereo, night mode and bass boost off, balance centred"
   },
   "release": {
     "message": "Turn off"
@@ -105,5 +105,83 @@
   },
   "commandNight": {
     "message": "Toggle night mode"
+  },
+  "bass": {
+    "message": "Bass"
+  },
+  "bassHint": {
+    "message": "Bass boost: lifts the low end for laptop speakers and small headphones"
+  },
+  "presets": {
+    "message": "Quick volume levels"
+  },
+  "audibleTabs": {
+    "message": "Playing sound"
+  },
+  "muteTab": {
+    "message": "Mute this tab"
+  },
+  "unmuteTab": {
+    "message": "Unmute this tab"
+  },
+  "ratingQuestion": {
+    "message": "Is Sotto useful to you?"
+  },
+  "ratingYes": {
+    "message": "Yes, rate it"
+  },
+  "ratingNo": {
+    "message": "Not really"
+  },
+  "ratingDismiss": {
+    "message": "Don't ask again"
+  },
+  "noticeBusy": {
+    "message": "Another extension is already using this tab's sound. Turn it off there, then try again."
+  },
+  "commandBass": {
+    "message": "Toggle bass boost"
+  },
+  "welcomeTitle": {
+    "message": "Sotto is ready"
+  },
+  "welcomeLead": {
+    "message": "Turn any tab up, down or off, without touching the others. Here's what to know in 30 seconds."
+  },
+  "welcomePinTitle": {
+    "message": "Pin it to the toolbar"
+  },
+  "welcomePinBody": {
+    "message": "Click the puzzle-piece icon at the top right of the browser, then the pin next to Sotto. One click away from then on."
+  },
+  "welcomeTryTitle": {
+    "message": "Open it on a tab with sound"
+  },
+  "welcomeTryBody": {
+    "message": "Nothing changes until you move a control. The left half of the slider is 0–100%, the right half boosts up to 500%, and the limiter keeps it clean."
+  },
+  "welcomeIndicatorTitle": {
+    "message": "About the \"sharing this tab\" icon"
+  },
+  "welcomeIndicatorBody": {
+    "message": "Chrome shows it whenever an extension processes a tab's sound. Nothing is recorded or sent anywhere. Press the power button in Sotto and the icon goes away."
+  },
+  "welcomeFullscreenTitle": {
+    "message": "If a video won't go fully full screen"
+  },
+  "welcomeFullscreenBody": {
+    "message": "While a tab's sound is being processed, some sites keep full-screen video inside the browser window. Press F11 (or Ctrl+Cmd+F on a Mac) to fill the screen."
+  },
+  "welcomeShortcutsTitle": {
+    "message": "Keyboard shortcuts"
+  },
+  "welcomeShortcutsBody": {
+    "message": "Alt+Shift+Up/Down changes the volume, Alt+Shift+M toggles mono and Alt+Shift+0 turns Sotto off for the tab, without opening the popup."
+  },
+  "welcomeOpenShortcuts": {
+    "message": "Change shortcuts"
+  },
+  "welcomePrivacy": {
+    "message": "No data collection, no network requests, open source."
   }
 }

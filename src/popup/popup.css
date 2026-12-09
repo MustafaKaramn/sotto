@@ -500,3 +500,116 @@ svg {
   width: 14px;
   height: 14px;
 }
+
+/* Turn off: a power button in the header, lit while Sotto controls the tab. */
+.power {
+  flex: none;
+  margin: -4px -6px -4px 0;
+}
+
+.power:not(:disabled) {
+  color: var(--accent);
+}
+
+.power:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.power:disabled:hover {
+  background: transparent;
+  color: var(--muted);
+}
+
+/* Quick volume levels ----------------------------------------------------- */
+
+.presets {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.chip {
+  flex: 1;
+  padding: 3px 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition:
+    color 0.15s,
+    border-color 0.15s,
+    background 0.15s;
+}
+
+.chip:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.chip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.chip[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.chip[data-boost][aria-pressed='true'] {
+  border-color: var(--boost);
+  background: color-mix(in srgb, var(--boost) 15%, transparent);
+  color: var(--boost);
+}
+
+.chip:disabled {
+  cursor: default;
+}
+
+/* Tabs playing sound ------------------------------------------------------ */
+
+.row--audible {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.row__mute .icon-muted,
+.row__mute[aria-pressed='true'] .icon-sound {
+  display: none;
+}
+
+.row__mute[aria-pressed='true'] .icon-muted {
+  display: block;
+}
+
+/* Rating prompt ----------------------------------------------------------- */
+
+.rating {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.rating__question {
+  margin: 0;
+  font-weight: 500;
+}
+
+.rating__actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rating__actions .chip {
+  padding: 4px 10px;
+  color: var(--text);
+}
