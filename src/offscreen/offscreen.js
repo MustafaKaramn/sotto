@@ -32,6 +32,7 @@ import { createNightChain } from './night-mode.js';
  * @property {GainNode} gain
  * @property {GainNode} mixer
  * @property {BalanceStage} balance
+ * @property {AnalyserNode} analyser Taps the tab's output for the popup's level meter.
  * @property {BiquadFilterNode | null} bass Created the first time bass boost is used.
  * @property {NightChain | null} night Created the first time night mode is used.
  * @property {{ bass: boolean, night: boolean }} wired Which optional stages are in the path.
@@ -51,6 +52,8 @@ const SMOOTHING_SECONDS = 0.015;
 /** Rewiring happens under a short fade, so switching paths never clicks. */
 const REWIRE_FADE_SECONDS = 0.004;
 const REWIRE_WAIT_MS = 25;
+/** Samples the level meter looks at: about 21 ms at 48 kHz. */
+const ANALYSER_SIZE = 1024;
 
 /** @type {Promise<Engine> | null} */
 let engine = null;
@@ -78,6 +81,8 @@ listen(Target.OFFSCREEN, async (message) => {
       setLimiterEnabled(message.limiterEnabled);
       await capture(message.tabId, message.streamId, message.settings, message.meta);
       return { ok: true };
+    case Msg.GET_LEVEL:
+      return { peak: peakDecibels(message.tabId), limiting };
     case Msg.SET_LIMITER:
       setLimiterEnabled(message.enabled);
       return { ok: true };
@@ -150,9 +155,11 @@ async function capture(tabId, streamId, settings, meta) {
     const gain = context.createGain();
     const mixer = context.createGain();
     const balance = createBalanceStage(context);
+    const analyser = new AnalyserNode(context, { fftSize: ANALYSER_SIZE });
     source.connect(gain);
     mixer.connect(balance.input);
     balance.output.connect(limiter);
+    balance.output.connect(analyser);
     /** @type {Channel} */
     const channel = {
       stream,
@@ -160,6 +167,7 @@ async function capture(tabId, streamId, settings, meta) {
       gain,
       mixer,
       balance,
+      analyser,
       bass: null,
       night: null,
       wired: { bass: false, night: false },
@@ -274,9 +282,28 @@ function release(tabId) {
   for (const node of channel.night?.nodes ?? []) node.disconnect();
   channel.mixer.disconnect();
   for (const node of channel.balance.nodes) node.disconnect();
+  channel.analyser.disconnect();
   for (const track of channel.stream.getTracks()) track.stop();
 
   if (channels.size === 0 && pendingCaptures === 0) void closeEngine();
+}
+
+/** Reused by peakDecibels, so reading the level allocates nothing. */
+const levelBuffer = new Float32Array(ANALYSER_SIZE);
+
+/**
+ * The highest sample level in the last few milliseconds of a tab's output,
+ * before the limiter, in dBFS. Above 0 means the limiter is holding it down.
+ * @param {number} tabId
+ * @returns {number}
+ */
+function peakDecibels(tabId) {
+  const channel = channels.get(tabId);
+  if (!channel) return -Infinity;
+  channel.analyser.getFloatTimeDomainData(levelBuffer);
+  let peak = 0;
+  for (const sample of levelBuffer) peak = Math.max(peak, Math.abs(sample));
+  return 20 * Math.log10(peak);
 }
 
 /** @param {number} tabId */

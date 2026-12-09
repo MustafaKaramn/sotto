@@ -24,6 +24,8 @@ export const Msg = Object.freeze({
   TAB_ENDED: 'tab-ended',
   /** Turn the shared limiter on or off (a global preference). */
   SET_LIMITER: 'set-limiter',
+  /** Popup -> offscreen: a tab's current output level and whether the limiter is working. */
+  GET_LEVEL: 'get-level',
 });
 
 /** Volume is expressed in percent; above 100 is boost. */
@@ -75,8 +77,8 @@ export function isDefault(settings) {
   );
 }
 
-/** Quick volume levels offered under the slider, in percent. */
-export const VOLUME_PRESETS = Object.freeze([50, 100, 150, 200, 300]);
+/** Levels marked on the slider's scale, in percent; each mark jumps to its level. */
+export const VOLUME_PRESETS = Object.freeze([0, 50, 100, 200, 300, 400, 500]);
 
 /** chrome.storage.local keys. */
 export const StorageKey = Object.freeze({

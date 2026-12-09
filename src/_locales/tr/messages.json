@@ -178,5 +178,8 @@
   },
   "welcomePrivacy": {
     "message": "Veri toplamaz, ağ isteği yapmaz, açık kaynaktır."
+  },
+  "idleHint": {
+    "message": "Sotto bu sekmede kapalı. Başlamak için kaydırıcıyı oynatın."
   }
 }
