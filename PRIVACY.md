@@ -11,6 +11,7 @@ Sotto does not collect, store, or transmit any personal data.
   - the dates (day only, at most the last 30) on which you used Sotto, so it can ask once, after five days, whether it is useful;
   - whether you answered or dismissed that question.
 - Sotto lists tabs that are playing sound in its popup. It reads their titles and icons only while the popup is open and stores nothing about them.
+- When you press a tab's play/pause button, Sotto runs a few lines in that tab that pause or resume its video and audio. Nothing is read from the page. To keep a paused tab listed, Sotto remembers its tab number until the browser closes.
 - The only tab information Sotto reads is the title and icon of tabs you choose to control, and only to show them in the popup. This information stays in memory and is discarded when you release the tab.
 
 The source code is public, so anyone can verify these statements.

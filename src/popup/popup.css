@@ -550,13 +550,13 @@ svg {
 
 .row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
   align-items: center;
   column-gap: 6px;
 }
 
 .row--audible {
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto auto;
 }
 
 .row__tab {
@@ -618,6 +618,20 @@ svg {
 
 .row__mute[aria-pressed='true'] .icon-muted {
   display: block;
+}
+
+/* Pressed means paused: the button then offers play. */
+.row__play .icon-play,
+.row__play[aria-pressed='true'] .icon-pause {
+  display: none;
+}
+
+.row__play[aria-pressed='true'] .icon-play {
+  display: block;
+}
+
+.row__play .icon-play {
+  fill: currentColor;
 }
 
 /* Rating ------------------------------------------------------------------ */

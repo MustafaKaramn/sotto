@@ -29,7 +29,7 @@
 - **Turn off** (the power button in the header): stops controlling the tab completely. The capture ends, Chrome's "sharing this tab" indicator goes away, and the tab plays exactly as it did before.
 - **Keyboard shortcuts** that work without opening the popup: <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd> change the volume by 10% (5% or 25% in settings), <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> toggles mono, and <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>0</kbd> releases the tab. Reset, night mode and bass boost have no default keys but can be assigned. You can change all of them at `chrome://extensions/shortcuts`.
 - **All controlled tabs in one place**: every tab Sotto is controlling appears in the popup, with its own slider.
-- **Tabs playing sound**: other tabs that are playing sound are listed too, so you can jump to one or mute it.
+- **Tabs playing sound**: other tabs that are playing sound are listed too, so you can jump to one, pause it or mute it. Play/pause also works on controlled tabs. It pauses the tab's `<video>` and `<audio>` elements and later resumes exactly those; the first use asks for access to sites, which Chrome's install warning already covers.
 - **Welcome page** on first install: how to pin Sotto, what Chrome's sharing indicator means, and what to do if a video won't fill the screen.
 - **A one-time question** after five days of use: is Sotto useful? Yes opens the store's review page, no opens the issue tracker. It never comes back after an answer or a dismissal.
 - **Settings page**: light, dark or system look (for the popup and every page), the shortcut step, and the limiter.

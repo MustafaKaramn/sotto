@@ -12,6 +12,7 @@ import {
   toSettings,
 } from '../shared/protocol.js';
 import { followTheme, localize } from '../shared/page.js';
+import { getPausedTabIds, setTabPlaying } from './media.js';
 import { UNITY_POSITION, positionToVolume, volumeToPosition } from '../shared/volume-scale.js';
 
 /**
@@ -176,6 +177,9 @@ const ui = {
   ratingClose: /** @type {HTMLButtonElement} */ (document.getElementById('rating-close')),
 };
 
+/** Tabs Sotto paused, so their rows offer play. Filled in by main(). */
+let pausedTabs = new Set();
+
 main().catch((error) => {
   console.error(error);
   showNotice(i18n('noticeFailed'));
@@ -188,6 +192,7 @@ async function main() {
   document.documentElement.style.setProperty('--unity', String(UNITY_POSITION));
 
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  pausedTabs = new Set(await getPausedTabIds());
   /** @type {{ tabs: ControlledTab[], limiting: boolean, limiterEnabled: boolean }} */
   const { tabs, limiting, limiterEnabled } = await send(Target.BACKGROUND, Msg.GET_STATE);
 
@@ -378,7 +383,7 @@ function createOtherRow(tab) {
   const favicon = /** @type {HTMLImageElement} */ (row.querySelector('.favicon'));
   const title = /** @type {HTMLElement} */ (row.querySelector('.row__title'));
   const value = /** @type {HTMLElement} */ (row.querySelector('.row__value'));
-  const releaseButton = /** @type {HTMLButtonElement} */ (row.querySelector('.icon-btn'));
+  const releaseButton = /** @type {HTMLButtonElement} */ (row.querySelector('.row__release'));
   const slider = /** @type {HTMLInputElement} */ (row.querySelector('.slider'));
 
   title.textContent = tab.title;
@@ -410,6 +415,7 @@ function createOtherRow(tab) {
   bindSlider(slider, controller);
   focusButton.addEventListener('click', () => focusTab(tab.tabId));
   releaseButton.addEventListener('click', () => controller.release());
+  setUpPlayButton(row, tab.tabId, pausedTabs.has(tab.tabId));
   render();
   return row;
 }
@@ -437,7 +443,14 @@ function createScaleMarks() {
  * @param {Set<number | undefined>} exclude Tabs already shown above.
  */
 async function setUpAudibleTabs(exclude) {
-  const tabs = (await chrome.tabs.query({ audible: true })).filter((tab) => !exclude.has(tab.id));
+  const audible = await chrome.tabs.query({ audible: true });
+  // Tabs Sotto paused are silent now, but stay listed so they can be resumed.
+  const paused = await Promise.all(
+    [...pausedTabs]
+      .filter((id) => !audible.some((tab) => tab.id === id))
+      .map((id) => chrome.tabs.get(id)),
+  );
+  const tabs = [...audible, ...paused].filter((tab) => !exclude.has(tab.id));
   ui.audible.hidden = tabs.length === 0;
   for (const tab of tabs) ui.audibleList.append(createAudibleRow(tab));
 }
@@ -467,6 +480,7 @@ function createAudibleRow(tab) {
   renderMuted(tab.mutedInfo?.muted ?? false);
 
   focusButton.addEventListener('click', () => focusTab(tabId));
+  setUpPlayButton(row, tabId, pausedTabs.has(tabId));
   muteButton.addEventListener('click', async () => {
     const muted = muteButton.getAttribute('aria-pressed') !== 'true';
     renderMuted(muted);
@@ -478,6 +492,35 @@ function createAudibleRow(tab) {
     }
   });
   return row;
+}
+
+/**
+ * Wires a row's play/pause button. If the tab has no media Sotto can reach,
+ * the button goes back to how it was.
+ * @param {HTMLElement} row
+ * @param {number} tabId
+ * @param {boolean} paused
+ */
+function setUpPlayButton(row, tabId, paused) {
+  const button = /** @type {HTMLButtonElement} */ (row.querySelector('.row__play'));
+  /** @param {boolean} isPaused */
+  const render = (isPaused) => {
+    button.setAttribute('aria-pressed', String(isPaused));
+    const label = i18n(isPaused ? 'playTab' : 'pauseTab');
+    button.title = label;
+    button.setAttribute('aria-label', label);
+  };
+  render(paused);
+  button.addEventListener('click', async () => {
+    const pause = button.getAttribute('aria-pressed') !== 'true';
+    render(pause);
+    try {
+      if (!(await setTabPlaying(tabId, !pause))) render(!pause);
+    } catch (error) {
+      console.error(error);
+      render(!pause);
+    }
+  });
 }
 
 /** Asks once, after a few days of use, whether Sotto is useful. */

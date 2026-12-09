@@ -122,6 +122,12 @@
   "unmuteTab": {
     "message": "Reativar o som desta aba"
   },
+  "pauseTab": {
+    "message": "Pausar esta aba"
+  },
+  "playTab": {
+    "message": "Reproduzir esta aba"
+  },
   "ratingQuestion": {
     "message": "O Sotto é útil para você?"
   },

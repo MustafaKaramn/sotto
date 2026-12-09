@@ -122,6 +122,12 @@
   "unmuteTab": {
     "message": "Sekmenin sesini aç"
   },
+  "pauseTab": {
+    "message": "Bu sekmeyi duraklat"
+  },
+  "playTab": {
+    "message": "Bu sekmeyi oynat"
+  },
   "ratingQuestion": {
     "message": "Sotto işinize yarıyor mu?"
   },

@@ -128,6 +128,12 @@
   "unmuteTab": {
     "message": "Unmute this tab"
   },
+  "pauseTab": {
+    "message": "Pause this tab"
+  },
+  "playTab": {
+    "message": "Play this tab"
+  },
   "ratingQuestion": {
     "message": "Is Sotto useful to you?"
   },

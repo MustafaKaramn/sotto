@@ -122,6 +122,12 @@
   "unmuteTab": {
     "message": "इस टैब को अनम्यूट करें"
   },
+  "pauseTab": {
+    "message": "इस टैब को रोकें"
+  },
+  "playTab": {
+    "message": "इस टैब को चलाएँ"
+  },
   "ratingQuestion": {
     "message": "क्या Sotto आपके काम का है?"
   },

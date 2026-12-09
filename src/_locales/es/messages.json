@@ -122,6 +122,12 @@
   "unmuteTab": {
     "message": "Activar el sonido de esta pestaña"
   },
+  "pauseTab": {
+    "message": "Pausar esta pestaña"
+  },
+  "playTab": {
+    "message": "Reproducir esta pestaña"
+  },
   "ratingQuestion": {
     "message": "¿Te resulta útil Sotto?"
   },

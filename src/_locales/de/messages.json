@@ -122,6 +122,12 @@
   "unmuteTab": {
     "message": "Stummschaltung aufheben"
   },
+  "pauseTab": {
+    "message": "Diesen Tab pausieren"
+  },
+  "playTab": {
+    "message": "Diesen Tab abspielen"
+  },
   "ratingQuestion": {
     "message": "Ist Sotto für dich nützlich?"
   },

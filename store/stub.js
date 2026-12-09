@@ -76,6 +76,7 @@
                 favIconUrl: currentIcon,
               },
             ],
+      get: async (id) => ({ id }),
       update: async () => undefined,
       create: async () => undefined,
     },
@@ -91,6 +92,7 @@
     storage: {
       local: { get: async () => ({}), set: async () => undefined },
       onChanged: { addListener: () => undefined },
+      session: { get: async () => ({}), set: async () => undefined },
     },
     runtime: {
       id: 'store-preview',

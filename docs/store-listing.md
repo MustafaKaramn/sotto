@@ -56,7 +56,7 @@ WHAT IT DOES
 • Balance. Turns the left or right side down, for uneven hearing or a single earbud.
 • Quick levels. Click a mark on the scale to jump to 0, 50, 100, 200, 300, 400 or 500%.
 • Keyboard shortcuts that work without opening the popup: Alt+Shift+Up/Down for volume, Alt+Shift+M for mono, Alt+Shift+0 to turn it off. Change them at chrome://extensions/shortcuts.
-• All controlled tabs in one place, each with its own slider, plus every tab that's playing sound, so you can jump to it or mute it.
+• All controlled tabs in one place, each with its own slider, plus every tab that's playing sound, so you can jump to it, pause it or mute it.
 • Settings for a light or dark look, how far each shortcut press moves the volume, and the limiter.
 • Available in English, Turkish, Spanish, Portuguese, German, French, Russian, Hindi, Indonesian and Japanese.
 
@@ -64,7 +64,7 @@ GONE WHEN YOU'RE DONE
 Many volume boosters keep running after you close them, and the tab stays marked as "shared". With Sotto, pressing Turn off ends everything for that tab: the sharing indicator disappears and the tab goes back to normal. When no tab is controlled, Sotto runs nothing at all.
 
 ABOUT THE PERMISSION WARNING
-Chrome shows "Read and change all your data on all websites" for any extension that can capture a tab's audio. It is the standard warning for this permission. Sotto uses it for one thing only: to adjust the sound of the tab you choose. Audio is processed on your device and played straight back. It is never recorded or sent anywhere. Sotto makes no network requests, has no analytics, and injects nothing into the pages you visit.
+Chrome shows "Read and change all your data on all websites" for any extension that can capture a tab's audio. It is the standard warning for this permission. Sotto uses it only to adjust the sound of the tab you choose, and to play or pause a tab when you press its button. Audio is processed on your device and played straight back. It is never recorded or sent anywhere. Sotto makes no network requests, has no analytics, and injects nothing into the pages you visit.
 
 OPEN SOURCE
 Sotto is free and open source (GPL-3.0), so you can check all of the above yourself:
@@ -87,7 +87,7 @@ NELER YAPAR
 • Denge. Sol ya da sağ tarafın sesini kısar; işitme farkı ya da tek kulaklık kullanımı için.
 • Hızlı seviyeler. Ölçekteki bir işarete tıklayıp %0, 50, 100, 200, 300, 400 ya da 500'e atlayın.
 • Açılır pencereyi açmadan çalışan klavye kısayolları: ses için Alt+Shift+Yukarı/Aşağı, mono için Alt+Shift+M, kapatmak için Alt+Shift+0. Kısayolları chrome://extensions/shortcuts adresinden değiştirebilirsiniz.
-• Kontrol edilen tüm sekmeler tek yerde, her biri kendi kaydırıcısıyla; ayrıca ses çalan tüm sekmeler, tek tıkla geçmek ya da sessize almak için.
+• Kontrol edilen tüm sekmeler tek yerde, her biri kendi kaydırıcısıyla; ayrıca ses çalan tüm sekmeler, tek tıkla geçmek, duraklatmak ya da sessize almak için.
 • Ayarlar: açık ya da koyu görünüm, kısayolun her basışta sesi ne kadar değiştireceği ve koruma.
 • Türkçe, İngilizce, İspanyolca, Portekizce, Almanca, Fransızca, Rusça, Hintçe, Endonezce ve Japonca.
 
@@ -95,7 +95,7 @@ NELER YAPAR
 Birçok ses yükseltici eklenti kapattıktan sonra da çalışmaya devam edebilir ve sekme "paylaşılıyor" olarak işaretli kalır. Sotto'da Kapat'a bastığınızda o sekme için her şey biter: paylaşım göstergesi kaybolur, sekme normale döner. Hiçbir sekme kontrol edilmiyorken Sotto hiçbir şey çalıştırmaz.
 
 İZİN UYARISI HAKKINDA
-Chrome, bir sekmenin sesini yakalayabilen her eklenti için "Tüm web sitelerindeki tüm verilerinizi okuma ve değiştirme" uyarısını gösterir; bu izin için standart uyarıdır. Sotto bu izni yalnızca seçtiğiniz sekmenin sesini ayarlamak için kullanır. Ses cihazınızda işlenir ve doğrudan size çalınır; asla kaydedilmez ya da bir yere gönderilmez. Sotto hiçbir ağ isteği yapmaz, analiz aracı içermez ve ziyaret ettiğiniz sayfalara hiçbir şey eklemez.
+Chrome, bir sekmenin sesini yakalayabilen her eklenti için "Tüm web sitelerindeki tüm verilerinizi okuma ve değiştirme" uyarısını gösterir; bu izin için standart uyarıdır. Sotto bu izni yalnızca seçtiğiniz sekmenin sesini ayarlamak ve düğmesine bastığınızda bir sekmeyi oynatıp duraklatmak için kullanır. Ses cihazınızda işlenir ve doğrudan size çalınır; asla kaydedilmez ya da bir yere gönderilmez. Sotto hiçbir ağ isteği yapmaz, analiz aracı içermez ve ziyaret ettiğiniz sayfalara hiçbir şey eklemez.
 
 AÇIK KAYNAK
 Sotto ücretsiz ve açık kaynaklıdır (GPL-3.0). Yukarıdakilerin hepsini kendiniz doğrulayabilirsiniz:
@@ -118,14 +118,14 @@ QUÉ HACE
 • Balance. Baja el lado izquierdo o el derecho, para una audición desigual o un solo auricular.
 • Niveles rápidos. Haz clic en una marca de la escala para saltar al 0, 50, 100, 200, 300, 400 o 500 %.
 • Atajos de teclado que funcionan sin abrir la ventana: Alt+Mayús+Arriba/Abajo para el volumen, Alt+Mayús+M para el mono y Alt+Mayús+0 para apagarlo. Puedes cambiarlos en chrome://extensions/shortcuts.
-• Todas las pestañas controladas en un solo lugar, cada una con su control deslizante, además de todas las pestañas que reproducen sonido, para ir a ellas o silenciarlas.
+• Todas las pestañas controladas en un solo lugar, cada una con su control deslizante, además de todas las pestañas que reproducen sonido, para ir a ellas, pausarlas o silenciarlas.
 • Ajustes para el aspecto claro u oscuro, cuánto cambia el volumen cada atajo y el limitador.
 
 DESAPARECE CUANDO TERMINAS
 Muchos amplificadores de volumen siguen funcionando después de cerrarlos y la pestaña queda marcada como "compartida". Con Sotto, al pulsar Apagar termina todo en esa pestaña: el indicador de uso compartido desaparece y la pestaña vuelve a la normalidad. Cuando no controla ninguna pestaña, Sotto no ejecuta nada.
 
 SOBRE EL AVISO DE PERMISOS
-Chrome muestra un aviso sobre leer y cambiar datos de los sitios web para cualquier extensión que pueda capturar el audio de una pestaña. Es el aviso estándar de este permiso. Sotto lo usa para una sola cosa: ajustar el sonido de la pestaña que elijas. El audio se procesa en tu dispositivo y se reproduce al instante. Nunca se graba ni se envía a ningún sitio. Sotto no hace conexiones de red, no incluye analíticas y no inyecta nada en las páginas que visitas.
+Chrome muestra un aviso sobre leer y cambiar datos de los sitios web para cualquier extensión que pueda capturar el audio de una pestaña. Es el aviso estándar de este permiso. Sotto solo lo usa para ajustar el sonido de la pestaña que elijas y para reproducir o pausar una pestaña cuando pulsas su botón. El audio se procesa en tu dispositivo y se reproduce al instante. Nunca se graba ni se envía a ningún sitio. Sotto no hace conexiones de red, no incluye analíticas y no inyecta nada en las páginas que visitas.
 
 CÓDIGO ABIERTO
 Sotto es gratuito y de código abierto (GPL-3.0), así que puedes comprobar todo lo anterior:
@@ -148,14 +148,14 @@ O QUE ELE FAZ
 • Balanço. Abaixa o lado esquerdo ou direito, para audição desigual ou um fone só.
 • Níveis rápidos. Clique em uma marca da escala para ir direto a 0, 50, 100, 200, 300, 400 ou 500%.
 • Atalhos de teclado que funcionam sem abrir o pop-up: Alt+Shift+Cima/Baixo para o volume, Alt+Shift+M para o mono e Alt+Shift+0 para desligar. Altere em chrome://extensions/shortcuts.
-• Todas as abas controladas em um só lugar, cada uma com seu controle, e todas as abas que estão tocando som, para ir até elas ou silenciá-las.
+• Todas as abas controladas em um só lugar, cada uma com seu controle, e todas as abas que estão tocando som, para ir até elas, pausá-las ou silenciá-las.
 • Configurações para aparência clara ou escura, quanto cada atalho muda o volume e o limitador.
 
 SOME QUANDO VOCÊ TERMINA
 Muitos amplificadores de volume continuam rodando depois de fechados, e a aba fica marcada como "compartilhada". No Sotto, apertar Desligar encerra tudo naquela aba: o indicador de compartilhamento some e a aba volta ao normal. Quando nenhuma aba está sendo controlada, o Sotto não executa nada.
 
 SOBRE O AVISO DE PERMISSÃO
-O Chrome mostra um aviso sobre ler e alterar dados de sites para qualquer extensão que possa capturar o áudio de uma aba. É o aviso padrão dessa permissão. O Sotto usa a permissão para uma única coisa: ajustar o som da aba que você escolher. O áudio é processado no seu dispositivo e tocado na hora. Nunca é gravado nem enviado para lugar nenhum. O Sotto não faz conexões de rede, não tem rastreamento e não injeta nada nas páginas que você visita.
+O Chrome mostra um aviso sobre ler e alterar dados de sites para qualquer extensão que possa capturar o áudio de uma aba. É o aviso padrão dessa permissão. O Sotto usa a permissão apenas para ajustar o som da aba que você escolher e para reproduzir ou pausar uma aba quando você aperta o botão dela. O áudio é processado no seu dispositivo e tocado na hora. Nunca é gravado nem enviado para lugar nenhum. O Sotto não faz conexões de rede, não tem rastreamento e não injeta nada nas páginas que você visita.
 
 CÓDIGO ABERTO
 O Sotto é gratuito e de código aberto (GPL-3.0), então você pode conferir tudo isso:
@@ -178,14 +178,14 @@ WAS ES KANN
 • Balance. Macht die linke oder rechte Seite leiser, bei ungleichem Hörvermögen oder nur einem Ohrhörer.
 • Schnellwahl. Ein Klick auf eine Markierung der Skala springt auf 0, 50, 100, 200, 300, 400 oder 500 %.
 • Tastenkombinationen, die ohne das Pop-up funktionieren: Alt+Umschalt+Pfeil hoch/runter für die Lautstärke, Alt+Umschalt+M für Mono und Alt+Umschalt+0 zum Ausschalten. Ändern kannst du sie unter chrome://extensions/shortcuts.
-• Alle gesteuerten Tabs an einem Ort, jeder mit eigenem Regler, dazu jeder Tab, der gerade Ton abspielt, damit du hinspringen oder ihn stummschalten kannst.
+• Alle gesteuerten Tabs an einem Ort, jeder mit eigenem Regler, dazu jeder Tab, der gerade Ton abspielt, damit du hinspringen, ihn pausieren oder stummschalten kannst.
 • Einstellungen für helle oder dunkle Darstellung, die Schrittweite der Tastenkombinationen und den Limiter.
 
 WEG, WENN DU FERTIG BIST
 Viele Lautstärke-Booster laufen weiter, nachdem du sie geschlossen hast, und der Tab bleibt als „geteilt“ markiert. Bei Sotto beendet Ausschalten alles für diesen Tab: Die Freigabeanzeige verschwindet und der Tab ist wieder normal. Wenn kein Tab gesteuert wird, läuft von Sotto gar nichts.
 
 ZUR BERECHTIGUNGSWARNUNG
-Chrome zeigt für jede Erweiterung, die den Ton eines Tabs aufnehmen kann, eine Warnung zum Lesen und Ändern von Daten auf Websites. Das ist die Standardwarnung für diese Berechtigung. Sotto nutzt sie nur für eines: den Ton des Tabs anzupassen, den du auswählst. Der Ton wird auf deinem Gerät verarbeitet und direkt wiedergegeben. Er wird nie aufgezeichnet oder irgendwohin gesendet. Sotto stellt keine Netzwerkanfragen, enthält keine Analyse-Tools und fügt nichts in die Seiten ein, die du besuchst.
+Chrome zeigt für jede Erweiterung, die den Ton eines Tabs aufnehmen kann, eine Warnung zum Lesen und Ändern von Daten auf Websites. Das ist die Standardwarnung für diese Berechtigung. Sotto nutzt sie nur, um den Ton des Tabs anzupassen, den du auswählst, und um einen Tab abzuspielen oder zu pausieren, wenn du auf seinen Knopf drückst. Der Ton wird auf deinem Gerät verarbeitet und direkt wiedergegeben. Er wird nie aufgezeichnet oder irgendwohin gesendet. Sotto stellt keine Netzwerkanfragen, enthält keine Analyse-Tools und fügt nichts in die Seiten ein, die du besuchst.
 
 OPEN SOURCE
 Sotto ist kostenlos und Open Source (GPL-3.0), du kannst all das also selbst prüfen:
@@ -208,14 +208,14 @@ CE QU'IL FAIT
 • Balance. Baisse le côté gauche ou droit, pour une audition inégale ou un seul écouteur.
 • Niveaux rapides. Cliquez sur un repère de l'échelle pour passer à 0, 50, 100, 200, 300, 400 ou 500 %.
 • Des raccourcis clavier qui fonctionnent sans ouvrir la fenêtre : Alt+Maj+Haut/Bas pour le volume, Alt+Maj+M pour le mono et Alt+Maj+0 pour le désactiver. Modifiez-les dans chrome://extensions/shortcuts.
-• Tous les onglets contrôlés au même endroit, chacun avec son curseur, ainsi que tous les onglets qui diffusent du son, pour y aller ou les couper.
+• Tous les onglets contrôlés au même endroit, chacun avec son curseur, ainsi que tous les onglets qui diffusent du son, pour y aller, les mettre en pause ou les couper.
 • Des paramètres pour l'apparence claire ou sombre, le pas des raccourcis et le limiteur.
 
 PARTI QUAND VOUS AVEZ FINI
 Beaucoup d'amplificateurs de volume continuent de tourner une fois fermés, et l'onglet reste marqué comme « partagé ». Avec Sotto, Désactiver met fin à tout pour cet onglet : l'indicateur de partage disparaît et l'onglet redevient normal. Quand aucun onglet n'est contrôlé, Sotto n'exécute rien du tout.
 
 À PROPOS DE L'AVERTISSEMENT D'AUTORISATION
-Chrome affiche un avertissement sur la lecture et la modification des données des sites pour toute extension capable de capturer le son d'un onglet. C'est l'avertissement standard pour cette autorisation. Sotto ne s'en sert que pour une chose : régler le son de l'onglet que vous choisissez. Le son est traité sur votre appareil et restitué aussitôt. Il n'est jamais enregistré ni envoyé nulle part. Sotto ne fait aucune requête réseau, n'a aucun outil d'analyse et n'injecte rien dans les pages que vous visitez.
+Chrome affiche un avertissement sur la lecture et la modification des données des sites pour toute extension capable de capturer le son d'un onglet. C'est l'avertissement standard pour cette autorisation. Sotto ne s'en sert que pour régler le son de l'onglet que vous choisissez, et pour lire ou mettre en pause un onglet quand vous appuyez sur son bouton. Le son est traité sur votre appareil et restitué aussitôt. Il n'est jamais enregistré ni envoyé nulle part. Sotto ne fait aucune requête réseau, n'a aucun outil d'analyse et n'injecte rien dans les pages que vous visitez.
 
 CODE SOURCE OUVERT
 Sotto est gratuit et open source (GPL-3.0) : vous pouvez tout vérifier vous-même.
@@ -238,14 +238,14 @@ Sotto делает каждую вкладку браузера громче и�
 • Баланс. Делает тише левую или правую сторону — при разном слухе или одном наушнике.
 • Быстрые уровни. Нажмите на отметку шкалы, чтобы сразу выбрать 0, 50, 100, 200, 300, 400 или 500%.
 • Быстрые клавиши, которые работают без открытия окна: Alt+Shift+Вверх/Вниз — громкость, Alt+Shift+M — моно, Alt+Shift+0 — выключить. Их можно изменить на странице chrome://extensions/shortcuts.
-• Все управляемые вкладки в одном месте, у каждой свой ползунок, а также все вкладки со звуком — чтобы перейти к ним или выключить их звук.
+• Все управляемые вкладки в одном месте, у каждой свой ползунок, а также все вкладки со звуком — чтобы перейти к ним, поставить их на паузу или выключить звук.
 • Настройки: светлая или тёмная тема, шаг быстрых клавиш и лимитер.
 
 ИСЧЕЗАЕТ, КОГДА ВЫ ЗАКОНЧИЛИ
 Многие усилители звука продолжают работать после закрытия, а вкладка остаётся отмеченной как «общая». В Sotto кнопка «Выключить» завершает всё для этой вкладки: значок доступа исчезает, и вкладка работает как обычно. Когда ни одна вкладка не управляется, Sotto ничего не запускает.
 
 О ПРЕДУПРЕЖДЕНИИ О РАЗРЕШЕНИЯХ
-Chrome показывает предупреждение о чтении и изменении данных на сайтах для любого расширения, которое может захватывать звук вкладки. Это стандартное предупреждение для такого разрешения. Sotto использует его только для одного: чтобы менять звук выбранной вами вкладки. Звук обрабатывается на вашем устройстве и сразу воспроизводится. Он никогда не записывается и никуда не отправляется. Sotto не делает сетевых запросов, не содержит аналитики и ничего не встраивает в страницы, которые вы открываете.
+Chrome показывает предупреждение о чтении и изменении данных на сайтах для любого расширения, которое может захватывать звук вкладки. Это стандартное предупреждение для такого разрешения. Sotto использует его только чтобы менять звук выбранной вами вкладки и ставить вкладку на паузу или воспроизводить её, когда вы нажимаете её кнопку. Звук обрабатывается на вашем устройстве и сразу воспроизводится. Он никогда не записывается и никуда не отправляется. Sotto не делает сетевых запросов, не содержит аналитики и ничего не встраивает в страницы, которые вы открываете.
 
 ОТКРЫТЫЙ КОД
 Sotto бесплатный и с открытым исходным кодом (GPL-3.0), поэтому всё это можно проверить самостоятельно:
@@ -268,14 +268,14 @@ Sotto से आप ब्राउज़र के हर टैब की आ�
 • बैलेंस। बाईं या दाईं तरफ़ की आवाज़ कम करता है, अलग-अलग सुनने की क्षमता या एक ईयरबड के लिए।
 • झटपट लेवल। स्केल पर किसी निशान पर क्लिक करके सीधे 0, 50, 100, 200, 300, 400 या 500% पर जाएँ।
 • पॉप-अप खोले बिना चलने वाले कीबोर्ड शॉर्टकट: वॉल्यूम के लिए Alt+Shift+Up/Down, मोनो के लिए Alt+Shift+M और बंद करने के लिए Alt+Shift+0। इन्हें chrome://extensions/shortcuts पर बदला जा सकता है।
-• कंट्रोल किए जा रहे सभी टैब एक जगह, हर एक का अपना स्लाइडर, साथ ही आवाज़ चला रहे सभी टैब, ताकि आप उन पर जा सकें या उन्हें म्यूट कर सकें।
+• कंट्रोल किए जा रहे सभी टैब एक जगह, हर एक का अपना स्लाइडर, साथ ही आवाज़ चला रहे सभी टैब, ताकि आप उन पर जा सकें, उन्हें रोक सकें या म्यूट कर सकें।
 • सेटिंग में लाइट या डार्क लुक, हर शॉर्टकट से वॉल्यूम कितना बदले, और लिमिटर।
 
 काम के बाद कुछ नहीं चलता
 कई वॉल्यूम बूस्टर बंद करने के बाद भी चलते रहते हैं और टैब "शेयर हो रहा है" के रूप में दिखता रहता है। Sotto में बंद करें दबाते ही उस टैब के लिए सब कुछ रुक जाता है: शेयरिंग का निशान हट जाता है और टैब सामान्य हो जाता है। जब कोई टैब कंट्रोल नहीं हो रहा, Sotto कुछ भी नहीं चलाता।
 
 अनुमति वाली चेतावनी के बारे में
-जो भी एक्सटेंशन किसी टैब की आवाज़ कैप्चर कर सकता है, उसके लिए Chrome वेबसाइटों का डेटा पढ़ने और बदलने की चेतावनी दिखाता है। यह इस अनुमति की सामान्य चेतावनी है। Sotto इसका इस्तेमाल सिर्फ़ एक काम के लिए करता है: आपके चुने हुए टैब की आवाज़ बदलना। आवाज़ आपके डिवाइस पर ही प्रोसेस होकर तुरंत बजती है। वह कभी रिकॉर्ड नहीं होती और कहीं भेजी नहीं जाती। Sotto कोई नेटवर्क रिक्वेस्ट नहीं करता, कोई एनालिटिक्स नहीं रखता और आपके खोले गए पेजों में कुछ नहीं जोड़ता।
+जो भी एक्सटेंशन किसी टैब की आवाज़ कैप्चर कर सकता है, उसके लिए Chrome वेबसाइटों का डेटा पढ़ने और बदलने की चेतावनी दिखाता है। यह इस अनुमति की सामान्य चेतावनी है। Sotto इसका इस्तेमाल सिर्फ़ आपके चुने हुए टैब की आवाज़ बदलने और बटन दबाने पर किसी टैब को चलाने या रोकने के लिए करता है। आवाज़ आपके डिवाइस पर ही प्रोसेस होकर तुरंत बजती है। वह कभी रिकॉर्ड नहीं होती और कहीं भेजी नहीं जाती। Sotto कोई नेटवर्क रिक्वेस्ट नहीं करता, कोई एनालिटिक्स नहीं रखता और आपके खोले गए पेजों में कुछ नहीं जोड़ता।
 
 ओपन सोर्स
 Sotto मुफ़्त और ओपन सोर्स (GPL-3.0) है, इसलिए आप ऊपर लिखी हर बात ख़ुद जाँच सकते हैं:
@@ -298,14 +298,14 @@ FITUR
 • Keseimbangan. Mengecilkan sisi kiri atau kanan, untuk pendengaran yang tidak seimbang atau satu earbud.
 • Level cepat. Klik tanda pada skala untuk langsung ke 0, 50, 100, 200, 300, 400, atau 500%.
 • Pintasan keyboard yang bekerja tanpa membuka pop-up: Alt+Shift+Atas/Bawah untuk volume, Alt+Shift+M untuk mono, dan Alt+Shift+0 untuk mematikan. Ubah di chrome://extensions/shortcuts.
-• Semua tab yang dikendalikan di satu tempat, masing-masing dengan penggesernya, plus semua tab yang sedang memutar suara, untuk berpindah ke tab itu atau membisukannya.
+• Semua tab yang dikendalikan di satu tempat, masing-masing dengan penggesernya, plus semua tab yang sedang memutar suara, untuk berpindah ke tab itu, menjedanya, atau membisukannya.
 • Setelan untuk tampilan terang atau gelap, langkah pintasan volume, dan limiter.
 
 HILANG SAAT ANDA SELESAI
 Banyak penguat volume tetap berjalan setelah ditutup, dan tab tetap ditandai "dibagikan". Di Sotto, menekan Matikan menghentikan semuanya untuk tab itu: indikator berbagi hilang dan tab kembali normal. Saat tidak ada tab yang dikendalikan, Sotto tidak menjalankan apa pun.
 
 TENTANG PERINGATAN IZIN
-Chrome menampilkan peringatan tentang membaca dan mengubah data situs web untuk setiap ekstensi yang dapat merekam audio tab. Itu peringatan standar untuk izin ini. Sotto memakainya hanya untuk satu hal: mengatur suara tab yang Anda pilih. Audio diproses di perangkat Anda dan langsung diputar kembali. Audio tidak pernah direkam atau dikirim ke mana pun. Sotto tidak membuat permintaan jaringan, tidak memiliki analitik, dan tidak menyisipkan apa pun ke halaman yang Anda kunjungi.
+Chrome menampilkan peringatan tentang membaca dan mengubah data situs web untuk setiap ekstensi yang dapat merekam audio tab. Itu peringatan standar untuk izin ini. Sotto memakainya hanya untuk mengatur suara tab yang Anda pilih, dan untuk memutar atau menjeda tab saat Anda menekan tombolnya. Audio diproses di perangkat Anda dan langsung diputar kembali. Audio tidak pernah direkam atau dikirim ke mana pun. Sotto tidak membuat permintaan jaringan, tidak memiliki analitik, dan tidak menyisipkan apa pun ke halaman yang Anda kunjungi.
 
 SUMBER TERBUKA
 Sotto gratis dan bersumber terbuka (GPL-3.0), jadi Anda bisa memeriksa semua hal di atas sendiri:
@@ -328,14 +328,14 @@ Sotto なら、ブラウザのタブごとに音量を個別に上げ下げで�
 • 左右バランス。左右どちらかの音を下げます。聞こえ方に左右差があるときや、イヤホンを片耳だけ使うときに。
 • クイック設定。目盛りをクリックすると 0、50、100、200、300、400、500% に切り替わります。
 • ポップアップを開かずに使えるキーボードショートカット：Alt+Shift+↑/↓ で音量、Alt+Shift+M でモノラル、Alt+Shift+0 でオフ。chrome://extensions/shortcuts で変更できます。
-• 操作中のタブをまとめて表示し、それぞれにスライダーを用意。音が出ているタブも一覧表示され、移動やミュートができます。
+• 操作中のタブをまとめて表示し、それぞれにスライダーを用意。音が出ているタブも一覧表示され、移動、一時停止、ミュートができます。
 • 設定でライト／ダーク表示、ショートカット 1 回あたりの音量の変化量、リミッターを選べます。
 
 使い終わったら何も残らない
 多くの音量ブースターは閉じたあとも動き続け、タブに「共有中」の表示が残ります。Sotto では「オフにする」を押すとそのタブの処理がすべて終わり、共有中の表示が消えてタブは元に戻ります。操作中のタブがないとき、Sotto は何も動かしません。
 
 権限の警告について
-タブの音声を取得できる拡張機能には、Chrome がウェブサイト上のデータの読み取りと変更に関する警告を表示します。これはこの権限の標準的な警告です。Sotto がこの権限を使うのは、選んだタブの音を調整するためだけです。音声はお使いのデバイス上で処理され、そのまま再生されます。録音や送信は一切ありません。Sotto は通信を行わず、解析ツールも含まず、閲覧中のページに何も挿入しません。
+タブの音声を取得できる拡張機能には、Chrome がウェブサイト上のデータの読み取りと変更に関する警告を表示します。これはこの権限の標準的な警告です。Sotto がこの権限を使うのは、選んだタブの音の調整と、ボタンを押したときのタブの再生・一時停止だけです。音声はお使いのデバイス上で処理され、そのまま再生されます。録音や送信は一切ありません。Sotto は通信を行わず、解析ツールも含まず、閲覧中のページに何も挿入しません。
 
 オープンソース
 Sotto は無料のオープンソース（GPL-3.0）なので、上記の内容はすべてご自身で確認できます。

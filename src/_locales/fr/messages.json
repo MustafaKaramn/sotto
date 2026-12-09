@@ -122,6 +122,12 @@
   "unmuteTab": {
     "message": "Réactiver le son de cet onglet"
   },
+  "pauseTab": {
+    "message": "Mettre cet onglet en pause"
+  },
+  "playTab": {
+    "message": "Lire cet onglet"
+  },
   "ratingQuestion": {
     "message": "Sotto vous est-il utile ?"
   },

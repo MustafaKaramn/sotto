@@ -122,6 +122,12 @@
   "unmuteTab": {
     "message": "このタブのミュートを解除"
   },
+  "pauseTab": {
+    "message": "このタブを一時停止"
+  },
+  "playTab": {
+    "message": "このタブを再生"
+  },
   "ratingQuestion": {
     "message": "Sotto は役に立っていますか？"
   },

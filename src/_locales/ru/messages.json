@@ -122,6 +122,12 @@
   "unmuteTab": {
     "message": "Включить звук вкладки"
   },
+  "pauseTab": {
+    "message": "Поставить вкладку на паузу"
+  },
+  "playTab": {
+    "message": "Воспроизвести вкладку"
+  },
   "ratingQuestion": {
     "message": "Sotto вам полезен?"
   },

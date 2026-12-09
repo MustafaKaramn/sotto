@@ -122,6 +122,12 @@
   "unmuteTab": {
     "message": "Bunyikan tab ini"
   },
+  "pauseTab": {
+    "message": "Jeda tab ini"
+  },
+  "playTab": {
+    "message": "Putar tab ini"
+  },
   "ratingQuestion": {
     "message": "Apakah Sotto berguna bagi Anda?"
   },
