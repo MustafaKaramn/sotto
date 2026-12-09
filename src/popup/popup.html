@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <title>Sotto</title>
     <link rel="stylesheet" href="../fonts/fonts.css" />
+    <link rel="stylesheet" href="../shared/panel.css" />
     <link rel="stylesheet" href="popup.css" />
     <script type="module" src="popup.js"></script>
   </head>
@@ -139,7 +140,10 @@
 
       <footer class="foot">
         <span class="plate" aria-hidden="true">Sotto</span>
-        <button class="link-btn" id="shortcuts" type="button" data-i18n="shortcuts"></button>
+        <span class="foot__links">
+          <button class="link-btn" id="shortcuts" type="button" data-i18n="shortcuts"></button>
+          <button class="link-btn" id="settings" type="button" data-i18n="settingsTitle"></button>
+        </span>
       </footer>
     </main>
 

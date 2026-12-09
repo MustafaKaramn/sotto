@@ -6,54 +6,11 @@
  */
 
 :root {
-  color-scheme: light dark;
-
-  --plate-top: #eceeef;
-  --plate-bottom: #dadddf;
-  --plate-edge: #bfc3c6;
-  --brush: rgb(255 255 255 / 0.05);
-  --ink: #1f2327;
-  --engrave: #646a70;
-  --emboss: rgb(255 255 255 / 0.65);
-  --rule: #c6cacd;
-  --key-top: #fbfbfc;
-  --key-bottom: #e2e5e7;
-  --key-edge: #bfc3c6;
-  --slot: #c3c7ca;
-  --panel-shadow: 0 1px 0 rgb(255 255 255 / 0.55);
-
-  --glass: #1b1713;
-  --glass-lit: #2a241d;
-  --amber: #ffb547;
-  --amber-glow: rgb(255 181 71 / 0.55);
-  --amber-unlit: rgb(255 181 71 / 0.2);
-  --amber-ink: #a8650c;
-  --hot: #ffe3ad;
-
   --font: 'Barlow Semi Condensed', system-ui, sans-serif;
   --font-display: 'Barlow Condensed', 'Barlow Semi Condensed', system-ui, sans-serif;
 
   /* Where 100% sits on the slider, as a 0..1 ratio. Set from JS. */
   --unity: 0.5;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --plate-top: #34373b;
-    --plate-bottom: #26292c;
-    --plate-edge: #151618;
-    --brush: rgb(255 255 255 / 0.025);
-    --ink: #eceef0;
-    --engrave: #9aa0a6;
-    --emboss: rgb(0 0 0 / 0.6);
-    --rule: #43474c;
-    --key-top: #43474c;
-    --key-bottom: #33363a;
-    --key-edge: #1d1f22;
-    --slot: #1c1e21;
-    --panel-shadow: 0 1px 0 rgb(255 255 255 / 0.06);
-    --amber-ink: #ffb547;
-  }
 }
 
 *,
@@ -693,6 +650,11 @@ svg {
   font-weight: 600;
   letter-spacing: 0.02em;
   text-shadow: 0 1px 0 var(--emboss);
+}
+
+.foot__links {
+  display: flex;
+  gap: 4px;
 }
 
 .link-btn {

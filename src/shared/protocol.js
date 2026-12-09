@@ -88,7 +88,18 @@ export const StorageKey = Object.freeze({
   USAGE_DAYS: 'usageDays',
   /** Whether the rating prompt was answered or dismissed. */
   RATING_DONE: 'ratingPromptDone',
+  /** 'system', 'light' or 'dark'. */
+  THEME: 'theme',
+  /** Percent the volume shortcuts change the volume by. */
+  SHORTCUT_STEP: 'shortcutStep',
 });
+
+/** Colour themes the settings page offers; 'system' follows the browser. */
+export const THEMES = Object.freeze(['system', 'light', 'dark']);
+
+/** Steps the volume shortcuts can use, in percent. */
+export const SHORTCUT_STEPS = Object.freeze([5, 10, 25]);
+export const DEFAULT_SHORTCUT_STEP = 10;
 
 /** @param {number} volume */
 export function clampVolume(volume) {

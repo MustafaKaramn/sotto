@@ -11,6 +11,7 @@ import {
   send,
   toSettings,
 } from '../shared/protocol.js';
+import { followTheme, localize } from '../shared/page.js';
 import { UNITY_POSITION, positionToVolume, volumeToPosition } from '../shared/volume-scale.js';
 
 /**
@@ -181,6 +182,7 @@ main().catch((error) => {
 });
 
 async function main() {
+  void followTheme();
   localize(document);
   document.documentElement.lang = chrome.i18n.getUILanguage();
   document.documentElement.style.setProperty('--unity', String(UNITY_POSITION));
@@ -224,6 +226,10 @@ async function showShortcuts() {
 
   ui.shortcuts.addEventListener('click', () => {
     chrome.tabs.create({ url: 'chrome://extensions/shortcuts' });
+    window.close();
+  });
+  document.getElementById('settings')?.addEventListener('click', () => {
+    void chrome.runtime.openOptionsPage();
     window.close();
   });
 }
@@ -621,19 +627,4 @@ async function focusTab(tabId) {
   const tab = await chrome.tabs.update(tabId, { active: true });
   if (tab) await chrome.windows.update(tab.windowId, { focused: true });
   window.close();
-}
-
-/** @param {ParentNode} root */
-function localize(root) {
-  for (const el of root.querySelectorAll('[data-i18n]')) {
-    el.textContent = i18n(/** @type {HTMLElement} */ (el).dataset.i18n ?? '');
-  }
-  for (const el of root.querySelectorAll('[data-i18n-title]')) {
-    const html = /** @type {HTMLElement} */ (el);
-    html.title = i18n(html.dataset.i18nTitle ?? '');
-  }
-  for (const el of root.querySelectorAll('[data-i18n-label]')) {
-    const html = /** @type {HTMLElement} */ (el);
-    html.setAttribute('aria-label', i18n(html.dataset.i18nLabel ?? ''));
-  }
 }

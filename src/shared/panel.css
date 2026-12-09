@@ -1,0 +1,75 @@
+/*
+ * Colours shared by every Sotto page: the brushed plate, the smoked glass and
+ * the amber light. The theme follows the system unless the settings page
+ * pins it, which sets data-theme on <html>.
+ */
+
+:root {
+  color-scheme: light;
+
+  --plate-top: #eceeef;
+  --plate-bottom: #dadddf;
+  --plate-edge: #bfc3c6;
+  --brush: rgb(255 255 255 / 0.05);
+  --ink: #1f2327;
+  --engrave: #646a70;
+  --emboss: rgb(255 255 255 / 0.65);
+  --inset: rgb(0 0 0 / 0.04);
+  --rule: #c6cacd;
+  --key-top: #fbfbfc;
+  --key-bottom: #e2e5e7;
+  --key-edge: #bfc3c6;
+  --slot: #c3c7ca;
+  --panel-shadow: 0 1px 0 rgb(255 255 255 / 0.55);
+
+  --glass: #1b1713;
+  --glass-lit: #2a241d;
+  --amber: #ffb547;
+  --amber-glow: rgb(255 181 71 / 0.55);
+  --amber-unlit: rgb(255 181 71 / 0.2);
+  --amber-ink: #a8650c;
+  --hot: #ffe3ad;
+}
+
+/* Dark plate: from the system, unless pinned to light. The block after it pins dark. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+
+    --plate-top: #34373b;
+    --plate-bottom: #26292c;
+    --plate-edge: #151618;
+    --brush: rgb(255 255 255 / 0.025);
+    --ink: #eceef0;
+    --engrave: #9aa0a6;
+    --emboss: rgb(0 0 0 / 0.6);
+    --inset: rgb(0 0 0 / 0.18);
+    --rule: #43474c;
+    --key-top: #43474c;
+    --key-bottom: #33363a;
+    --key-edge: #1d1f22;
+    --slot: #1c1e21;
+    --panel-shadow: 0 1px 0 rgb(255 255 255 / 0.06);
+    --amber-ink: #ffb547;
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --plate-top: #34373b;
+  --plate-bottom: #26292c;
+  --plate-edge: #151618;
+  --brush: rgb(255 255 255 / 0.025);
+  --ink: #eceef0;
+  --engrave: #9aa0a6;
+  --emboss: rgb(0 0 0 / 0.6);
+  --inset: rgb(0 0 0 / 0.18);
+  --rule: #43474c;
+  --key-top: #43474c;
+  --key-bottom: #33363a;
+  --key-edge: #1d1f22;
+  --slot: #1c1e21;
+  --panel-shadow: 0 1px 0 rgb(255 255 255 / 0.06);
+  --amber-ink: #ffb547;
+}

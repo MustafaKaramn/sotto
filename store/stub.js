@@ -100,9 +100,14 @@
         { name: 'release', shortcut: 'Alt+Shift+0' },
       ],
     },
-    storage: { local: { get: async () => ({}), set: async () => undefined } },
+    storage: {
+      local: { get: async () => ({}), set: async () => undefined },
+      onChanged: { addListener: () => undefined },
+    },
     runtime: {
       id: 'store-preview',
+      getManifest: () => ({ version: '1.2.0' }),
+      openOptionsPage: async () => undefined,
       sendMessage: async (message) => {
         if (message.type === 'get-state') return { tabs, limiting, limiterEnabled: true };
         if (message.type === 'get-level') return { peak: limiting ? 1.5 : -9, limiting };

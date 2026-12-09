@@ -24,6 +24,10 @@
     "service_worker": "background/service-worker.js",
     "type": "module"
   },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
   "permissions": ["activeTab", "tabCapture", "offscreen", "storage"],
   "commands": {
     "volume-up": {
