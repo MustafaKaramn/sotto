@@ -11,15 +11,18 @@ const OUT_DIR = new URL('../src/icons/', import.meta.url);
 /** Per-axis supersampling for anti-aliased edges. */
 const SAMPLES = 8;
 
-const ACCENT = [0x5b, 0x5b, 0xd6];
+const PLATE = [0x2b, 0x2e, 0x32];
+const AMBER = [0xff, 0xb5, 0x47];
+const CAP = [0xf2, 0xf3, 0xf4];
 const WHITE = [0xff, 0xff, 0xff];
 
-/** A horizontal fader, painted back to front in a 0..1 box. */
+/** A lit fader on a graphite plate, painted back to front in a 0..1 box. */
 const LAYERS = [
-  { color: ACCENT, alpha: 1, inside: (x, y) => roundedRect(x, y, 0.22) },
-  { color: WHITE, alpha: 0.45, inside: (x, y) => capsule(x, y, 0.2, 0.8, 0.5, 0.06) },
-  { color: WHITE, alpha: 1, inside: (x, y) => capsule(x, y, 0.2, 0.6, 0.5, 0.06) },
-  { color: WHITE, alpha: 1, inside: (x, y) => circle(x, y, 0.6, 0.5, 0.15) },
+  { color: PLATE, alpha: 1, inside: (x, y) => roundedRect(x, y, 0.22) },
+  { color: WHITE, alpha: 0.22, inside: (x, y) => capsule(x, y, 0.2, 0.8, 0.5, 0.06) },
+  { color: AMBER, alpha: 1, inside: (x, y) => capsule(x, y, 0.2, 0.6, 0.5, 0.06) },
+  { color: CAP, alpha: 1, inside: (x, y) => roundedBox(x, y, 0.6, 0.5, 0.09, 0.2, 0.04) },
+  { color: AMBER, alpha: 1, inside: (x, y) => roundedBox(x, y, 0.6, 0.5, 0.06, 0.025, 0.01) },
 ];
 
 mkdirSync(OUT_DIR, { recursive: true });
@@ -89,8 +92,11 @@ function capsule(x, y, x0, x1, cy, halfWidth) {
   return dx * dx + dy * dy <= halfWidth * halfWidth;
 }
 
-function circle(x, y, cx, cy, radius) {
-  return (x - cx) ** 2 + (y - cy) ** 2 <= radius * radius;
+/** A rounded rectangle centred on (cx, cy) with half sizes hw, hh. */
+function roundedBox(x, y, cx, cy, hw, hh, radius) {
+  const dx = Math.max(Math.abs(x - cx) - (hw - radius), 0);
+  const dy = Math.max(Math.abs(y - cy) - (hh - radius), 0);
+  return dx * dx + dy * dy <= radius * radius;
 }
 
 /**

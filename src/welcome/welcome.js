@@ -9,3 +9,11 @@ document.title = `Sotto – ${chrome.i18n.getMessage('welcomeTitle')}`;
 document.getElementById('shortcuts')?.addEventListener('click', () => {
   chrome.tabs.create({ url: 'chrome://extensions/shortcuts' });
 });
+
+// The display's meter rises once on arrival, like a component powering on.
+const meter = document.getElementById('meter');
+for (let i = 0; i < 20; i++) {
+  const segment = document.createElement('i');
+  segment.style.setProperty('--i', String(i));
+  meter?.append(segment);
+}
