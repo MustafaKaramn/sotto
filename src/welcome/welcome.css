@@ -1,0 +1,152 @@
+:root {
+  color-scheme: light dark;
+
+  --bg: #f7f7fa;
+  --surface: #ffffff;
+  --line: #e3e3ea;
+  --text: #1c1c21;
+  --muted: #6c6c78;
+  --accent: #5b5bd6;
+  --accent-soft: #ececfc;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #131316;
+    --surface: #1d1d22;
+    --line: #2e2e35;
+    --text: #ececf1;
+    --muted: #9c9ca8;
+    --accent: #8080f2;
+    --accent-soft: #2a2a4d;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font:
+    15px/1.55 system-ui,
+    'Segoe UI',
+    sans-serif;
+}
+
+.page {
+  display: grid;
+  gap: 32px;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 64px 24px 48px;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+.hero {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.hero__icon {
+  border-radius: 16px;
+}
+
+.hero h1 {
+  font-size: 34px;
+  letter-spacing: -0.02em;
+}
+
+.hero__lead {
+  max-width: 34em;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.step__number {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.step h2,
+.note h2 {
+  margin-bottom: 4px;
+  font-size: 16px;
+}
+
+.step p,
+.note p {
+  color: var(--muted);
+}
+
+.notes {
+  display: grid;
+  gap: 12px;
+}
+
+.note {
+  padding: 18px 20px;
+  border-left: 3px solid var(--accent);
+  border-radius: 4px 12px 12px 4px;
+  background: var(--surface);
+}
+
+.link {
+  margin-top: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.foot {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.foot a {
+  color: var(--accent);
+}

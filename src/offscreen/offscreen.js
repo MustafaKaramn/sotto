@@ -2,8 +2,8 @@
  * Audio engine. Each controlled tab gets one small graph, and all of them meet
  * in a shared limiter on one AudioContext:
  *
- *   tab stream -> gain (volume) -> [night mode] -> mixer (stereo | mono) -> balance ─┐
- *   tab stream -> gain (volume) -> [night mode] -> mixer (stereo | mono) -> balance ─┴-> limiter -> speakers
+ *   tab stream -> gain (volume) -> [bass] -> [night mode] -> mixer (stereo | mono) -> balance ─┐
+ *   tab stream -> gain (volume) -> [bass] -> [night mode] -> mixer (stereo | mono) -> balance ─┴-> limiter -> speakers
  *
  * The limiter keeps boosted audio (and the sum of several tabs) from clipping;
  * below the ceiling it passes audio through untouched.
@@ -14,6 +14,7 @@
  */
 import { Msg, Target, listen, send, toSettings } from '../shared/protocol.js';
 import { balanceGains, createBalanceStage } from './balance.js';
+import { createBassBoost } from './bass-boost.js';
 import { createNightChain } from './night-mode.js';
 
 /**
@@ -31,8 +32,9 @@ import { createNightChain } from './night-mode.js';
  * @property {GainNode} gain
  * @property {GainNode} mixer
  * @property {BalanceStage} balance
+ * @property {BiquadFilterNode | null} bass Created the first time bass boost is used.
  * @property {NightChain | null} night Created the first time night mode is used.
- * @property {boolean} nightWired Whether the night chain is currently in the path.
+ * @property {{ bass: boolean, night: boolean }} wired Which optional stages are in the path.
  * @property {boolean} rewiring
  * @property {TabMeta} meta
  * @property {Settings} settings
@@ -158,13 +160,14 @@ async function capture(tabId, streamId, settings, meta) {
       gain,
       mixer,
       balance,
+      bass: null,
       night: null,
-      nightWired: false,
+      wired: { bass: false, night: false },
       rewiring: false,
       meta,
       settings,
     };
-    wire(channel, settings.night);
+    wire(channel, settings);
     channels.set(tabId, channel);
     apply(tabId, settings);
 
@@ -206,12 +209,14 @@ function apply(tabId, settings) {
   channel.balance.right.gain.setTargetAtTime(right, currentTime, SMOOTHING_SECONDS);
 
   channel.settings = toSettings(settings);
-  if (settings.night !== channel.nightWired) rewire(tabId, channel);
+  if (settings.night !== channel.wired.night || settings.bass !== channel.wired.bass) {
+    rewire(tabId, channel);
+  }
   return true;
 }
 
 /**
- * Switches a channel's path to match its night setting: fade out, reconnect,
+ * Switches a channel's path to match its bass and night settings: fade out, reconnect,
  * fade back in. Toggles that arrive meanwhile are picked up at the end.
  * @param {number} tabId
  * @param {Channel} channel
@@ -225,27 +230,36 @@ function rewire(tabId, channel) {
   setTimeout(() => {
     channel.rewiring = false;
     if (channels.get(tabId) !== channel) return;
-    wire(channel, channel.settings.night);
+    wire(channel, channel.settings);
     fade.setTargetAtTime(1, channel.mixer.context.currentTime, REWIRE_FADE_SECONDS);
   }, REWIRE_WAIT_MS);
 }
 
 /**
- * Connects gain -> mixer either directly or through the night chain.
+ * Connects gain -> mixer, through the bass and night stages that are on.
+ * Stages that are off are left out of the path entirely.
  * @param {Channel} channel
- * @param {boolean} night
+ * @param {Settings} settings
  */
-function wire(channel, night) {
+function wire(channel, { bass, night }) {
+  const { context } = channel.gain;
   channel.gain.disconnect();
+  channel.bass?.disconnect();
   channel.night?.output.disconnect();
-  if (night) {
-    channel.night ??= createNightChain(channel.gain.context);
-    channel.gain.connect(channel.night.input);
-    channel.night.output.connect(channel.mixer);
-  } else {
-    channel.gain.connect(channel.mixer);
+
+  /** @type {AudioNode} */
+  let tail = channel.gain;
+  if (bass) {
+    channel.bass ??= createBassBoost(context);
+    tail = tail.connect(channel.bass);
   }
-  channel.nightWired = night;
+  if (night) {
+    channel.night ??= createNightChain(context);
+    tail.connect(channel.night.input);
+    tail = channel.night.output;
+  }
+  tail.connect(channel.mixer);
+  channel.wired = { bass, night };
 }
 
 /** @param {number} tabId */
@@ -256,6 +270,7 @@ function release(tabId) {
 
   channel.source.disconnect();
   channel.gain.disconnect();
+  channel.bass?.disconnect();
   for (const node of channel.night?.nodes ?? []) node.disconnect();
   channel.mixer.disconnect();
   for (const node of channel.balance.nodes) node.disconnect();

@@ -2,24 +2,22 @@ import {
   Balance,
   DEFAULT_SETTINGS,
   Msg,
+  StorageKey,
   Target,
+  VOLUME_PRESETS,
   Volume,
   clampVolume,
   isDefault,
   send,
   toSettings,
 } from '../shared/protocol.js';
+import { UNITY_POSITION, positionToVolume, volumeToPosition } from '../shared/volume-scale.js';
 
 /**
  * @typedef {import('../shared/protocol.js').Settings} Settings
  * @typedef {import('../shared/protocol.js').ControlledTab} ControlledTab
  */
 
-/**
- * The slider is two linear zones: the left half is 0–100%, the right half the
- * boost range up to Volume.MAX, so everyday levels keep their precision.
- */
-const UNITY_POSITION = 0.5;
 const SLIDER_STEPS = 1000;
 /** Pointer drags that land this close to 100% snap onto it. */
 const SNAP_DISTANCE = 4;
@@ -43,8 +41,26 @@ const CAPTURABLE_URL = /^(https?|file):/;
 const STORE_URL =
   /^https:\/\/(chromewebstore\.google\.com|chrome\.google\.com\/webstore|microsoftedge\.microsoft\.com\/addons)/;
 
+/** Sotto's id on the Chrome Web Store; other builds (Edge, unpacked) don't ask for ratings. */
+const CHROME_STORE_ID = 'okidoacdfcfididhnajcbeeehpboojhj';
+const REVIEW_URL = `https://chromewebstore.google.com/detail/${CHROME_STORE_ID}/reviews`;
+const FEEDBACK_URL = 'https://github.com/MustafaKaramn/sotto/issues/new';
+/** Days of use before Sotto asks, once, whether it is useful. */
+const RATING_AFTER_DAYS = 5;
+
 /** @param {string} key */
 const i18n = (key) => chrome.i18n.getMessage(key);
+
+/**
+ * Turns a capture error into something the user can act on.
+ * @param {unknown} error
+ */
+function describeError(error) {
+  const message = String(/** @type {Error} */ (error)?.message ?? error);
+  // Chrome refuses a second capture of a tab, e.g. by another audio extension.
+  if (/active stream/i.test(message)) return i18n('noticeBusy');
+  return i18n('noticeFailed');
+}
 
 /**
  * One tab's settings as seen by the popup. Updates are optimistic: the UI
@@ -127,6 +143,8 @@ const ui = {
   volume: /** @type {HTMLInputElement} */ (document.getElementById('volume')),
   mono: /** @type {HTMLButtonElement} */ (document.getElementById('mono')),
   night: /** @type {HTMLButtonElement} */ (document.getElementById('night')),
+  bass: /** @type {HTMLButtonElement} */ (document.getElementById('bass')),
+  presets: /** @type {HTMLElement} */ (document.getElementById('presets')),
   balance: /** @type {HTMLInputElement} */ (document.getElementById('balance')),
   reset: /** @type {HTMLButtonElement} */ (document.getElementById('reset')),
   release: /** @type {HTMLButtonElement} */ (document.getElementById('release')),
@@ -135,6 +153,13 @@ const ui = {
   others: /** @type {HTMLElement} */ (document.getElementById('others')),
   otherList: /** @type {HTMLUListElement} */ (document.getElementById('other-list')),
   rowTemplate: /** @type {HTMLTemplateElement} */ (document.getElementById('other-row')),
+  audible: /** @type {HTMLElement} */ (document.getElementById('audible')),
+  audibleList: /** @type {HTMLUListElement} */ (document.getElementById('audible-list')),
+  audibleTemplate: /** @type {HTMLTemplateElement} */ (document.getElementById('audible-row')),
+  rating: /** @type {HTMLElement} */ (document.getElementById('rating')),
+  ratingYes: /** @type {HTMLButtonElement} */ (document.getElementById('rating-yes')),
+  ratingNo: /** @type {HTMLButtonElement} */ (document.getElementById('rating-no')),
+  ratingClose: /** @type {HTMLButtonElement} */ (document.getElementById('rating-close')),
 };
 
 main().catch((error) => {
@@ -156,6 +181,8 @@ async function main() {
     tabs.find((controlled) => controlled.tabId === tab.id),
   );
   setUpOtherTabs(tabs.filter((controlled) => controlled.tabId !== tab.id));
+  await setUpAudibleTabs(new Set([tab.id, ...tabs.map((controlled) => controlled.tabId)]));
+  void setUpRating();
   showLimiter(limiting, limiterEnabled);
   ui.limiter.addEventListener('click', toggleLimiter);
   setInterval(pollLimiter, LIMITER_POLL_MS);
@@ -179,6 +206,7 @@ async function showShortcuts() {
   hint(ui.volume, [key('volume-up'), key('volume-down')]);
   hint(ui.mono, [key('toggle-mono')]);
   hint(ui.night, [key('toggle-night')]);
+  hint(ui.bass, [key('toggle-bass')]);
   hint(ui.reset, [key('reset')]);
   hint(ui.release, [key('release')]);
 
@@ -227,10 +255,12 @@ function setUpCurrentTab(tab, controlled) {
   ui.title.textContent = tab.title || tab.url || '';
   showFavicon(ui.favicon, tab.favIconUrl);
   setUpSlider(ui.volume);
+  const presetButtons = createPresetButtons();
 
   const url = tab.url ?? '';
   if (tab.id === undefined || !CAPTURABLE_URL.test(url) || STORE_URL.test(url)) {
-    for (const control of [ui.volume, ui.mono, ui.night, ui.balance, ui.reset, ui.release]) {
+    const controls = [ui.volume, ui.mono, ui.night, ui.bass, ui.balance, ui.reset, ui.release];
+    for (const control of [...controls, ...presetButtons]) {
       control.disabled = true;
     }
     ui.status.textContent = i18n('statusIdle');
@@ -244,19 +274,23 @@ function setUpCurrentTab(tab, controlled) {
     onChange: render,
     onError(error) {
       console.error(error);
-      showNotice(i18n('noticeFailed'));
+      showNotice(describeError(error));
     },
   });
 
   function render() {
-    const { volume, mono, night, balance } = controller.settings;
+    const { volume, mono, night, bass, balance } = controller.settings;
     renderSlider(ui.volume, volume);
     renderBalance(ui.balance, balance);
+    for (const button of presetButtons) {
+      button.setAttribute('aria-pressed', String(Number(button.value) === volume));
+    }
     ui.value.textContent = String(volume);
     ui.readout.toggleAttribute('data-boost', volume > Volume.DEFAULT);
     ui.limiter.hidden = !controller.engaged || volume <= Volume.DEFAULT;
     ui.mono.setAttribute('aria-pressed', String(mono));
     ui.night.setAttribute('aria-pressed', String(night));
+    ui.bass.setAttribute('aria-pressed', String(bass));
     ui.reset.disabled = !controller.engaged || isDefault(controller.settings);
     ui.release.disabled = !controller.engaged;
     ui.status.dataset.state = controller.engaged ? 'active' : 'idle';
@@ -266,6 +300,10 @@ function setUpCurrentTab(tab, controlled) {
   bindSlider(ui.volume, controller);
   ui.mono.addEventListener('click', () => controller.set({ mono: !controller.settings.mono }));
   ui.night.addEventListener('click', () => controller.set({ night: !controller.settings.night }));
+  ui.bass.addEventListener('click', () => controller.set({ bass: !controller.settings.bass }));
+  for (const button of presetButtons) {
+    button.addEventListener('click', () => controller.set({ volume: Number(button.value) }));
+  }
   bindBalance(ui.balance, controller);
   ui.reset.addEventListener('click', () => controller.set(DEFAULT_SETTINGS));
   ui.release.addEventListener('click', () => controller.release());
@@ -307,11 +345,12 @@ function createOtherRow(tab) {
       ui.others.hidden = ui.otherList.childElementCount === 0;
       return;
     }
-    const { volume, mono, night, balance } = controller.settings;
+    const { volume, mono, night, bass, balance } = controller.settings;
     renderSlider(slider, volume);
     const flags = [
       mono && i18n('mono'),
       night && i18n('night'),
+      bass && i18n('bass'),
       balance !== Balance.CENTER && describeBalance(balance),
     ].filter(Boolean);
     value.textContent = [`${volume}%`, ...flags].join(' · ');
@@ -322,6 +361,92 @@ function createOtherRow(tab) {
   releaseButton.addEventListener('click', () => controller.release());
   render();
   return row;
+}
+
+/** @returns {HTMLButtonElement[]} One button per quick volume level. */
+function createPresetButtons() {
+  return VOLUME_PRESETS.map((volume) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'chip';
+    button.value = String(volume);
+    button.textContent = `${volume}%`;
+    button.toggleAttribute('data-boost', volume > Volume.DEFAULT);
+    button.setAttribute('aria-pressed', 'false');
+    ui.presets.append(button);
+    return button;
+  });
+}
+
+/**
+ * Lists the other tabs that are playing sound, so the user can jump to one or
+ * mute it. Sotto can only take control of the tab the popup was opened on.
+ * @param {Set<number | undefined>} exclude Tabs already shown above.
+ */
+async function setUpAudibleTabs(exclude) {
+  const tabs = (await chrome.tabs.query({ audible: true })).filter((tab) => !exclude.has(tab.id));
+  ui.audible.hidden = tabs.length === 0;
+  for (const tab of tabs) ui.audibleList.append(createAudibleRow(tab));
+}
+
+/** @param {chrome.tabs.Tab} tab */
+function createAudibleRow(tab) {
+  const row = /** @type {HTMLLIElement} */ (
+    ui.audibleTemplate.content.firstElementChild?.cloneNode(true)
+  );
+  localize(row);
+  const tabId = /** @type {number} */ (tab.id);
+  const focusButton = /** @type {HTMLButtonElement} */ (row.querySelector('.row__tab'));
+  const favicon = /** @type {HTMLImageElement} */ (row.querySelector('.favicon'));
+  const title = /** @type {HTMLElement} */ (row.querySelector('.row__title'));
+  const muteButton = /** @type {HTMLButtonElement} */ (row.querySelector('.row__mute'));
+
+  title.textContent = tab.title || tab.url || '';
+  showFavicon(favicon, tab.favIconUrl);
+
+  /** @param {boolean} muted */
+  const renderMuted = (muted) => {
+    muteButton.setAttribute('aria-pressed', String(muted));
+    const label = i18n(muted ? 'unmuteTab' : 'muteTab');
+    muteButton.title = label;
+    muteButton.setAttribute('aria-label', label);
+  };
+  renderMuted(tab.mutedInfo?.muted ?? false);
+
+  focusButton.addEventListener('click', () => focusTab(tabId));
+  muteButton.addEventListener('click', async () => {
+    const muted = muteButton.getAttribute('aria-pressed') !== 'true';
+    renderMuted(muted);
+    try {
+      await chrome.tabs.update(tabId, { muted });
+    } catch (error) {
+      console.error(error);
+      renderMuted(!muted);
+    }
+  });
+  return row;
+}
+
+/** Asks once, after a few days of use, whether Sotto is useful. */
+async function setUpRating() {
+  if (chrome.runtime.id !== CHROME_STORE_ID) return;
+  const stored = await chrome.storage.local.get([StorageKey.USAGE_DAYS, StorageKey.RATING_DONE]);
+  const days = /** @type {string[]} */ (stored[StorageKey.USAGE_DAYS] ?? []);
+  if (stored[StorageKey.RATING_DONE] || days.length < RATING_AFTER_DAYS) return;
+
+  ui.rating.hidden = false;
+  /** @param {string} [url] */
+  const finish = (url) => {
+    ui.rating.hidden = true;
+    void chrome.storage.local.set({ [StorageKey.RATING_DONE]: true });
+    if (url) {
+      chrome.tabs.create({ url });
+      window.close();
+    }
+  };
+  ui.ratingYes.addEventListener('click', () => finish(REVIEW_URL));
+  ui.ratingNo.addEventListener('click', () => finish(FEEDBACK_URL));
+  ui.ratingClose.addEventListener('click', () => finish());
 }
 
 /** @param {HTMLInputElement} slider */
@@ -427,31 +552,6 @@ function renderSlider(slider, volume) {
   slider.value = String(Math.round(position * SLIDER_STEPS));
   slider.style.setProperty('--fill', String(position));
   slider.setAttribute('aria-valuetext', `${volume}%`);
-}
-
-/**
- * @param {number} volume
- * @returns {number} Slider position, 0..1.
- */
-function volumeToPosition(volume) {
-  if (volume <= Volume.DEFAULT) {
-    return ((volume - Volume.MIN) / (Volume.DEFAULT - Volume.MIN)) * UNITY_POSITION;
-  }
-  const boost = (volume - Volume.DEFAULT) / (Volume.MAX - Volume.DEFAULT);
-  return UNITY_POSITION + boost * (1 - UNITY_POSITION);
-}
-
-/**
- * @param {number} position Slider position, 0..1.
- * @returns {number} Volume in whole percents.
- */
-function positionToVolume(position) {
-  const volume =
-    position <= UNITY_POSITION
-      ? Volume.MIN + (position / UNITY_POSITION) * (Volume.DEFAULT - Volume.MIN)
-      : Volume.DEFAULT +
-        ((position - UNITY_POSITION) / (1 - UNITY_POSITION)) * (Volume.MAX - Volume.DEFAULT);
-  return Math.round(volume);
 }
 
 /**

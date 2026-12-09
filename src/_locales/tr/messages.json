@@ -3,7 +3,7 @@
     "message": "Sotto – Ses Yükseltici ve Sekme Ses Kontrolü"
   },
   "extDescription": {
-    "message": "Ses yükseltici ve sekme başına ses kontrolü: %500'e kadar temiz ses, mono, gece modu ve denge. İşiniz bitince iz bırakmaz."
+    "message": "Ses yükseltici ve sekme başına ses kontrolü: %500'e kadar temiz ses, bas güçlendirme, gece modu, mono ve denge."
   },
   "actionTitle": {
     "message": "Sotto: sekme sesi"
@@ -57,7 +57,7 @@
     "message": "Sıfırla"
   },
   "resetHint": {
-    "message": "Varsayılana dön: %100, stereo, gece modu kapalı, denge ortada"
+    "message": "Varsayılana dön: %100, stereo, gece modu ve bas kapalı, denge ortada"
   },
   "release": {
     "message": "Kapat"
@@ -100,5 +100,83 @@
   },
   "commandNight": {
     "message": "Gece modunu aç/kapat"
+  },
+  "bass": {
+    "message": "Bas"
+  },
+  "bassHint": {
+    "message": "Bas güçlendirme: dizüstü hoparlörleri ve küçük kulaklıklar için kalın sesleri yükseltir"
+  },
+  "presets": {
+    "message": "Hızlı ses düzeyleri"
+  },
+  "audibleTabs": {
+    "message": "Ses çalan sekmeler"
+  },
+  "muteTab": {
+    "message": "Bu sekmeyi sessize al"
+  },
+  "unmuteTab": {
+    "message": "Sekmenin sesini aç"
+  },
+  "ratingQuestion": {
+    "message": "Sotto işinize yarıyor mu?"
+  },
+  "ratingYes": {
+    "message": "Evet, puan ver"
+  },
+  "ratingNo": {
+    "message": "Pek değil"
+  },
+  "ratingDismiss": {
+    "message": "Bir daha sorma"
+  },
+  "noticeBusy": {
+    "message": "Bu sekmenin sesini başka bir eklenti kullanıyor. Önce onu kapatıp tekrar deneyin."
+  },
+  "commandBass": {
+    "message": "Bas güçlendirmeyi aç/kapat"
+  },
+  "welcomeTitle": {
+    "message": "Sotto hazır"
+  },
+  "welcomeLead": {
+    "message": "Her sekmenin sesini diğerlerine dokunmadan açın, kısın ya da kapatın. Bilmeniz gerekenler 30 saniyede:"
+  },
+  "welcomePinTitle": {
+    "message": "Araç çubuğuna sabitleyin"
+  },
+  "welcomePinBody": {
+    "message": "Tarayıcının sağ üstündeki yapboz simgesine, ardından Sotto'nun yanındaki raptiyeye tıklayın. Böylece hep bir tık uzakta olur."
+  },
+  "welcomeTryTitle": {
+    "message": "Ses çalan bir sekmede açın"
+  },
+  "welcomeTryBody": {
+    "message": "Bir kontrolü oynatana kadar hiçbir şey değişmez. Kaydırıcının sol yarısı %0–100, sağ yarısı %500'e kadar yükseltir; koruma sesi temiz tutar."
+  },
+  "welcomeIndicatorTitle": {
+    "message": "\"Sekme paylaşılıyor\" simgesi hakkında"
+  },
+  "welcomeIndicatorBody": {
+    "message": "Chrome, bir eklenti sekmenin sesini işlediğinde bu simgeyi gösterir. Hiçbir şey kaydedilmez ya da gönderilmez. Sotto'daki güç düğmesine basınca simge kaybolur."
+  },
+  "welcomeFullscreenTitle": {
+    "message": "Video tam ekran olmuyorsa"
+  },
+  "welcomeFullscreenBody": {
+    "message": "Sekmenin sesi işlenirken bazı siteler tam ekran videoyu tarayıcı penceresi içinde tutar. Ekranı doldurmak için F11'e (Mac'te Ctrl+Cmd+F) basın."
+  },
+  "welcomeShortcutsTitle": {
+    "message": "Klavye kısayolları"
+  },
+  "welcomeShortcutsBody": {
+    "message": "Açılır pencereyi açmadan Alt+Shift+Yukarı/Aşağı sesi değiştirir, Alt+Shift+M monoyu açıp kapatır, Alt+Shift+0 sekmede Sotto'yu kapatır."
+  },
+  "welcomeOpenShortcuts": {
+    "message": "Kısayolları değiştir"
+  },
+  "welcomePrivacy": {
+    "message": "Veri toplamaz, ağ isteği yapmaz, açık kaynaktır."
   }
 }

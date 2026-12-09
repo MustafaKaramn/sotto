@@ -21,18 +21,21 @@
       'Late-night documentary: Episode 3',
       'Lo-fi radio · beats to study to',
       'Weekly tech podcast #142',
+      'Live concert recording',
     ],
     tr: [
       'Gece belgeseli: 3. bölüm',
       'Lo-fi radyo · çalışma müzikleri',
       "Haftalık teknoloji podcast'i #142",
+      'Canlı konser kaydı',
     ],
   }[lang];
 
-  const settings = (volume, mono = false, night = false, balance = 0) => ({
+  const settings = (volume, mono = false, night = false, balance = 0, bass = false) => ({
     volume,
     mono,
     night,
+    bass,
     balance,
   });
   const other = (tabId, volume, extra = {}) => ({
@@ -45,7 +48,7 @@
 
   const scenes = {
     boost: { current: settings(320), others: [other(2, 60)], limiting: true },
-    tools: { current: settings(100, true, true, -30), others: [], limiting: false },
+    tools: { current: settings(100, true, true, -30, true), others: [], limiting: false },
     release: {
       current: null,
       others: [other(2, 60), other(3, 140, { night: true })],
@@ -65,9 +68,26 @@
       getUILanguage: () => lang,
     },
     tabs: {
-      query: async () => [
-        { id: 1, title: titles[0], url: 'https://example.com/watch', favIconUrl: currentIcon },
-      ],
+      query: async (query) =>
+        query.audible
+          ? scene === 'boost'
+            ? [
+                {
+                  id: 4,
+                  title: titles[3],
+                  favIconUrl: icon('#c2255c'),
+                  mutedInfo: { muted: false },
+                },
+              ]
+            : []
+          : [
+              {
+                id: 1,
+                title: titles[0],
+                url: 'https://example.com/watch',
+                favIconUrl: currentIcon,
+              },
+            ],
       update: async () => undefined,
       create: async () => undefined,
     },
@@ -80,7 +100,9 @@
         { name: 'release', shortcut: 'Alt+Shift+0' },
       ],
     },
+    storage: { local: { get: async () => ({}), set: async () => undefined } },
     runtime: {
+      id: 'store-preview',
       sendMessage: async (message) =>
         message.type === 'get-state' ? { tabs, limiting, limiterEnabled: true } : { ok: true },
     },
