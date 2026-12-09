@@ -94,14 +94,16 @@ The version lives in both `src/manifest.json` and `package.json`. `npm run pack`
 
 ## Permissions
 
-| Permission   | Why                                                                                      |
-| ------------ | ---------------------------------------------------------------------------------------- |
-| `activeTab`  | Read the current tab's title and icon when you open the popup, and allow capturing it.   |
-| `tabCapture` | Capture the tab's audio so its volume and channels can be changed.                       |
-| `offscreen`  | Run the Web Audio engine in a hidden page. Manifest V3 service workers can't play audio. |
-| `storage`    | Remember the limiter preference, and the data the one-time rating question needs.        |
+| Permission   | Why                                                                                            |
+| ------------ | ---------------------------------------------------------------------------------------------- |
+| `activeTab`  | Read the current tab's title and icon when you open the popup, and allow capturing it.         |
+| `tabCapture` | Capture the tab's audio so its volume and channels can be changed.                             |
+| `offscreen`  | Run the Web Audio engine in a hidden page. Manifest V3 service workers can't play audio.       |
+| `storage`    | Remember the settings, the data the one-time rating question needs, and which tabs you paused. |
+| `tabs`       | Show the titles and icons of tabs that are playing sound.                                      |
+| `scripting`  | Pause or resume a tab's media when you press its play/pause button.                            |
 
-Sotto doesn't request host permissions and doesn't inject scripts into pages.
+Site access (`<all_urls>`) is optional: Sotto asks for it the first time you press play/pause, and uses it only for that. It adds nothing to Chrome's install warning, which `tabCapture` already shows. Sotto runs nothing in a page unless you press that button.
 
 ## Publishing
 
