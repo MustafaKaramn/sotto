@@ -42,6 +42,8 @@ Reviews usually take from a few hours to a few days. Narrow permissions and a cl
 - `alarms`: End a sleep timer the user set: fade the tab out over the last minute, then pause it. Alarms keep the timer running while the service worker sleeps.
 - **Host permission** (`<all_urls>`, optional, requested the first time the user presses play/pause or sets a sleep timer): needed for `scripting` to reach the tab the user chose, which can be on any site, to pause it. It is never used for anything else.
 
+**Microphone (runtime permission, not in the manifest)**: only if the user presses "Show my devices" on the settings page, Sotto calls `getUserMedia({ audio: true })` and stops the stream at once. Chrome lists audio output devices by name only for origins with microphone permission; Sotto needs the names so the user can send a tab to a chosen speaker or headphones (`HTMLMediaElement.setSinkId`). No audio from the microphone is processed, recorded or transmitted.
+
 **Remote code**: No, I am not using remote code.
 
 **Data usage**: Leave every data category unchecked. Then certify that the extension does not sell data, does not use or transfer data for purposes unrelated to its single purpose, and does not use data for creditworthiness or lending.
