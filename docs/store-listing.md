@@ -27,18 +27,18 @@ inside normal sentences. They were picked from how the top extensions in each
 store word their own listings (December 2026). A native speaker should read
 each listing once before it goes live.
 
-| Language            | Main phrases                                                              | Name in the store                                                |
-| ------------------- | ------------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| English             | volume booster, tab volume control, increase volume                       | Sotto – Volume Booster & Tab Volume Control                      |
-| Turkish             | ses yükseltici, ses artırma, sekme ses kontrolü                           | Sotto – Ses Yükseltici ve Sekme Ses Kontrolü                     |
-| Spanish             | amplificador de volumen, subir el volumen, control de volumen por pestaña | Sotto – Amplificador de volumen y control de volumen por pestaña |
-| Portuguese (Brazil) | amplificador de volume, aumentar o volume, controle de volume por aba     | Sotto – Amplificador de volume e controle de volume por aba      |
-| German              | Lautstärke-Booster, Lautstärke erhöhen, Lautstärkeregler pro Tab          | Sotto – Lautstärke-Booster und Lautstärkeregler pro Tab          |
-| French              | amplificateur de volume, augmenter le volume, réglage du son par onglet   | Sotto – Amplificateur de volume et réglage du son par onglet     |
-| Russian             | усилитель громкости, усилитель звука, увеличить громкость                 | Sotto – Усилитель громкости и регулятор звука для вкладок        |
-| Hindi               | वॉल्यूम बूस्टर, आवाज़ बढ़ाएँ (many users also search in English)          | Sotto – वॉल्यूम बूस्टर और टैब वॉल्यूम कंट्रोल                    |
-| Indonesian          | penguat volume, menaikkan volume, pengatur volume per tab                 | Sotto – Penguat Volume & Pengatur Volume per Tab                 |
-| Japanese            | 音量ブースター, 音量を上げる, タブごとの音量                              | Sotto – 音量ブースター＆タブごとの音量調整                       |
+| Language            | Main phrases                                                                           | Name in the store                                                  |
+| ------------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| English             | volume booster, equalizer, tab volume control, increase volume                         | Sotto – Volume Booster, Equalizer & Tab Volume Control             |
+| Turkish             | ses yükseltici, ekolayzer, ses artırma, sekme ses kontrolü                             | Sotto – Ses Yükseltici, Ekolayzer ve Sekme Ses Kontrolü            |
+| Spanish             | amplificador de volumen, ecualizador, subir el volumen, control de volumen por pestaña | Sotto – Amplificador de volumen, ecualizador y control por pestaña |
+| Portuguese (Brazil) | amplificador de volume, equalizador, aumentar o volume, controle de volume por aba     | Sotto – Amplificador de volume, equalizador e controle por aba     |
+| German              | Lautstärke-Booster, Equalizer, Lautstärke erhöhen, Lautstärkeregler pro Tab            | Sotto – Lautstärke-Booster, Equalizer und Lautstärkeregler pro Tab |
+| French              | amplificateur de volume, égaliseur, augmenter le volume, réglage du son par onglet     | Sotto – Amplificateur de volume, égaliseur et son par onglet       |
+| Russian             | усилитель громкости, эквалайзер, усилитель звука, увеличить громкость                  | Sotto – Усилитель громкости, эквалайзер и звук для вкладок         |
+| Hindi               | वॉल्यूम बूस्टर, इक्वलाइज़र, आवाज़ बढ़ाएँ (many users also search in English)           | Sotto – वॉल्यूम बूस्टर, इक्वलाइज़र और टैब वॉल्यूम कंट्रोल          |
+| Indonesian          | penguat volume, equalizer, menaikkan volume, pengatur volume per tab                   | Sotto – Penguat Volume, Equalizer & Pengatur Volume per Tab        |
+| Japanese            | 音量ブースター, イコライザー, 音量を上げる, タブごとの音量                             | Sotto – 音量ブースター・イコライザー＆タブごとの音量調整           |
 
 ## English
 
@@ -52,6 +52,7 @@ WHAT IT DOES
 • Clean boost. Go beyond 100% without the crackle: every tab has its own built-in limiter, so boosting one tab never turns the others down. Want maximum loudness at any cost? Turn the limiter off.
 • Mono. Plays both channels in both ears, for videos whose sound comes from one side only.
 • Bass boost. Lifts the low end for laptop speakers and small headphones.
+• Equalizer. Five bands with Music, Movie, Podcast and Meeting presets, or shape your own curve.
 • Night mode. Tames loud effects and brings dialogue forward, for films with quiet voices and loud explosions.
 • Balance. Turns the left or right side down, for uneven hearing or a single earbud.
 • Quick levels. Click a mark on the scale to jump to 0, 50, 100, 200, 300, 400 or 500%.
@@ -83,6 +84,7 @@ NELER YAPAR
 • Temiz yükseltme. Sesi %100'ün üzerine cızırtısız artırın: her sekmenin kendi dahili koruması vardır, bu yüzden bir sekmeyi yükseltmek diğerlerinin sesini kısmaz. Ne pahasına olursa olsun en yüksek sesi mi istiyorsunuz? Korumayı kapatabilirsiniz.
 • Mono. İki kanalı da iki kulağa verir; sesi tek taraftan gelen videolar için.
 • Bas güçlendirme. Dizüstü hoparlörleri ve küçük kulaklıklar için kalın sesleri yükseltir.
+• Ekolayzer. Müzik, Film, Podcast ve Toplantı hazır ayarlarıyla beş bant; ya da kendi eğrinizi oluşturun.
 • Gece modu. Patlamaları bastırır, diyaloğu öne çıkarır; sesleri kısık, efektleri gürültülü filmler için.
 • Denge. Sol ya da sağ tarafın sesini kısar; işitme farkı ya da tek kulaklık kullanımı için.
 • Hızlı seviyeler. Ölçekteki bir işarete tıklayıp %0, 50, 100, 200, 300, 400 ya da 500'e atlayın.
@@ -114,6 +116,7 @@ QUÉ HACE
 • Amplificación limpia. Supera el 100 % sin chasquidos: cada pestaña tiene su propio limitador integrado, así que amplificar una pestaña nunca baja las demás. ¿Quieres el máximo volumen a cualquier precio? Desactiva el limitador.
 • Mono. Reproduce ambos canales en los dos oídos, para vídeos cuyo sonido sale solo por un lado.
 • Refuerzo de graves. Realza los tonos bajos en altavoces de portátil y auriculares pequeños.
+• Ecualizador. Cinco bandas con ajustes de Música, Cine, Pódcast y Reunión, o crea tu propia curva.
 • Modo noche. Suaviza los efectos fuertes y realza los diálogos, para películas con voces bajas y explosiones fuertes.
 • Balance. Baja el lado izquierdo o el derecho, para una audición desigual o un solo auricular.
 • Niveles rápidos. Haz clic en una marca de la escala para saltar al 0, 50, 100, 200, 300, 400 o 500 %.
@@ -144,6 +147,7 @@ O QUE ELE FAZ
 • Amplificação limpa. Passe de 100% sem chiado: cada aba tem seu próprio limitador embutido, então amplificar uma aba nunca abaixa as outras. Quer o máximo de volume a qualquer custo? Desligue o limitador.
 • Mono. Toca os dois canais nos dois ouvidos, para vídeos com som saindo de um lado só.
 • Reforço de graves. Realça os tons baixos em alto-falantes de notebook e fones pequenos.
+• Equalizador. Cinco bandas com predefinições de Música, Filme, Podcast e Reunião, ou crie sua própria curva.
 • Modo noturno. Suaviza efeitos altos e destaca os diálogos, para filmes com vozes baixas e explosões altas.
 • Balanço. Abaixa o lado esquerdo ou direito, para audição desigual ou um fone só.
 • Níveis rápidos. Clique em uma marca da escala para ir direto a 0, 50, 100, 200, 300, 400 ou 500%.
@@ -174,6 +178,7 @@ WAS ES KANN
 • Saubere Verstärkung. Über 100 % ohne Knistern: Jeder Tab hat seinen eigenen eingebauten Limiter, ein verstärkter Tab macht die anderen also nie leiser. Maximale Lautstärke um jeden Preis? Schalte den Limiter aus.
 • Mono. Spielt beide Kanäle auf beiden Ohren, für Videos, deren Ton nur von einer Seite kommt.
 • Bass-Boost. Hebt die Tiefen für Laptop-Lautsprecher und kleine Kopfhörer an.
+• Equalizer. Fünf Bänder mit den Voreinstellungen Musik, Film, Podcast und Meeting, oder stell deine eigene Kurve ein.
 • Nachtmodus. Dämpft laute Effekte und hebt Dialoge hervor, für Filme mit leisen Stimmen und lauten Explosionen.
 • Balance. Macht die linke oder rechte Seite leiser, bei ungleichem Hörvermögen oder nur einem Ohrhörer.
 • Schnellwahl. Ein Klick auf eine Markierung der Skala springt auf 0, 50, 100, 200, 300, 400 oder 500 %.
@@ -204,6 +209,7 @@ CE QU'IL FAIT
 • Amplification propre. Dépassez 100 % sans grésillement : chaque onglet a son propre limiteur intégré, donc amplifier un onglet ne baisse jamais les autres. Vous voulez le volume maximal à tout prix ? Désactivez le limiteur.
 • Mono. Diffuse les deux canaux dans les deux oreilles, pour les vidéos dont le son ne sort que d'un côté.
 • Renfort des basses. Relève les graves pour les haut-parleurs d'ordinateur portable et les petits écouteurs.
+• Égaliseur. Cinq bandes avec les préréglages Musique, Film, Podcast et Réunion, ou votre propre courbe.
 • Mode nuit. Atténue les effets forts et met les dialogues en avant, pour les films aux voix faibles et aux explosions fortes.
 • Balance. Baisse le côté gauche ou droit, pour une audition inégale ou un seul écouteur.
 • Niveaux rapides. Cliquez sur un repère de l'échelle pour passer à 0, 50, 100, 200, 300, 400 ou 500 %.
@@ -234,6 +240,7 @@ Sotto делает каждую вкладку браузера громче и�
 • Чистое усиление. Больше 100% без хрипа: у каждой вкладки свой встроенный лимитер, поэтому усиление одной вкладки не приглушает остальные. Нужна максимальная громкость любой ценой? Выключите лимитер.
 • Моно. Оба канала в обоих ушах — для видео, где звук идёт только с одной стороны.
 • Усиление басов. Добавляет низких частот динамикам ноутбука и небольшим наушникам.
+• Эквалайзер. Пять полос с пресетами «Музыка», «Кино», «Подкаст» и «Встреча» или собственная настройка.
 • Ночной режим. Приглушает громкие эффекты и выводит речь на первый план — для фильмов с тихими голосами и громкими взрывами.
 • Баланс. Делает тише левую или правую сторону — при разном слухе или одном наушнике.
 • Быстрые уровни. Нажмите на отметку шкалы, чтобы сразу выбрать 0, 50, 100, 200, 300, 400 или 500%.
@@ -264,6 +271,7 @@ Sotto से आप ब्राउज़र के हर टैब की आ�
 • साफ़ बूस्ट। बिना चरचराहट के 100% से ऊपर जाएँ: हर टैब का अपना बिल्ट-इन लिमिटर है, इसलिए एक टैब को बढ़ाने से दूसरे टैब धीमे नहीं होते। हर हाल में सबसे तेज़ आवाज़ चाहिए? लिमिटर बंद कर दें।
 • मोनो। दोनों चैनल दोनों कानों में, उन वीडियो के लिए जिनकी आवाज़ सिर्फ़ एक तरफ़ से आती है।
 • बेस बूस्ट। लैपटॉप स्पीकर और छोटे हेडफ़ोन के लिए धीमी आवाज़ें (लो एंड) उभारता है।
+• इक्वलाइज़र। संगीत, फ़िल्म, पॉडकास्ट और मीटिंग प्रीसेट के साथ पाँच बैंड, या अपनी ख़ुद की सेटिंग बनाएँ।
 • नाइट मोड। तेज़ धमाकों को नरम करता है और बातचीत को आगे लाता है, उन फ़िल्मों के लिए जिनमें आवाज़ें धीमी और धमाके तेज़ होते हैं।
 • बैलेंस। बाईं या दाईं तरफ़ की आवाज़ कम करता है, अलग-अलग सुनने की क्षमता या एक ईयरबड के लिए।
 • झटपट लेवल। स्केल पर किसी निशान पर क्लिक करके सीधे 0, 50, 100, 200, 300, 400 या 500% पर जाएँ।
@@ -294,6 +302,7 @@ FITUR
 • Penguatan yang jernih. Melewati 100% tanpa suara pecah: setiap tab punya limiter bawaan sendiri, jadi menguatkan satu tab tidak pernah mengecilkan tab lain. Ingin suara paling keras apa pun risikonya? Matikan limiter.
 • Mono. Memutar kedua kanal di kedua telinga, untuk video yang suaranya hanya keluar dari satu sisi.
 • Penguat bass. Mempertebal nada rendah untuk speaker laptop dan headphone kecil.
+• Equalizer. Lima band dengan preset Musik, Film, Podcast, dan Rapat, atau atur kurva Anda sendiri.
 • Mode malam. Meredam efek keras dan menonjolkan dialog, untuk film dengan suara pelan dan ledakan keras.
 • Keseimbangan. Mengecilkan sisi kiri atau kanan, untuk pendengaran yang tidak seimbang atau satu earbud.
 • Level cepat. Klik tanda pada skala untuk langsung ke 0, 50, 100, 200, 300, 400, atau 500%.
@@ -324,6 +333,7 @@ Sotto なら、ブラウザのタブごとに音量を個別に上げ下げで�
 • 音割れしないブースト。100% を超えてもバリバリしません。タブごとにリミッターを内蔵しているので、あるタブをブーストしてもほかのタブの音量は下がりません。とにかく最大音量がほしいときはリミッターをオフにできます。
 • モノラル。左右のチャンネルを両耳で再生。片側からしか聞こえない動画に。
 • 低音ブースト。ノートパソコンのスピーカーや小型イヤホンで低音を補います。
+• イコライザー。5 バンドで、音楽・映画・ポッドキャスト・会議のプリセットのほか、自分好みのカーブも作れます。
 • ナイトモード。大きな効果音を抑えてセリフを聞き取りやすくします。声が小さく爆発音が大きい映画に。
 • 左右バランス。左右どちらかの音を下げます。聞こえ方に左右差があるときや、イヤホンを片耳だけ使うときに。
 • クイック設定。目盛りをクリックすると 0、50、100、200、300、400、500% に切り替わります。

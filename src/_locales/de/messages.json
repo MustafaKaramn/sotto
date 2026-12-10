@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "Sotto – Lautstärke-Booster und Lautstärkeregler pro Tab"
+    "message": "Sotto – Lautstärke-Booster, Equalizer und Lautstärkeregler pro Tab"
   },
   "extDescription": {
-    "message": "Lautstärke jedes Tabs auf bis zu 500 % erhöhen, ohne Verzerrung. Dazu Bass-Boost, Nachtmodus, Mono und Balance."
+    "message": "Lautstärke jedes Tabs auf bis zu 500 % erhöhen, ohne Verzerrung. Dazu Equalizer, Bass-Boost, Nachtmodus, Mono und Balance."
   },
   "actionTitle": {
     "message": "Sotto: Tab-Lautstärke"

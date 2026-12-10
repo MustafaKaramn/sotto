@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "Sotto – Amplificador de volumen y control de volumen por pestaña"
+    "message": "Sotto – Amplificador de volumen, ecualizador y control por pestaña"
   },
   "extDescription": {
-    "message": "Sube el volumen de cualquier pestaña hasta un 500 % sin distorsión. Además: refuerzo de graves, modo noche, mono y balance."
+    "message": "Sube el volumen de cualquier pestaña hasta un 500 % sin distorsión, con ecualizador, refuerzo de graves, modo noche, mono y balance."
   },
   "actionTitle": {
     "message": "Sotto: volumen de la pestaña"

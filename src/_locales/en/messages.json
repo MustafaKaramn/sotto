@@ -1,10 +1,10 @@
 {
   "extName": {
-    "message": "Sotto – Volume Booster & Tab Volume Control",
+    "message": "Sotto – Volume Booster, Equalizer & Tab Volume Control",
     "description": "Extension name shown in the browser and the store."
   },
   "extDescription": {
-    "message": "Volume booster and tab volume control: up to 500% without distortion, plus bass boost, night mode, mono and balance.",
+    "message": "Volume booster and tab volume control: up to 500% without distortion, plus an equalizer, bass boost, night mode, mono and balance.",
     "description": "Short description, max 132 characters."
   },
   "actionTitle": {

@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "Sotto – Amplificador de volume e controle de volume por aba"
+    "message": "Sotto – Amplificador de volume, equalizador e controle por aba"
   },
   "extDescription": {
-    "message": "Aumente o volume de qualquer aba até 500% sem distorção. E mais: reforço de graves, modo noturno, mono e balanço."
+    "message": "Aumente o volume de qualquer aba até 500% sem distorção. E mais: equalizador, reforço de graves, modo noturno, mono e balanço."
   },
   "actionTitle": {
     "message": "Sotto: volume da aba"

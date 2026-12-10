@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "Sotto – Ses Yükseltici ve Sekme Ses Kontrolü"
+    "message": "Sotto – Ses Yükseltici, Ekolayzer ve Sekme Ses Kontrolü"
   },
   "extDescription": {
-    "message": "Ses yükseltici ve sekme başına ses kontrolü: %500'e kadar temiz ses, bas güçlendirme, gece modu, mono ve denge."
+    "message": "Ses yükseltici ve sekme başına ses kontrolü: %500'e kadar temiz ses, ekolayzer, bas güçlendirme, gece modu, mono ve denge."
   },
   "actionTitle": {
     "message": "Sotto: sekme sesi"

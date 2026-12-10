@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "Sotto – Amplificateur de volume et réglage du son par onglet"
+    "message": "Sotto – Amplificateur de volume, égaliseur et son par onglet"
   },
   "extDescription": {
-    "message": "Augmentez le volume de chaque onglet jusqu'à 500 % sans distorsion. En plus : renfort des basses, mode nuit, mono et balance."
+    "message": "Augmentez le volume de chaque onglet jusqu'à 500 % sans distorsion, avec égaliseur, renfort des basses, mode nuit, mono et balance."
   },
   "actionTitle": {
     "message": "Sotto : volume de l'onglet"
