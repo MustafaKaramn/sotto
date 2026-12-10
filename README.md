@@ -24,6 +24,7 @@
 - **A display that shows what's happening**: the level glows in amber on a smoked-glass display, with lamps for the limiter, mono, night mode and bass, and a live level meter whose top segments glow brighter where the limiter is holding the sound down.
 - **Quick levels**: the numbers on the slider's scale (0, 50, 100, 200 to 500) are buttons; one click jumps to that level.
 - **Bass boost**: lifts the low end by 6 dB below about 120 Hz, for laptop speakers and small headphones. The limiter catches the extra peaks. While it's off, it's out of the audio path.
+- **Equalizer**: five bands (60 Hz to 14 kHz, ±12 dB) with Music, Movie, Podcast and Meeting presets, or your own curve, which Sotto remembers. While it's flat, it's out of the audio path.
 - **Night mode**: tames loud effects and brings dialogue forward, for films where the voices are too quiet and the explosions too loud. It lowers the bass a little, lifts the speech range and narrows the dynamic range. Measured in Chrome, quiet speech comes up about 8 dB and full-scale hits drop about 8–10 dB. While it's off, none of its processing runs.
 - **Reset**: back to 100%, stereo, night mode and bass boost off, balance centred.
 - **Turn off** (the power button in the header): stops controlling the tab completely. The capture ends, Chrome's "sharing this tab" indicator goes away, and the tab plays exactly as it did before.

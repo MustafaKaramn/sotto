@@ -7,7 +7,7 @@ Sotto does not collect, store, or transmit any personal data.
 - The audio of a tab you control is processed **locally, in memory**, inside your browser, and played straight back to your speakers. It is never recorded, saved, or sent anywhere.
 - Sotto makes **no network requests** and includes no analytics, tracking, or remote code.
 - Sotto stores only these things, in the browser's local extension storage, and they never leave your device:
-  - your settings: limiter on or off, light, dark or system look, and the volume shortcut step;
+  - your settings: limiter on or off, light, dark or system look, the volume shortcut step, your own equalizer curve, and whether the equalizer panel is open;
   - the dates (day only, at most the last 30) on which you used Sotto, so it can ask once, after five days, whether it is useful;
   - whether you answered or dismissed that question.
 - Sotto lists tabs that are playing sound in its popup. It reads their titles and icons only while the popup is open and stores nothing about them.
