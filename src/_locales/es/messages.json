@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "Sotto – Amplificador de volumen y control de volumen por pestaña"
+    "message": "Sotto – Amplificador de volumen, ecualizador y control por pestaña"
   },
   "extDescription": {
-    "message": "Sube el volumen de cualquier pestaña hasta un 500 % sin distorsión. Además: refuerzo de graves, modo noche, mono y balance."
+    "message": "Sube el volumen de cualquier pestaña hasta un 500 % sin distorsión, con ecualizador, refuerzo de graves, modo noche, mono y balance."
   },
   "actionTitle": {
     "message": "Sotto: volumen de la pestaña"
@@ -60,7 +60,7 @@
     "message": "Restablecer"
   },
   "resetHint": {
-    "message": "Volver a los valores predeterminados: 100 %, estéreo, modo noche y graves desactivados, balance centrado"
+    "message": "Volver a los valores predeterminados: 100 %, estéreo, modo noche y graves desactivados, balance centrado, ecualizador plano"
   },
   "release": {
     "message": "Apagar"
@@ -244,5 +244,29 @@
   },
   "linkSource": {
     "message": "Código fuente"
+  },
+  "eqTitle": {
+    "message": "Ecualizador"
+  },
+  "eqFlat": {
+    "message": "Plano"
+  },
+  "eqMusic": {
+    "message": "Música"
+  },
+  "eqMovie": {
+    "message": "Cine"
+  },
+  "eqVoice": {
+    "message": "Pódcast"
+  },
+  "eqMeeting": {
+    "message": "Reunión"
+  },
+  "eqCustom": {
+    "message": "Personal"
+  },
+  "eqBandHint": {
+    "message": "Arrastra para realzar o atenuar esta banda. Doble clic para 0 dB."
   }
 }

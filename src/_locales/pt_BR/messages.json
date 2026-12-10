@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "Sotto – Amplificador de volume e controle de volume por aba"
+    "message": "Sotto – Amplificador de volume, equalizador e controle por aba"
   },
   "extDescription": {
-    "message": "Aumente o volume de qualquer aba até 500% sem distorção. E mais: reforço de graves, modo noturno, mono e balanço."
+    "message": "Aumente o volume de qualquer aba até 500% sem distorção. E mais: equalizador, reforço de graves, modo noturno, mono e balanço."
   },
   "actionTitle": {
     "message": "Sotto: volume da aba"
@@ -60,7 +60,7 @@
     "message": "Redefinir"
   },
   "resetHint": {
-    "message": "Voltar ao padrão: 100%, estéreo, modo noturno e graves desligados, balanço centralizado"
+    "message": "Voltar ao padrão: 100%, estéreo, modo noturno e graves desligados, balanço centralizado, equalizador plano"
   },
   "release": {
     "message": "Desligar"
@@ -244,5 +244,29 @@
   },
   "linkSource": {
     "message": "Código-fonte"
+  },
+  "eqTitle": {
+    "message": "Equalizador"
+  },
+  "eqFlat": {
+    "message": "Plano"
+  },
+  "eqMusic": {
+    "message": "Música"
+  },
+  "eqMovie": {
+    "message": "Filme"
+  },
+  "eqVoice": {
+    "message": "Podcast"
+  },
+  "eqMeeting": {
+    "message": "Reunião"
+  },
+  "eqCustom": {
+    "message": "Personalizado"
+  },
+  "eqBandHint": {
+    "message": "Arraste para reforçar ou cortar esta banda. Clique duas vezes para 0 dB."
   }
 }

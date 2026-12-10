@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "Sotto – 音量ブースター＆タブごとの音量調整"
+    "message": "Sotto – 音量ブースター・イコライザー＆タブごとの音量調整"
   },
   "extDescription": {
-    "message": "どのタブの音量も音割れせずに最大500%まで上げられます。低音ブースト、ナイトモード、モノラル、左右バランスも搭載。"
+    "message": "どのタブの音量も音割れせずに最大500%まで上げられます。イコライザー、低音ブースト、ナイトモード、モノラル、左右バランスも搭載。"
   },
   "actionTitle": {
     "message": "Sotto：タブの音量"
@@ -60,7 +60,7 @@
     "message": "リセット"
   },
   "resetHint": {
-    "message": "初期設定に戻す：100%、ステレオ、ナイトモードと低音ブーストはオフ、バランスは中央"
+    "message": "初期設定に戻す：100%、ステレオ、ナイトモードと低音ブーストはオフ、バランスは中央、イコライザーはフラット"
   },
   "release": {
     "message": "オフにする"
@@ -244,5 +244,29 @@
   },
   "linkSource": {
     "message": "ソースコード"
+  },
+  "eqTitle": {
+    "message": "イコライザー"
+  },
+  "eqFlat": {
+    "message": "フラット"
+  },
+  "eqMusic": {
+    "message": "音楽"
+  },
+  "eqMovie": {
+    "message": "映画"
+  },
+  "eqVoice": {
+    "message": "ポッドキャスト"
+  },
+  "eqMeeting": {
+    "message": "会議"
+  },
+  "eqCustom": {
+    "message": "カスタム"
+  },
+  "eqBandHint": {
+    "message": "ドラッグしてこの帯域を強めたり弱めたりします。ダブルクリックで 0 dB。"
   }
 }

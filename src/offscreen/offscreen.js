@@ -2,8 +2,8 @@
  * Audio engine. Each controlled tab gets one small graph with its own limiter,
  * and all of them meet in a master limiter on one AudioContext:
  *
- *   tab stream -> gain (volume) -> [bass] -> [night mode] -> mixer (stereo | mono) -> balance -> limiter ─┐
- *   tab stream -> gain (volume) -> [bass] -> [night mode] -> mixer (stereo | mono) -> balance -> limiter ─┴-> master -> speakers
+ *   tab stream -> gain (volume) -> [bass] -> [eq] -> [night mode] -> mixer (stereo | mono) -> balance -> limiter ─┐
+ *   tab stream -> gain (volume) -> [bass] -> [eq] -> [night mode] -> mixer (stereo | mono) -> balance -> limiter ─┴-> master -> speakers
  *
  * A tab's limiter keeps its boosted audio from clipping without turning down
  * the other tabs; the master limiter only catches their sum. Below the
@@ -17,6 +17,8 @@ import { Msg, Target, listen, send, toSettings } from '../shared/protocol.js';
 import { balanceGains, createBalanceStage } from './balance.js';
 import { createBassBoost } from './bass-boost.js';
 import { createNightChain } from './night-mode.js';
+import { createEqualizer } from './equalizer.js';
+import { isFlat } from '../shared/eq.js';
 import { SILENCE_DB, amplitudeToDecibels } from '../shared/meter.js';
 
 /**
@@ -25,6 +27,7 @@ import { SILENCE_DB, amplitudeToDecibels } from '../shared/meter.js';
  * @typedef {import('../shared/protocol.js').ControlledTab} ControlledTab
  * @typedef {import('./night-mode.js').NightChain} NightChain
  * @typedef {import('./balance.js').BalanceStage} BalanceStage
+ * @typedef {import('./equalizer.js').Equalizer} Equalizer
  */
 
 /**
@@ -39,7 +42,8 @@ import { SILENCE_DB, amplitudeToDecibels } from '../shared/meter.js';
  * @property {boolean} limiting Whether this tab's limiter is holding it down.
  * @property {BiquadFilterNode | null} bass Created the first time bass boost is used.
  * @property {NightChain | null} night Created the first time night mode is used.
- * @property {{ bass: boolean, night: boolean }} wired Which optional stages are in the path.
+ * @property {Equalizer | null} eq Created the first time the equalizer leaves flat.
+ * @property {{ bass: boolean, eq: boolean, night: boolean }} wired Which optional stages are in the path.
  * @property {boolean} rewiring
  * @property {TabMeta} meta
  * @property {Settings} settings
@@ -202,7 +206,8 @@ async function capture(tabId, streamId, settings, meta) {
       limiting: false,
       bass: null,
       night: null,
-      wired: { bass: false, night: false },
+      eq: null,
+      wired: { bass: false, eq: false, night: false },
       rewiring: false,
       meta,
       settings,
@@ -249,14 +254,17 @@ function apply(tabId, settings) {
   channel.balance.right.gain.setTargetAtTime(right, currentTime, SMOOTHING_SECONDS);
 
   channel.settings = toSettings(settings);
-  if (settings.night !== channel.wired.night || settings.bass !== channel.wired.bass) {
+  channel.eq?.set(channel.settings.eq);
+  const { bass, night, eq } = channel.settings;
+  const { wired } = channel;
+  if (night !== wired.night || bass !== wired.bass || isFlat(eq) === wired.eq) {
     rewire(tabId, channel);
   }
   return true;
 }
 
 /**
- * Switches a channel's path to match its bass and night settings: fade out, reconnect,
+ * Switches a channel's path to match its bass, equalizer and night settings: fade out, reconnect,
  * fade back in. Toggles that arrive meanwhile are picked up at the end.
  * @param {number} tabId
  * @param {Channel} channel
@@ -276,15 +284,17 @@ function rewire(tabId, channel) {
 }
 
 /**
- * Connects gain -> mixer, through the bass and night stages that are on.
- * Stages that are off are left out of the path entirely.
+ * Connects gain -> mixer, through the bass, equalizer and night stages that
+ * are on. Stages that are off are left out of the path entirely.
  * @param {Channel} channel
  * @param {Settings} settings
  */
-function wire(channel, { bass, night }) {
+function wire(channel, { bass, night, eq }) {
   const { context } = channel.gain;
+  const equalize = !isFlat(eq);
   channel.gain.disconnect();
   channel.bass?.disconnect();
+  channel.eq?.output.disconnect();
   channel.night?.output.disconnect();
 
   /** @type {AudioNode} */
@@ -293,13 +303,21 @@ function wire(channel, { bass, night }) {
     channel.bass ??= createBassBoost(context);
     tail = tail.connect(channel.bass);
   }
+  if (equalize) {
+    if (!channel.eq) {
+      channel.eq = createEqualizer(context);
+      channel.eq.set(eq);
+    }
+    tail.connect(channel.eq.input);
+    tail = channel.eq.output;
+  }
   if (night) {
     channel.night ??= createNightChain(context);
     tail.connect(channel.night.input);
     tail = channel.night.output;
   }
   tail.connect(channel.mixer);
-  channel.wired = { bass, night };
+  channel.wired = { bass, eq: equalize, night };
 }
 
 /** @param {number} tabId */
@@ -311,6 +329,7 @@ function release(tabId) {
   channel.source.disconnect();
   channel.gain.disconnect();
   channel.bass?.disconnect();
+  for (const node of channel.eq?.nodes ?? []) node.disconnect();
   for (const node of channel.night?.nodes ?? []) node.disconnect();
   channel.mixer.disconnect();
   for (const node of channel.balance.nodes) node.disconnect();

@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "Sotto – Penguat Volume & Pengatur Volume per Tab"
+    "message": "Sotto – Penguat Volume, Equalizer & Pengatur Volume per Tab"
   },
   "extDescription": {
-    "message": "Naikkan volume tab mana pun hingga 500% tanpa distorsi. Plus penguat bass, mode malam, mono, dan keseimbangan suara."
+    "message": "Naikkan volume tab mana pun hingga 500% tanpa distorsi. Plus equalizer, penguat bass, mode malam, mono, dan keseimbangan suara."
   },
   "actionTitle": {
     "message": "Sotto: volume tab"
@@ -60,7 +60,7 @@
     "message": "Reset"
   },
   "resetHint": {
-    "message": "Kembali ke bawaan: 100%, stereo, mode malam dan penguat bass mati, keseimbangan di tengah"
+    "message": "Kembali ke bawaan: 100%, stereo, mode malam dan penguat bass mati, keseimbangan di tengah, equalizer datar"
   },
   "release": {
     "message": "Matikan"
@@ -244,5 +244,29 @@
   },
   "linkSource": {
     "message": "Kode sumber"
+  },
+  "eqTitle": {
+    "message": "Equalizer"
+  },
+  "eqFlat": {
+    "message": "Datar"
+  },
+  "eqMusic": {
+    "message": "Musik"
+  },
+  "eqMovie": {
+    "message": "Film"
+  },
+  "eqVoice": {
+    "message": "Podcast"
+  },
+  "eqMeeting": {
+    "message": "Rapat"
+  },
+  "eqCustom": {
+    "message": "Kustom"
+  },
+  "eqBandHint": {
+    "message": "Seret untuk menguatkan atau mengurangi band ini. Klik dua kali untuk 0 dB."
   }
 }

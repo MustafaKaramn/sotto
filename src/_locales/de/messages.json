@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "Sotto – Lautstärke-Booster und Lautstärkeregler pro Tab"
+    "message": "Sotto – Lautstärke-Booster, Equalizer und Lautstärkeregler pro Tab"
   },
   "extDescription": {
-    "message": "Lautstärke jedes Tabs auf bis zu 500 % erhöhen, ohne Verzerrung. Dazu Bass-Boost, Nachtmodus, Mono und Balance."
+    "message": "Lautstärke jedes Tabs auf bis zu 500 % erhöhen, ohne Verzerrung. Dazu Equalizer, Bass-Boost, Nachtmodus, Mono und Balance."
   },
   "actionTitle": {
     "message": "Sotto: Tab-Lautstärke"
@@ -60,7 +60,7 @@
     "message": "Zurücksetzen"
   },
   "resetHint": {
-    "message": "Zurück zu den Standardwerten: 100 %, Stereo, Nachtmodus und Bass-Boost aus, Balance mittig"
+    "message": "Zurück zu den Standardwerten: 100 %, Stereo, Nachtmodus und Bass-Boost aus, Balance mittig, Equalizer neutral"
   },
   "release": {
     "message": "Ausschalten"
@@ -244,5 +244,29 @@
   },
   "linkSource": {
     "message": "Quellcode"
+  },
+  "eqTitle": {
+    "message": "Equalizer"
+  },
+  "eqFlat": {
+    "message": "Neutral"
+  },
+  "eqMusic": {
+    "message": "Musik"
+  },
+  "eqMovie": {
+    "message": "Film"
+  },
+  "eqVoice": {
+    "message": "Podcast"
+  },
+  "eqMeeting": {
+    "message": "Meeting"
+  },
+  "eqCustom": {
+    "message": "Eigene"
+  },
+  "eqBandHint": {
+    "message": "Ziehen, um dieses Band anzuheben oder abzusenken. Doppelklick für 0 dB."
   }
 }

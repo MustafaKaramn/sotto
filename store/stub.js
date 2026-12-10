@@ -19,12 +19,20 @@
 
   const { titles } = window.STORE_COPY[lang];
 
-  const settings = (volume, mono = false, night = false, balance = 0, bass = false) => ({
+  const settings = (
+    volume,
+    mono = false,
+    night = false,
+    balance = 0,
+    bass = false,
+    eq = [0, 0, 0, 0, 0],
+  ) => ({
     volume,
     mono,
     night,
     bass,
     balance,
+    eq,
   });
   const other = (tabId, volume, extra = {}) => ({
     tabId,
@@ -36,7 +44,11 @@
 
   const scenes = {
     boost: { current: settings(320), others: [other(2, 60)], limiting: true },
-    tools: { current: settings(100, true, true, -30, true), others: [], limiting: false },
+    tools: {
+      current: settings(130, true, true, -30, true, [4, 1, -1, 1, 3]),
+      others: [],
+      limiting: false,
+    },
     release: {
       current: null,
       others: [other(2, 60), other(3, 140, { night: true })],
@@ -90,7 +102,7 @@
       ],
     },
     storage: {
-      local: { get: async () => ({}), set: async () => undefined },
+      local: { get: async () => ({ eqOpen: scene === 'tools' }), set: async () => undefined },
       onChanged: { addListener: () => undefined },
       session: { get: async () => ({}), set: async () => undefined },
     },

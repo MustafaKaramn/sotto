@@ -4,6 +4,8 @@
  * so each message names its `target` and listeners ignore the rest.
  */
 
+import { FLAT, isFlat, toGains } from './eq.js';
+
 export const Target = Object.freeze({
   BACKGROUND: 'background',
   OFFSCREEN: 'offscreen',
@@ -49,6 +51,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   night: false,
   bass: false,
   balance: Balance.CENTER,
+  eq: FLAT,
 });
 
 /**
@@ -63,6 +66,7 @@ export function toSettings(source) {
     night: source.night,
     bass: source.bass ?? false,
     balance: source.balance,
+    eq: toGains(source.eq),
   };
 }
 
@@ -73,7 +77,8 @@ export function isDefault(settings) {
     settings.mono === DEFAULT_SETTINGS.mono &&
     settings.night === DEFAULT_SETTINGS.night &&
     settings.bass === DEFAULT_SETTINGS.bass &&
-    settings.balance === DEFAULT_SETTINGS.balance
+    settings.balance === DEFAULT_SETTINGS.balance &&
+    isFlat(settings.eq ?? FLAT)
   );
 }
 
@@ -92,6 +97,10 @@ export const StorageKey = Object.freeze({
   THEME: 'theme',
   /** Percent the volume shortcuts change the volume by. */
   SHORTCUT_STEP: 'shortcutStep',
+  /** The user's own equalizer curve, so the Custom preset can bring it back. */
+  EQ_CUSTOM: 'eqCustom',
+  /** Whether the popup's equalizer panel is open. */
+  EQ_OPEN: 'eqOpen',
 });
 
 /** Colour themes the settings page offers; 'system' follows the browser. */
@@ -113,6 +122,7 @@ export function clampVolume(volume) {
  * @property {boolean} night Night mode: tame loud effects, bring dialogue forward.
  * @property {boolean} bass Bass boost: lift the low end.
  * @property {number} balance -100 (left only) .. 0 (centre) .. 100 (right only).
+ * @property {readonly number[]} eq Equalizer gains in dB, one per band of `EQ_BANDS`.
  */
 
 /**
