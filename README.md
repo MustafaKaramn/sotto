@@ -21,14 +21,15 @@
 - **Clean boost**: a look-ahead limiter on every tab keeps boosted audio from clipping or crackling, so boosting one tab never turns the others down; a master limiter catches their sum. Below the clipping point it leaves the audio untouched. A **Limiter** badge lights up while it's working. Clicking the badge turns the limiter off for people who want maximum loudness at any cost. On already-loud sources, that adds about 6 dB at 500%, with audible distortion. The choice is remembered.
 - **Mono**: plays both channels in both ears. Useful for videos whose sound comes from one side only.
 - **Balance**: turns the left or right side down, for example for uneven hearing or a single earbud. Unlike a panner, it never moves one side's content into the other. It works together with mono. Drags snap to the centre, and a double-click recentres it. At the centre, audio passes through bit-exact.
-- **A display that shows what's happening**: the level glows in amber on a smoked-glass display, with lamps for the limiter, mono, night mode and bass, and a live level meter whose top segments glow brighter where the limiter is holding the sound down.
+- **A display that shows what's happening**: the level glows in amber on a smoked-glass display, with lamps for the limiter, mono, night mode, bass and auto level, and a live level meter whose top segments glow brighter where the limiter is holding the sound down.
 - **Quick levels**: the numbers on the slider's scale (0, 50, 100, 200 to 500) are buttons; one click jumps to that level.
 - **Bass boost**: lifts the low end by 6 dB below about 120 Hz, for laptop speakers and small headphones. The limiter catches the extra peaks. While it's off, it's out of the audio path.
 - **Equalizer**: five bands (60 Hz to 14 kHz, ±12 dB) with Music, Movie, Podcast and Meeting presets, or your own curve, which Sotto remembers. While it's flat, it's out of the audio path.
+- **Auto level**: evens out quiet and loud parts, so a quiet scene comes up and a loud advert goes down without reaching for the volume. It steers each tab towards one loudness (up to 12 dB either way), comes down within about half a second and rises slowly over a few seconds, so speech doesn't pump. Silence and pauses are never pulled up. It works before the volume, so the slider still decides how loud. While it's off, it's out of the audio path.
 - **Night mode**: tames loud effects and brings dialogue forward, for films where the voices are too quiet and the explosions too loud. It lowers the bass a little, lifts the speech range and narrows the dynamic range. Measured in Chrome, quiet speech comes up about 8 dB and full-scale hits drop about 8–10 dB. While it's off, none of its processing runs.
-- **Reset**: back to 100%, stereo, night mode and bass boost off, balance centred.
+- **Reset** (the round arrow beside the power button): back to 100%, stereo, night mode, bass boost and auto level off, balance centred, equalizer flat.
 - **Turn off** (the power button in the header): stops controlling the tab completely. The capture ends, Chrome's "sharing this tab" indicator goes away, and the tab plays exactly as it did before.
-- **Keyboard shortcuts** that work without opening the popup: <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd> change the volume by 10% (5% or 25% in settings), <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> toggles mono, and <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>0</kbd> releases the tab. Reset, night mode and bass boost have no default keys but can be assigned. You can change all of them at `chrome://extensions/shortcuts`.
+- **Keyboard shortcuts** that work without opening the popup: <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd> change the volume by 10% (5% or 25% in settings), <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> toggles mono, and <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>0</kbd> releases the tab. Reset, night mode, bass boost and auto level have no default keys but can be assigned. You can change all of them at `chrome://extensions/shortcuts`.
 - **All controlled tabs in one place**: every tab Sotto is controlling appears in the popup, with its own slider.
 - **Tabs playing sound**: other tabs that are playing sound are listed too, so you can jump to one, pause it or mute it. Play/pause also works on controlled tabs. It pauses the tab's `<video>` and `<audio>` elements and later resumes exactly those; the first use asks for access to sites, which Chrome's install warning already covers.
 - **Welcome page** on first install: how to pin Sotto, what Chrome's sharing indicator means, and what to do if a video won't fill the screen.
@@ -47,8 +48,8 @@
 
 ```
 popup ──► service worker ──► offscreen document (audio engine)
-            │                   tab stream → gain → [bass] → [night] → mixer (stereo | mono) → balance → limiter ─┐
-            │                   tab stream → gain → [bass] → [night] → mixer (stereo | mono) → balance → limiter ─┴─► master limiter → speakers
+            │                   tab stream → [level] → gain → [bass] → [eq] → [night] → mixer (stereo | mono) → balance → limiter ─┐
+            │                   tab stream → [level] → gain → [bass] → [eq] → [night] → mixer (stereo | mono) → balance → limiter ─┴─► master limiter → speakers
             └─ chrome.tabCapture.getMediaStreamId
 ```
 
