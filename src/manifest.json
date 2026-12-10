@@ -58,6 +58,9 @@
     "toggle-level": {
       "description": "__MSG_commandLevel__"
     },
+    "toggle-duck": {
+      "description": "__MSG_commandDuck__"
+    },
     "release": {
       "suggested_key": {
         "default": "Alt+Shift+0"

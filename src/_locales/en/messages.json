@@ -66,7 +66,7 @@
     "message": "Reset"
   },
   "resetHint": {
-    "message": "Back to defaults: 100%, stereo, night mode, bass boost and auto level off, balance centred, equalizer flat"
+    "message": "Back to defaults: 100%, stereo, night mode, bass boost, auto level and focus mode off, balance centred, equalizer flat"
   },
   "release": {
     "message": "Turn off"
@@ -160,6 +160,9 @@
   },
   "commandLevel": {
     "message": "Toggle auto level"
+  },
+  "commandDuck": {
+    "message": "Toggle focus mode"
   },
   "welcomeTitle": {
     "message": "Sotto is ready"
@@ -300,5 +303,14 @@
   },
   "sleepLeft": {
     "message": "$1 min left"
+  },
+  "duckTitle": {
+    "message": "Focus mode"
+  },
+  "duckHint": {
+    "message": "Makes this tab background sound: it turns down while another tab plays, and comes back when that tab goes quiet"
+  },
+  "duckOn": {
+    "message": "On"
   }
 }

@@ -60,7 +60,7 @@
     "message": "Restablecer"
   },
   "resetHint": {
-    "message": "Volver a los valores predeterminados: 100 %, estéreo, modo noche, graves y nivelado desactivados, balance centrado, ecualizador plano"
+    "message": "Volver a los valores predeterminados: 100 %, estéreo, modo noche, graves, nivelado y modo enfoque desactivados, balance centrado, ecualizador plano"
   },
   "release": {
     "message": "Apagar"
@@ -154,6 +154,9 @@
   },
   "commandLevel": {
     "message": "Activar o desactivar el nivelado automático"
+  },
+  "commandDuck": {
+    "message": "Activar o desactivar el modo enfoque"
   },
   "welcomeTitle": {
     "message": "Sotto está listo"
@@ -292,5 +295,14 @@
   },
   "sleepLeft": {
     "message": "quedan $1 min"
+  },
+  "duckTitle": {
+    "message": "Modo enfoque"
+  },
+  "duckHint": {
+    "message": "Convierte esta pestaña en sonido de fondo: baja mientras suena otra pestaña y vuelve cuando esa se calla"
+  },
+  "duckOn": {
+    "message": "Sí"
   }
 }

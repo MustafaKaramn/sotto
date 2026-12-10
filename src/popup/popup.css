@@ -568,6 +568,28 @@ svg {
   transform: rotate(180deg);
 }
 
+/* Focus mode is a switch in the same engraved style, with a key's LED. */
+.focus__led {
+  width: 14px;
+  height: 3px;
+  margin-right: 1px;
+  border-radius: 2px;
+  background: rgb(127 127 127 / 0.25);
+  transition:
+    background 0.15s,
+    box-shadow 0.15s;
+}
+
+.focus[aria-pressed='true'] .focus__led {
+  background: var(--amber);
+  box-shadow: 0 0 6px var(--amber);
+}
+
+.focus:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
 .eq__panel {
   display: grid;
   gap: 8px;

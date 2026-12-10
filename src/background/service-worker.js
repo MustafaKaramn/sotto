@@ -73,6 +73,12 @@ chrome.runtime.onInstalled.addListener(({ reason }) => {
 // Safety net; the offscreen engine also notices when a captured tab goes away.
 chrome.tabs.onRemoved.addListener((tabId) => {
   release(tabId).catch(() => {});
+  void updateDucking();
+});
+
+// Focus mode follows which tabs are playing sound.
+chrome.tabs.onUpdated.addListener((_tabId, change) => {
+  if (change.audible !== undefined || change.mutedInfo) void updateDucking();
 });
 
 chrome.alarms.onAlarm.addListener((alarm) => {
@@ -119,6 +125,8 @@ async function runCommand(command, tabId) {
       return update(tabId, { ...settings, bass: !settings.bass });
     case 'toggle-level':
       return update(tabId, { ...settings, level: !settings.level });
+    case 'toggle-duck':
+      return update(tabId, { ...settings, duck: !settings.duck });
     case 'reset':
       return controlled && update(tabId, { ...DEFAULT_SETTINGS });
     case 'release':
@@ -143,6 +151,28 @@ async function setSleep(tabId, minutes) {
     return { endsAt: null };
   }
   return { endsAt: await startSleep(tabId, minutes) };
+}
+
+/**
+ * Focus mode: each controlled tab that has it is turned down while any other
+ * tab plays sound, except tabs that are muted or in focus mode themselves
+ * (two focus-mode tabs would otherwise hold each other down).
+ */
+async function updateDucking() {
+  if (!(await hasOffscreenDocument())) return;
+  /** @type {{ tabs: ControlledTab[] }} */
+  const { tabs } = await getState();
+  const focused = new Set(tabs.filter((tab) => tab.duck).map((tab) => tab.tabId));
+  const playing = (await chrome.tabs.query({ audible: true })).filter(
+    (tab) => tab.id !== undefined && !tab.mutedInfo?.muted && !focused.has(tab.id),
+  );
+  await Promise.all(
+    tabs.map(({ tabId, duck }) =>
+      send(Target.OFFSCREEN, Msg.DUCK, { tabId, ducked: duck && playing.length > 0 }).catch(
+        () => {},
+      ),
+    ),
+  );
 }
 
 /**
@@ -189,6 +219,7 @@ async function update(tabId, settings) {
     (await send(Target.OFFSCREEN, Msg.APPLY, { tabId, settings })).applied;
   if (!applied) await captureOnce(tabId, settings);
   await setBadge(tabId, settings.volume);
+  void updateDucking();
   void recordUsageDay();
   return { ok: true };
 }
