@@ -304,5 +304,32 @@
   },
   "duckOn": {
     "message": "Sí"
+  },
+  "outputTitle": {
+    "message": "Salida"
+  },
+  "outputHint": {
+    "message": "Reproduce esta pestaña en otro altavoz o auriculares"
+  },
+  "outputDefault": {
+    "message": "Predeterminada"
+  },
+  "outputAsk": {
+    "message": "Chrome solo muestra tus altavoces y auriculares cuando Sotto tiene permiso para usar el micrófono, una vez. Sotto nunca graba ni escucha."
+  },
+  "outputAllow": {
+    "message": "Mostrar mis dispositivos"
+  },
+  "outputAllowed": {
+    "message": "Permitido. Elige un dispositivo para cada pestaña en la ventana emergente."
+  },
+  "outputDenied": {
+    "message": "No permitido. Puedes permitir el micrófono para Sotto en la configuración de sitios de Chrome."
+  },
+  "outputNoMic": {
+    "message": "Este ordenador no tiene micrófono, así que Chrome no muestra los dispositivos de salida."
+  },
+  "outputBody": {
+    "message": "Reproduce cada pestaña en el altavoz o los auriculares que elijas. Chrome solo comparte los nombres de los dispositivos con extensiones que pueden usar el micrófono, así que Sotto lo pide una vez. Nunca graba ni escucha."
   }
 }

@@ -312,5 +312,32 @@
   },
   "duckOn": {
     "message": "On"
+  },
+  "outputTitle": {
+    "message": "Output"
+  },
+  "outputHint": {
+    "message": "Play this tab on another speaker or headphones"
+  },
+  "outputDefault": {
+    "message": "Default"
+  },
+  "outputAsk": {
+    "message": "Chrome lists your speakers and headphones only after Sotto is allowed to use the microphone, once. Sotto never records or listens."
+  },
+  "outputAllow": {
+    "message": "Show my devices"
+  },
+  "outputAllowed": {
+    "message": "Allowed. Choose a device for each tab in the popup."
+  },
+  "outputDenied": {
+    "message": "Not allowed. You can allow the microphone for Sotto in Chrome's site settings."
+  },
+  "outputNoMic": {
+    "message": "This computer has no microphone, so Chrome won't list output devices."
+  },
+  "outputBody": {
+    "message": "Play each tab on the speaker or headphones you choose. Chrome shares device names only with extensions allowed to use the microphone, so Sotto asks once. It never records or listens."
   }
 }

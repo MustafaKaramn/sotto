@@ -304,5 +304,32 @@
   },
   "duckOn": {
     "message": "Oui"
+  },
+  "outputTitle": {
+    "message": "Sortie"
+  },
+  "outputHint": {
+    "message": "Lire cet onglet sur un autre haut-parleur ou casque"
+  },
+  "outputDefault": {
+    "message": "Par défaut"
+  },
+  "outputAsk": {
+    "message": "Chrome n'affiche vos haut-parleurs et casques qu'une fois Sotto autorisé à utiliser le micro, une seule fois. Sotto n'enregistre et n'écoute jamais rien."
+  },
+  "outputAllow": {
+    "message": "Afficher mes appareils"
+  },
+  "outputAllowed": {
+    "message": "Autorisé. Choisissez un appareil pour chaque onglet dans la fenêtre de Sotto."
+  },
+  "outputDenied": {
+    "message": "Non autorisé. Vous pouvez autoriser le micro pour Sotto dans les paramètres des sites de Chrome."
+  },
+  "outputNoMic": {
+    "message": "Cet ordinateur n'a pas de micro, donc Chrome n'affiche pas les appareils de sortie."
+  },
+  "outputBody": {
+    "message": "Lisez chaque onglet sur le haut-parleur ou le casque de votre choix. Chrome ne donne le nom des appareils qu'aux extensions autorisées à utiliser le micro, donc Sotto le demande une fois. Il n'enregistre et n'écoute jamais rien."
   }
 }

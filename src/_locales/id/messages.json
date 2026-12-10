@@ -304,5 +304,32 @@
   },
   "duckOn": {
     "message": "Nyala"
+  },
+  "outputTitle": {
+    "message": "Output"
+  },
+  "outputHint": {
+    "message": "Putar tab ini di speaker atau headphone lain"
+  },
+  "outputDefault": {
+    "message": "Bawaan"
+  },
+  "outputAsk": {
+    "message": "Chrome baru menampilkan speaker dan headphone setelah Sotto diizinkan memakai mikrofon, sekali saja. Sotto tidak pernah merekam atau mendengarkan."
+  },
+  "outputAllow": {
+    "message": "Tampilkan perangkat saya"
+  },
+  "outputAllowed": {
+    "message": "Diizinkan. Pilih perangkat untuk tiap tab di pop-up."
+  },
+  "outputDenied": {
+    "message": "Tidak diizinkan. Anda bisa mengizinkan mikrofon untuk Sotto di setelan situs Chrome."
+  },
+  "outputNoMic": {
+    "message": "Komputer ini tidak punya mikrofon, jadi Chrome tidak menampilkan perangkat output."
+  },
+  "outputBody": {
+    "message": "Putar tiap tab di speaker atau headphone pilihan Anda. Chrome hanya membagikan nama perangkat ke ekstensi yang boleh memakai mikrofon, jadi Sotto meminta sekali. Sotto tidak pernah merekam atau mendengarkan."
   }
 }

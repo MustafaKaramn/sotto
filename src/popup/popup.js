@@ -340,6 +340,7 @@ function setUpCurrentTab(tab, controlled, sleepEndsAt) {
     void setUpEqualizer(null);
     ui.duckState.textContent = i18n('sleepOff');
     setUpSleep(null);
+    void setUpOutput(null);
     ui.status.textContent = i18n('statusIdle');
     ui.limiter.disabled = true;
     ui.hint.hidden = true;
@@ -359,10 +360,12 @@ function setUpCurrentTab(tab, controlled, sleepEndsAt) {
 
   const equalizer = setUpEqualizer(controller);
   const sleep = setUpSleep(controller, sleepEndsAt);
+  const output = setUpOutput(controller);
 
   function render() {
     void equalizer.then((eq) => eq.render());
     sleep.render();
+    void output.then((out) => out.render());
     const { volume, mono, night, bass, level, duck, balance } = controller.settings;
     renderSlider(ui.volume, volume);
     renderBalance(ui.balance, balance);
@@ -397,10 +400,76 @@ function setUpCurrentTab(tab, controlled, sleepEndsAt) {
     button.addEventListener('click', () => controller.set({ volume: Number(button.value) }));
   }
   bindBalance(ui.balance, controller);
-  ui.reset.addEventListener('click', () => controller.set(DEFAULT_SETTINGS));
+  ui.reset.addEventListener('click', () =>
+    controller.set({ ...DEFAULT_SETTINGS, output: controller.settings.output }),
+  );
   ui.release.addEventListener('click', () => controller.release());
   startLevelMeter(tab.id, () => controller.engaged);
   render();
+}
+
+/**
+ * The output device: a folded row with the device in use, and the devices to
+ * choose from. Chrome lists devices by name only to extensions allowed to use
+ * the microphone, so until then the panel explains that and links to the
+ * settings page, where the user can allow it.
+ * @param {TabController | null} controller
+ * @returns {Promise<{ render: () => void }>}
+ */
+async function setUpOutput(controller) {
+  const toggle = /** @type {HTMLButtonElement} */ (document.getElementById('output-toggle'));
+  const panel = /** @type {HTMLElement} */ (document.getElementById('output-panel'));
+  const current = /** @type {HTMLElement} */ (document.getElementById('output-current'));
+  const list = /** @type {HTMLElement} */ (document.getElementById('output-list'));
+  const ask = /** @type {HTMLElement} */ (document.getElementById('output-ask'));
+
+  toggle.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(open));
+    panel.hidden = !open;
+  });
+  document.getElementById('output-allow')?.addEventListener('click', () => {
+    void chrome.tabs.create({ url: chrome.runtime.getURL('options/options.html#output') });
+    window.close();
+  });
+
+  const devices = (await navigator.mediaDevices.enumerateDevices()).filter(
+    (device) =>
+      device.kind === 'audiooutput' &&
+      device.label &&
+      !['', 'default', 'communications'].includes(device.deviceId),
+  );
+  ask.hidden = devices.length > 0;
+  list.hidden = devices.length === 0;
+
+  /** @type {[string, HTMLButtonElement][]} */
+  const options = [
+    ['', i18n('outputDefault')],
+    ...devices.map((device) => [device.deviceId, device.label]),
+  ].map(([id, label]) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'eq__preset';
+    button.textContent = label;
+    button.title = label;
+    button.disabled = !controller;
+    button.addEventListener('click', () => controller?.set({ output: id }));
+    list.append(button);
+    return [id, button];
+  });
+
+  function render() {
+    const id = controller?.settings.output ?? '';
+    const chosen = options.find(([option]) => option === id);
+    current.textContent = chosen ? (chosen[1].textContent ?? '') : i18n('outputDefault');
+    current.toggleAttribute('data-on', id !== '');
+    for (const [option, button] of options) {
+      button.setAttribute('aria-pressed', String(option === id));
+    }
+  }
+
+  render();
+  return { render };
 }
 
 /**

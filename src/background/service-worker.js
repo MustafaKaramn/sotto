@@ -128,7 +128,7 @@ async function runCommand(command, tabId) {
     case 'toggle-duck':
       return update(tabId, { ...settings, duck: !settings.duck });
     case 'reset':
-      return controlled && update(tabId, { ...DEFAULT_SETTINGS });
+      return controlled && update(tabId, { ...DEFAULT_SETTINGS, output: settings.output });
     case 'release':
       return release(tabId);
   }

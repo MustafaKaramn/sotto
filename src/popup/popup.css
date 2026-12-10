@@ -590,6 +590,33 @@ svg {
   cursor: default;
 }
 
+/* Device names can be long, so they stack instead of wrapping. */
+.output__list {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+}
+
+.output__list .eq__preset {
+  max-width: 100%;
+  overflow: hidden;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.output__ask {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  color: var(--engrave);
+  font-size: 12px;
+}
+
+.output__ask p {
+  margin: 0;
+}
+
 .eq__panel {
   display: grid;
   gap: 8px;

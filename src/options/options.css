@@ -145,6 +145,30 @@ ul {
     box-shadow 0.15s;
 }
 
+.key--action {
+  border: 0;
+  color: inherit;
+  font: inherit;
+}
+
+.key--action::before {
+  visibility: hidden;
+}
+
+.key--action:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.setting__status:empty {
+  display: none;
+}
+
+.setting__status {
+  color: var(--amber-ink);
+  font-weight: 600;
+}
+
 .key input {
   position: absolute;
   opacity: 0;

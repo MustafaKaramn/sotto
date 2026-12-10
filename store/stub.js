@@ -28,6 +28,7 @@
     eq = [0, 0, 0, 0, 0],
     level = false,
     duck = false,
+    output = '',
   ) => ({
     volume,
     mono,
@@ -35,6 +36,7 @@
     bass,
     level,
     duck,
+    output,
     balance,
     eq,
   });
@@ -49,7 +51,7 @@
   const scenes = {
     boost: { current: settings(320), others: [other(2, 60)], limiting: true },
     tools: {
-      current: settings(130, true, true, -30, true, [4, 1, -1, 1, 3], true, true),
+      current: settings(130, true, true, -30, true, [4, 1, -1, 1, 3], true, true, 'headphones'),
       others: [],
       limiting: false,
     },
@@ -65,6 +67,16 @@
     ...(current ? [{ tabId: 1, title: titles[0], favIconUrl: currentIcon, ...current }] : []),
     ...others,
   ];
+
+  // Output devices as a computer with headphones plugged in would list them.
+  const outputDevices = [
+    ['default', 'Default'],
+    ['speakers', 'Speakers (Realtek Audio)'],
+    ['headphones', 'Headphones (WH-1000XM4)'],
+  ].map(([deviceId, label]) => ({ kind: 'audiooutput', deviceId, label }));
+  Object.defineProperty(navigator, 'mediaDevices', {
+    value: { enumerateDevices: async () => outputDevices },
+  });
 
   window.chrome = {
     i18n: {

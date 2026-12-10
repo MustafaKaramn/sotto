@@ -30,6 +30,42 @@ document.getElementById('shortcuts')?.addEventListener('click', () => {
   chrome.tabs.create({ url: 'chrome://extensions/shortcuts' });
 });
 
+setUpOutputDevices();
+
+/**
+ * Chrome names output devices only for pages allowed to use the microphone.
+ * Asking for it opens Chrome's prompt; the stream is stopped at once, so
+ * nothing is ever heard or recorded.
+ */
+async function setUpOutputDevices() {
+  const button = /** @type {HTMLButtonElement} */ (document.getElementById('output-allow'));
+  const status = /** @type {HTMLElement} */ (document.getElementById('output-status'));
+  /** @param {PermissionState} state */
+  const show = (state) => {
+    button.disabled = state === 'granted';
+    status.textContent =
+      state === 'granted' ? i18n('outputAllowed') : state === 'denied' ? i18n('outputDenied') : '';
+  };
+  const permission = await navigator.permissions
+    .query({ name: /** @type {PermissionName} */ ('microphone') })
+    .catch(() => null);
+  show(permission?.state ?? 'prompt');
+  permission?.addEventListener('change', () => show(permission.state));
+  button.addEventListener('click', async () => {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      for (const track of stream.getTracks()) track.stop();
+      show('granted');
+    } catch (error) {
+      // No microphone at all: Chrome can't grant the permission, so it can't list devices.
+      if (/** @type {Error} */ (error)?.name === 'NotFoundError')
+        status.textContent = i18n('outputNoMic');
+      else show(permission?.state ?? 'denied');
+    }
+  });
+  if (location.hash === '#output') document.getElementById('output')?.scrollIntoView();
+}
+
 const percent = new Intl.NumberFormat(chrome.i18n.getUILanguage(), { style: 'percent' });
 const stepGroup = /** @type {HTMLElement} */ (document.getElementById('step'));
 for (const step of SHORTCUT_STEPS) {

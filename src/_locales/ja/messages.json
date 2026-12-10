@@ -304,5 +304,32 @@
   },
   "duckOn": {
     "message": "オン"
+  },
+  "outputTitle": {
+    "message": "出力先"
+  },
+  "outputHint": {
+    "message": "このタブを別のスピーカーやヘッドホンで再生"
+  },
+  "outputDefault": {
+    "message": "既定"
+  },
+  "outputAsk": {
+    "message": "Chromeは、Sottoにマイクの使用を一度許可した後でのみスピーカーやヘッドホンを一覧表示します。Sottoは録音も聞き取りもしません。"
+  },
+  "outputAllow": {
+    "message": "デバイスを表示"
+  },
+  "outputAllowed": {
+    "message": "許可されました。ポップアップでタブごとにデバイスを選べます。"
+  },
+  "outputDenied": {
+    "message": "許可されていません。Chromeのサイト設定でSottoにマイクを許可できます。"
+  },
+  "outputNoMic": {
+    "message": "このパソコンにはマイクがないため、Chromeは出力デバイスを一覧表示しません。"
+  },
+  "outputBody": {
+    "message": "タブごとに好きなスピーカーやヘッドホンで再生できます。Chromeはマイクを使える拡張機能にだけデバイス名を渡すため、Sottoは一度だけ許可を求めます。録音も聞き取りもしません。"
   }
 }

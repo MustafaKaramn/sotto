@@ -184,6 +184,40 @@
           <span class="eq__current" id="duck-state"></span>
           <span class="focus__led" aria-hidden="true"></span>
         </button>
+
+        <div class="eq output">
+          <button
+            class="eq__toggle"
+            id="output-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="output-panel"
+            data-i18n-title="outputHint"
+          >
+            <span class="eq__title" data-i18n="outputTitle"></span>
+            <span class="eq__current" id="output-current"></span>
+            <svg class="eq__chevron" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 10l4 4 4-4" />
+            </svg>
+          </button>
+          <div class="eq__panel" id="output-panel" hidden>
+            <div
+              class="output__list"
+              id="output-list"
+              role="group"
+              data-i18n-label="outputTitle"
+            ></div>
+            <div class="output__ask" id="output-ask" hidden>
+              <p data-i18n="outputAsk"></p>
+              <button
+                class="link-btn"
+                id="output-allow"
+                type="button"
+                data-i18n="outputAllow"
+              ></button>
+            </div>
+          </div>
+        </div>
       </section>
 
       <p class="notice" id="notice" role="status" hidden></p>
