@@ -58,6 +58,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   bass: false,
   level: false,
   duck: false,
+  output: '',
   balance: Balance.CENTER,
   eq: FLAT,
 });
@@ -75,12 +76,17 @@ export function toSettings(source) {
     bass: source.bass ?? false,
     level: source.level ?? false,
     duck: source.duck ?? false,
+    output: typeof source.output === 'string' ? source.output : '',
     balance: source.balance,
     eq: toGains(source.eq),
   };
 }
 
-/** @param {Settings} settings */
+/**
+ * Whether Reset would change anything. The output device is where the tab
+ * plays, not how it sounds, so Reset keeps it and it doesn't count here.
+ * @param {Settings} settings
+ */
 export function isDefault(settings) {
   return (
     settings.volume === DEFAULT_SETTINGS.volume &&
@@ -140,6 +146,7 @@ export function clampVolume(volume) {
  * @property {boolean} bass Bass boost: lift the low end.
  * @property {boolean} level Automatic level: keep quiet and loud parts near one loudness.
  * @property {boolean} duck Focus mode: turn this tab down while another tab plays sound.
+ * @property {string} output Output device id from enumerateDevices; '' is the browser's default.
  * @property {number} balance -100 (left only) .. 0 (centre) .. 100 (right only).
  * @property {readonly number[]} eq Equalizer gains in dB, one per band of `EQ_BANDS`.
  */

@@ -304,5 +304,32 @@
   },
   "duckOn": {
     "message": "Açık"
+  },
+  "outputTitle": {
+    "message": "Çıkış"
+  },
+  "outputHint": {
+    "message": "Bu sekmeyi başka bir hoparlörde veya kulaklıkta çal"
+  },
+  "outputDefault": {
+    "message": "Varsayılan"
+  },
+  "outputAsk": {
+    "message": "Chrome, hoparlör ve kulaklıklarını ancak Sotto'ya bir kez mikrofon izni verildikten sonra listeler. Sotto hiçbir şey kaydetmez, dinlemez."
+  },
+  "outputAllow": {
+    "message": "Cihazlarımı göster"
+  },
+  "outputAllowed": {
+    "message": "İzin verildi. Her sekmenin cihazını popup'tan seçebilirsin."
+  },
+  "outputDenied": {
+    "message": "İzin verilmedi. Chrome'un site ayarlarından Sotto için mikrofonu açabilirsin."
+  },
+  "outputNoMic": {
+    "message": "Bu bilgisayarda mikrofon yok, bu yüzden Chrome çıkış cihazlarını listelemiyor."
+  },
+  "outputBody": {
+    "message": "Her sekmeyi seçtiğin hoparlörde veya kulaklıkta çal. Chrome cihaz adlarını yalnızca mikrofon izni olan eklentilerle paylaşır, bu yüzden Sotto bir kez sorar. Hiçbir şey kaydetmez, dinlemez."
   }
 }

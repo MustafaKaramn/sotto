@@ -304,5 +304,32 @@
   },
   "duckOn": {
     "message": "An"
+  },
+  "outputTitle": {
+    "message": "Ausgabe"
+  },
+  "outputHint": {
+    "message": "Diesen Tab auf einem anderen Lautsprecher oder Kopfhörer abspielen"
+  },
+  "outputDefault": {
+    "message": "Standard"
+  },
+  "outputAsk": {
+    "message": "Chrome listet deine Lautsprecher und Kopfhörer erst, wenn Sotto einmal das Mikrofon verwenden darf. Sotto nimmt nie etwas auf und hört nie mit."
+  },
+  "outputAllow": {
+    "message": "Meine Geräte anzeigen"
+  },
+  "outputAllowed": {
+    "message": "Erlaubt. Wähle im Pop-up für jeden Tab ein Gerät."
+  },
+  "outputDenied": {
+    "message": "Nicht erlaubt. Du kannst das Mikrofon für Sotto in den Website-Einstellungen von Chrome erlauben."
+  },
+  "outputNoMic": {
+    "message": "Dieser Computer hat kein Mikrofon, deshalb listet Chrome keine Ausgabegeräte."
+  },
+  "outputBody": {
+    "message": "Spiele jeden Tab auf dem Lautsprecher oder Kopfhörer deiner Wahl ab. Chrome gibt Gerätenamen nur an Erweiterungen weiter, die das Mikrofon verwenden dürfen, deshalb fragt Sotto einmal. Es nimmt nie etwas auf."
   }
 }

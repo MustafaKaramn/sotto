@@ -304,5 +304,32 @@
   },
   "duckOn": {
     "message": "Ligado"
+  },
+  "outputTitle": {
+    "message": "Saída"
+  },
+  "outputHint": {
+    "message": "Tocar esta aba em outro alto-falante ou fone"
+  },
+  "outputDefault": {
+    "message": "Padrão"
+  },
+  "outputAsk": {
+    "message": "O Chrome só lista seus alto-falantes e fones depois que o Sotto tiver permissão para usar o microfone, uma vez. O Sotto nunca grava nem escuta."
+  },
+  "outputAllow": {
+    "message": "Mostrar meus dispositivos"
+  },
+  "outputAllowed": {
+    "message": "Permitido. Escolha um dispositivo para cada aba no pop-up."
+  },
+  "outputDenied": {
+    "message": "Não permitido. Você pode liberar o microfone para o Sotto nas configurações de sites do Chrome."
+  },
+  "outputNoMic": {
+    "message": "Este computador não tem microfone, então o Chrome não lista os dispositivos de saída."
+  },
+  "outputBody": {
+    "message": "Toque cada aba no alto-falante ou fone que você escolher. O Chrome só compartilha nomes de dispositivos com extensões que podem usar o microfone, então o Sotto pede uma vez. Ele nunca grava nem escuta."
   }
 }

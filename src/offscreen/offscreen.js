@@ -5,10 +5,16 @@
  *   tab stream -> [level] -> gain (volume) -> [bass] -> [eq] -> [night mode] -> mixer (stereo | mono) -> balance -> limiter -> fader -> ducker ─┐
  *   tab stream -> [level] -> gain (volume) -> [bass] -> [eq] -> [night mode] -> mixer (stereo | mono) -> balance -> limiter -> fader -> ducker ─┴-> master -> speakers
  *
- * The automatic level comes before the volume, so it evens the tab out and the
- * slider still decides how loud. The fader is the sleep timer's fade-out; the ducker is focus mode. A tab's limiter keeps its boosted audio from clipping without turning down
- * the other tabs; the master limiter only catches their sum. Below the
- * ceiling both pass audio through untouched.
+ * The automatic level comes before the volume, so it evens the tab out and
+ * the slider still decides how loud. The fader is the sleep timer's
+ * fade-out; the ducker is focus mode. A tab's limiter keeps its boosted
+ * audio from clipping without turning down the other tabs; the master
+ * limiter only catches their sum. Below the ceiling both pass audio through
+ * untouched.
+ *
+ * There is one master per output device. The browser's default device is
+ * the context's own destination; any other one is reached through a media
+ * stream played by an audio element whose sink is that device.
  *
  * Capturing a tab silences its own output, so the graph must always reach the
  * speakers. Releasing a tab stops its tracks, which is what makes Chrome drop
@@ -42,6 +48,7 @@ import { SILENCE_DB, amplitudeToDecibels } from '../shared/meter.js';
  * @property {AudioWorkletNode} limiter This tab's own limiter.
  * @property {GainNode} fader The sleep timer's fade; 1 otherwise.
  * @property {GainNode} ducker Focus mode: lowered while another tab plays; 1 otherwise.
+ * @property {string} output The output device's id; '' is the browser's default.
  * @property {boolean} limiting Whether this tab's limiter is holding it down.
  * @property {BiquadFilterNode | null} bass Created the first time bass boost is used.
  * @property {NightChain | null} night Created the first time night mode is used.
@@ -56,7 +63,13 @@ import { SILENCE_DB, amplitudeToDecibels } from '../shared/meter.js';
 /**
  * @typedef {object} Engine
  * @property {AudioContext} context
- * @property {AudioWorkletNode} limiter
+ */
+
+/**
+ * @typedef {object} Output
+ * @property {AudioWorkletNode} limiter The master limiter for this device.
+ * @property {boolean} limiting
+ * @property {HTMLAudioElement | null} element Plays to the device; null for the default one.
  */
 
 /** Time constant for volume changes: feels instant, but doesn't click. */
@@ -74,8 +87,11 @@ const ANALYSER_SIZE = 1024;
 /** @type {Promise<Engine> | null} */
 let engine = null;
 
-/** Whether the master limiter is holding the sum of all tabs down. */
-let masterLimiting = false;
+/**
+ * Masters by output device id; '' is the browser's default device.
+ * @type {Map<string, Output>}
+ */
+const outputs = new Map();
 
 /** The user's preference; the service worker keeps it and passes it on. */
 let limiterEnabled = true;
@@ -126,9 +142,77 @@ async function createEngine() {
   const context = new AudioContext({ latencyHint: 'interactive' });
   await context.audioWorklet.addModule('limiter-processor.js');
   await context.audioWorklet.addModule('leveler-processor.js');
-  const limiter = createLimiter(context, (active) => (masterLimiting = active));
-  limiter.connect(context.destination);
-  return { context, limiter };
+  return { context };
+}
+
+/**
+ * The master for a device, created on first use.
+ * @param {AudioContext} context
+ * @param {string} sinkId
+ * @returns {Output}
+ */
+function getOutput(context, sinkId) {
+  const existing = outputs.get(sinkId);
+  if (existing) return existing;
+
+  /** @type {Output} */
+  const output = {
+    limiter: createLimiter(context, (active) => (output.limiting = active)),
+    limiting: false,
+    element: null,
+  };
+  if (sinkId === '') {
+    output.limiter.connect(context.destination);
+  } else {
+    const destination = context.createMediaStreamDestination();
+    output.limiter.connect(destination);
+    const element = new Audio();
+    element.srcObject = destination.stream;
+    // Silent until it plays where it should; if the device is gone, it falls
+    // back to the default one rather than going quiet.
+    element.muted = true;
+    element
+      .setSinkId(sinkId)
+      .catch((error) => console.warn('Sotto: output device unavailable', error))
+      .finally(() => (element.muted = false));
+    element.play().catch(() => {});
+    output.element = element;
+  }
+  outputs.set(sinkId, output);
+  return output;
+}
+
+/** Closes the masters of devices no tab plays to any more. */
+function pruneOutputs() {
+  const used = new Set([...channels.values()].map((channel) => channel.output));
+  for (const [sinkId, output] of outputs) {
+    if (sinkId === '' || used.has(sinkId)) continue;
+    closeOutput(output);
+    outputs.delete(sinkId);
+  }
+}
+
+/** @param {Output} output */
+function closeOutput(output) {
+  output.limiter.disconnect();
+  output.limiter.port.close();
+  if (output.element) {
+    output.element.pause();
+    output.element.srcObject = null;
+  }
+}
+
+/**
+ * Sends a channel to the master of its output device.
+ * @param {Channel} channel
+ * @param {string} sinkId
+ */
+function routeChannel(channel, sinkId) {
+  const context = /** @type {AudioContext} */ (channel.gain.context);
+  channel.ducker.disconnect();
+  channel.ducker.connect(getOutput(context, sinkId).limiter);
+  channel.output = sinkId;
+  pruneOutputs();
 }
 
 /**
@@ -148,27 +232,35 @@ function createLimiter(context, onChange) {
 
 /**
  * Whether audio is being held down: one tab's, or, with no tab given, any.
- * The master limiter counts for every tab, since it turns them all down.
+ * A device's master counts for every tab playing there, since it turns them
+ * all down.
  * @param {number} [tabId]
  */
 function isLimiting(tabId) {
   if (!limiterEnabled) return false;
-  if (masterLimiting) return true;
-  if (tabId === undefined) return [...channels.values()].some((channel) => channel.limiting);
-  return channels.get(tabId)?.limiting ?? false;
+  if (tabId === undefined) {
+    return (
+      [...outputs.values()].some((output) => output.limiting) ||
+      [...channels.values()].some((channel) => channel.limiting)
+    );
+  }
+  const channel = channels.get(tabId);
+  if (!channel) return false;
+  return channel.limiting || (outputs.get(channel.output)?.limiting ?? false);
 }
 
 /** @param {boolean} enabled */
 function setLimiterEnabled(enabled) {
   limiterEnabled = enabled;
   for (const channel of channels.values()) channel.limiter.port.postMessage({ enabled });
-  engine?.then(({ limiter }) => limiter.port.postMessage({ enabled }));
+  for (const output of outputs.values()) output.limiter.port.postMessage({ enabled });
 }
 
 async function closeEngine() {
   const closing = engine;
   engine = null;
-  masterLimiting = false;
+  for (const output of outputs.values()) closeOutput(output);
+  outputs.clear();
   if (closing) await (await closing).context.close();
 }
 
@@ -192,7 +284,7 @@ async function capture(tabId, streamId, settings, meta) {
     const audio = { mandatory: { chromeMediaSource: 'tab', chromeMediaSourceId: streamId } };
     stream = await navigator.mediaDevices.getUserMedia({ audio, video: false });
 
-    const { context, limiter: master } = await getEngine();
+    const { context } = await getEngine();
     const source = context.createMediaStreamSource(stream);
     const gain = context.createGain();
     const mixer = context.createGain();
@@ -207,7 +299,7 @@ async function capture(tabId, streamId, settings, meta) {
     balance.output.connect(analyser);
     const fader = context.createGain();
     const ducker = context.createGain();
-    limiter.connect(fader).connect(ducker).connect(master);
+    limiter.connect(fader).connect(ducker);
     /** @type {Channel} */
     const channel = {
       stream,
@@ -219,6 +311,7 @@ async function capture(tabId, streamId, settings, meta) {
       limiter,
       fader,
       ducker,
+      output: '',
       limiting: false,
       bass: null,
       night: null,
@@ -231,6 +324,7 @@ async function capture(tabId, streamId, settings, meta) {
     };
     wire(channel, settings);
     channels.set(tabId, channel);
+    routeChannel(channel, settings.output ?? '');
     apply(tabId, settings);
 
     for (const track of stream.getAudioTracks()) {
@@ -272,9 +366,10 @@ function apply(tabId, settings) {
 
   channel.settings = toSettings(settings);
   channel.eq?.set(channel.settings.eq);
-  const { level, bass, night, eq } = channel.settings;
+  const { level, bass, night, eq, output } = channel.settings;
   const { wired } = channel;
   if (
+    output !== channel.output ||
     level !== wired.level ||
     night !== wired.night ||
     bass !== wired.bass ||
@@ -301,6 +396,7 @@ function rewire(tabId, channel) {
     channel.rewiring = false;
     if (channels.get(tabId) !== channel) return;
     wire(channel, channel.settings);
+    if (channel.settings.output !== channel.output) routeChannel(channel, channel.settings.output);
     fade.setTargetAtTime(1, channel.mixer.context.currentTime, REWIRE_FADE_SECONDS);
   }, REWIRE_WAIT_MS);
 }
@@ -374,6 +470,7 @@ function release(tabId) {
   channel.fader.disconnect();
   channel.ducker.disconnect();
   for (const track of channel.stream.getTracks()) track.stop();
+  pruneOutputs();
 
   if (channels.size === 0 && pendingCaptures === 0) void closeEngine();
 }
