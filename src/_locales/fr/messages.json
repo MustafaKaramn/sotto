@@ -60,7 +60,7 @@
     "message": "Réinitialiser"
   },
   "resetHint": {
-    "message": "Retour aux réglages par défaut : 100 %, stéréo, mode nuit et basses désactivés, balance centrée"
+    "message": "Retour aux réglages par défaut : 100 %, stéréo, mode nuit et basses désactivés, balance centrée, égaliseur neutre"
   },
   "release": {
     "message": "Désactiver"
@@ -244,5 +244,29 @@
   },
   "linkSource": {
     "message": "Code source"
+  },
+  "eqTitle": {
+    "message": "Égaliseur"
+  },
+  "eqFlat": {
+    "message": "Neutre"
+  },
+  "eqMusic": {
+    "message": "Musique"
+  },
+  "eqMovie": {
+    "message": "Film"
+  },
+  "eqVoice": {
+    "message": "Podcast"
+  },
+  "eqMeeting": {
+    "message": "Réunion"
+  },
+  "eqCustom": {
+    "message": "Perso"
+  },
+  "eqBandHint": {
+    "message": "Faites glisser pour renforcer ou atténuer cette bande. Double-clic pour 0 dB."
   }
 }

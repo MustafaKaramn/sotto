@@ -63,3 +63,20 @@ test('silence reads as silence on the level meter, even after crossing JSON', as
   assert.equal(nextMeterLevel(-30, -6, 1.5), -6);
   assert.equal(nextMeterLevel(-6, -30, 1.5), -7.5);
 });
+
+test('equalizer gains are cleaned up and presets are recognised', async () => {
+  const { EQ_BANDS, EQ_PRESETS, EQ_RANGE, FLAT, isFlat, matchPreset, toGains } =
+    await import('../src/shared/eq.js');
+  assert.deepEqual(toGains(undefined), [...FLAT]);
+  assert.deepEqual(toGains([1, 2]), [...FLAT]);
+  assert.deepEqual(toGains([99, -99, 2.4, NaN, '3']), [EQ_RANGE, -EQ_RANGE, 2, 0, 0]);
+  assert.ok(isFlat(FLAT));
+  for (const [id, gains] of Object.entries(EQ_PRESETS)) {
+    assert.equal(gains.length, EQ_BANDS.length);
+    assert.equal(matchPreset([...gains]), id);
+  }
+  assert.equal(matchPreset([1, 0, 0, 0, 0]), null);
+  // Old settings without an equalizer still read as defaults.
+  assert.ok(isDefault({ ...DEFAULT_SETTINGS, eq: undefined }));
+  assert.deepEqual(toSettings({ ...DEFAULT_SETTINGS, eq: undefined }).eq, [...FLAT]);
+});

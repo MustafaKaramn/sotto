@@ -108,6 +108,26 @@
           </div>
           <span class="balance__side" data-i18n="right" aria-hidden="true"></span>
         </div>
+
+        <div class="eq">
+          <button
+            class="eq__toggle"
+            id="eq-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="eq-panel"
+          >
+            <span class="eq__title" data-i18n="eqTitle"></span>
+            <span class="eq__current" id="eq-current"></span>
+            <svg class="eq__chevron" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 10l4 4 4-4" />
+            </svg>
+          </button>
+          <div class="eq__panel" id="eq-panel" hidden>
+            <div class="eq__presets" id="eq-presets" role="group" data-i18n-label="eqTitle"></div>
+            <div class="eq__bands" id="eq-bands"></div>
+          </div>
+        </div>
       </section>
 
       <p class="notice" id="notice" role="status" hidden></p>

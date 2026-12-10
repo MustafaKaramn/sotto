@@ -512,6 +512,179 @@ svg {
   opacity: 0.5;
 }
 
+/* Equalizer --------------------------------------------------------------- */
+
+.eq {
+  display: grid;
+  gap: 10px;
+}
+
+/* A plain engraved row: the panel's name, the preset in use, and a chevron. */
+.eq__toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 -4px;
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--engrave);
+  font-size: 12px;
+  text-align: left;
+  text-shadow: 0 1px 0 var(--emboss);
+  cursor: pointer;
+}
+
+.eq__toggle:hover {
+  color: var(--ink);
+}
+
+.eq__title {
+  font-weight: 600;
+}
+
+.eq__current {
+  flex: 1;
+}
+
+/* A shaped curve is "lit", like any other setting that changes the sound. */
+.eq__current[data-on] {
+  color: var(--amber-ink);
+  font-weight: 600;
+}
+
+.eq__chevron {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.15s;
+}
+
+.eq__toggle[aria-expanded='true'] .eq__chevron {
+  transform: rotate(180deg);
+}
+
+.eq__panel {
+  display: grid;
+  gap: 8px;
+}
+
+/* Presets read like the volume scale: engraved words, the chosen one inked. */
+.eq__presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 4px;
+}
+
+.eq__preset {
+  padding: 1px 5px 2px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--engrave);
+  font-size: 12px;
+  text-shadow: 0 1px 0 var(--emboss);
+  cursor: pointer;
+}
+
+.eq__preset:hover:not(:disabled) {
+  color: var(--ink);
+}
+
+.eq__preset[aria-pressed='true'] {
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--amber);
+}
+
+.eq__preset:disabled {
+  cursor: default;
+}
+
+/* Five small vertical faders, each over its frequency. */
+.eq__bands {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  justify-items: center;
+  padding: 6px 0 0;
+  border-radius: 8px;
+  background: rgb(127 127 127 / 0.06);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.1);
+}
+
+.eq__band {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding-bottom: 4px;
+}
+
+.eq__fader {
+  --fill: 0.5;
+  --cap-w: 22px;
+  --cap-h: 12px;
+
+  width: var(--cap-w);
+  height: 72px;
+  margin: 0;
+  background: transparent;
+  writing-mode: vertical-lr;
+  direction: rtl;
+  cursor: pointer;
+  appearance: none;
+}
+
+/* The slot, with a notch at 0 dB and a fill from the notch to the cap. */
+.eq__fader::-webkit-slider-runnable-track {
+  width: 4px;
+  border-radius: 2px;
+  background:
+    linear-gradient(var(--engrave), var(--engrave)) center / 10px 1px no-repeat,
+    linear-gradient(
+      to top,
+      var(--slot) 0 min(var(--fill-y), 50%),
+      var(--ink) min(var(--fill-y), 50%) max(var(--fill-y), 50%),
+      var(--slot) max(var(--fill-y), 50%)
+    );
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.35);
+  --fill-y: calc(var(--cap-h) / 2 + (100% - var(--cap-h)) * var(--fill));
+}
+
+.eq__fader::-webkit-slider-thumb {
+  width: var(--cap-w);
+  height: var(--cap-h);
+  margin-left: calc((4px - var(--cap-w)) / 2);
+  border-radius: 3px;
+  background:
+    linear-gradient(var(--amber), var(--amber)) center / calc(100% - 8px) 2px no-repeat,
+    linear-gradient(var(--key-top), var(--key-bottom));
+  box-shadow:
+    0 1px 3px rgb(0 0 0 / 0.35),
+    inset 0 0 0 1px var(--key-edge);
+  appearance: none;
+}
+
+.eq__fader:focus-visible {
+  outline: none;
+}
+
+.eq__fader:focus-visible::-webkit-slider-thumb {
+  box-shadow:
+    0 0 0 2px var(--plate-top),
+    0 0 0 4px var(--amber);
+}
+
+.eq__fader:disabled {
+  cursor: default;
+}
+
+.eq__freq {
+  color: var(--engrave);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 0 var(--emboss);
+}
+
 /* Notice ------------------------------------------------------------------ */
 
 .notice {

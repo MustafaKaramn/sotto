@@ -60,7 +60,7 @@
     "message": "Restablecer"
   },
   "resetHint": {
-    "message": "Volver a los valores predeterminados: 100 %, estéreo, modo noche y graves desactivados, balance centrado"
+    "message": "Volver a los valores predeterminados: 100 %, estéreo, modo noche y graves desactivados, balance centrado, ecualizador plano"
   },
   "release": {
     "message": "Apagar"
@@ -244,5 +244,29 @@
   },
   "linkSource": {
     "message": "Código fuente"
+  },
+  "eqTitle": {
+    "message": "Ecualizador"
+  },
+  "eqFlat": {
+    "message": "Plano"
+  },
+  "eqMusic": {
+    "message": "Música"
+  },
+  "eqMovie": {
+    "message": "Cine"
+  },
+  "eqVoice": {
+    "message": "Pódcast"
+  },
+  "eqMeeting": {
+    "message": "Reunión"
+  },
+  "eqCustom": {
+    "message": "Personal"
+  },
+  "eqBandHint": {
+    "message": "Arrastra para realzar o atenuar esta banda. Doble clic para 0 dB."
   }
 }

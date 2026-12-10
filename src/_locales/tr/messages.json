@@ -60,7 +60,7 @@
     "message": "Sıfırla"
   },
   "resetHint": {
-    "message": "Varsayılana dön: %100, stereo, gece modu ve bas kapalı, denge ortada"
+    "message": "Varsayılana dön: %100, stereo, gece modu ve bas kapalı, denge ortada, ekolayzer düz"
   },
   "release": {
     "message": "Kapat"
@@ -244,5 +244,29 @@
   },
   "linkSource": {
     "message": "Kaynak kodu"
+  },
+  "eqTitle": {
+    "message": "Ekolayzer"
+  },
+  "eqFlat": {
+    "message": "Düz"
+  },
+  "eqMusic": {
+    "message": "Müzik"
+  },
+  "eqMovie": {
+    "message": "Film"
+  },
+  "eqVoice": {
+    "message": "Podcast"
+  },
+  "eqMeeting": {
+    "message": "Toplantı"
+  },
+  "eqCustom": {
+    "message": "Özel"
+  },
+  "eqBandHint": {
+    "message": "Bu bandı yükseltmek ya da kısmak için sürükleyin. 0 dB için çift tıklayın."
   }
 }

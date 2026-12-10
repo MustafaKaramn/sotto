@@ -14,6 +14,7 @@ import {
 import { followTheme, localize } from '../shared/page.js';
 import { getPausedTabIds, setTabPlaying } from './media.js';
 import { SILENCE_DB, nextMeterLevel } from '../shared/meter.js';
+import { EQ_BANDS, EQ_PRESETS, EQ_RANGE, isFlat, matchPreset, toGains } from '../shared/eq.js';
 import { UNITY_POSITION, positionToVolume, volumeToPosition } from '../shared/volume-scale.js';
 
 /**
@@ -317,6 +318,7 @@ function setUpCurrentTab(tab, controlled) {
     for (const control of [...controls, ...presetButtons]) {
       control.disabled = true;
     }
+    void setUpEqualizer(null);
     ui.status.textContent = i18n('statusIdle');
     ui.limiter.disabled = true;
     ui.hint.hidden = true;
@@ -334,7 +336,10 @@ function setUpCurrentTab(tab, controlled) {
     },
   });
 
+  const equalizer = setUpEqualizer(controller);
+
   function render() {
+    void equalizer.then((eq) => eq.render());
     const { volume, mono, night, bass, balance } = controller.settings;
     renderSlider(ui.volume, volume);
     renderBalance(ui.balance, balance);
@@ -366,6 +371,110 @@ function setUpCurrentTab(tab, controlled) {
   ui.release.addEventListener('click', () => controller.release());
   startLevelMeter(tab.id, () => controller.engaged);
   render();
+}
+
+/**
+ * The equalizer panel: a row that names the curve in use and opens the
+ * panel, presets, and one small fader per band. With no controller (a page
+ * Sotto can't control) everything is shown but disabled.
+ * @param {TabController | null} controller
+ * @returns {Promise<{ render: () => void }>}
+ */
+async function setUpEqualizer(controller) {
+  const toggle = /** @type {HTMLButtonElement} */ (document.getElementById('eq-toggle'));
+  const panel = /** @type {HTMLElement} */ (document.getElementById('eq-panel'));
+  const current = /** @type {HTMLElement} */ (document.getElementById('eq-current'));
+  const presetGroup = /** @type {HTMLElement} */ (document.getElementById('eq-presets'));
+  const bandGroup = /** @type {HTMLElement} */ (document.getElementById('eq-bands'));
+  const stored = await chrome.storage.local.get([StorageKey.EQ_OPEN, StorageKey.EQ_CUSTOM]);
+  let custom = toGains(stored[StorageKey.EQ_CUSTOM]);
+
+  /** @param {boolean} open */
+  const showPanel = (open) => {
+    toggle.setAttribute('aria-expanded', String(open));
+    panel.hidden = !open;
+  };
+  showPanel(stored[StorageKey.EQ_OPEN] === true);
+  toggle.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    showPanel(open);
+    void chrome.storage.local.set({ [StorageKey.EQ_OPEN]: open });
+  });
+
+  /** @type {[string | null, HTMLButtonElement][]} */
+  const presets = [...Object.keys(EQ_PRESETS), null].map((id) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'eq__preset';
+    button.textContent = presetName(id);
+    button.disabled = !controller;
+    button.addEventListener('click', () => {
+      controller?.set({ eq: id ? [...EQ_PRESETS[id]] : [...custom] });
+    });
+    presetGroup.append(button);
+    return [id, button];
+  });
+
+  /** Saves the user's own curve shortly after they stop dragging. */
+  let saveTimer = 0;
+  const faders = EQ_BANDS.map(({ frequency, label }, index) => {
+    const band = document.createElement('label');
+    band.className = 'eq__band';
+    const fader = document.createElement('input');
+    fader.type = 'range';
+    fader.className = 'eq__fader';
+    fader.min = String(-EQ_RANGE);
+    fader.max = String(EQ_RANGE);
+    fader.step = '1';
+    fader.disabled = !controller;
+    fader.setAttribute('aria-label', `${frequency} Hz`);
+    fader.title = i18n('eqBandHint');
+    const freq = document.createElement('span');
+    freq.className = 'eq__freq';
+    freq.textContent = label;
+    freq.setAttribute('aria-hidden', 'true');
+    band.append(fader, freq);
+    bandGroup.append(band);
+
+    /** @param {number} gain */
+    const setGain = (gain) => {
+      if (!controller) return;
+      const eq = [...controller.settings.eq];
+      eq[index] = gain;
+      controller.set({ eq });
+      if (matchPreset(eq) === null) {
+        custom = eq;
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => {
+          void chrome.storage.local.set({ [StorageKey.EQ_CUSTOM]: custom });
+        }, 300);
+      }
+    };
+    fader.addEventListener('input', () => setGain(Number(fader.value)));
+    fader.addEventListener('dblclick', () => setGain(0));
+    return fader;
+  });
+
+  function render() {
+    const eq = controller?.settings.eq ?? EQ_PRESETS.flat;
+    const match = matchPreset(eq);
+    current.textContent = presetName(match);
+    current.toggleAttribute('data-on', !isFlat(eq));
+    for (const [id, button] of presets) button.setAttribute('aria-pressed', String(id === match));
+    faders.forEach((fader, index) => {
+      const gain = eq[index];
+      fader.value = String(gain);
+      fader.style.setProperty('--fill', String((gain + EQ_RANGE) / (2 * EQ_RANGE)));
+      fader.setAttribute('aria-valuetext', `${gain > 0 ? '+' : ''}${gain} dB`);
+    });
+  }
+  render();
+  return { render };
+}
+
+/** @param {string | null} id A preset id, or null for the user's own curve. */
+function presetName(id) {
+  return i18n(id ? `eq${id[0].toUpperCase()}${id.slice(1)}` : 'eqCustom');
 }
 
 /** @param {ControlledTab[]} tabs */
@@ -409,6 +518,7 @@ function createOtherRow(tab) {
       mono && i18n('mono'),
       night && i18n('night'),
       bass && i18n('bass'),
+      !isFlat(controller.settings.eq) && presetName(matchPreset(controller.settings.eq)),
       balance !== Balance.CENTER && describeBalance(balance),
     ].filter(Boolean);
     value.textContent = [`${volume}%`, ...flags].join(' · ');

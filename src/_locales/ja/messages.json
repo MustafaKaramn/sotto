@@ -60,7 +60,7 @@
     "message": "リセット"
   },
   "resetHint": {
-    "message": "初期設定に戻す：100%、ステレオ、ナイトモードと低音ブーストはオフ、バランスは中央"
+    "message": "初期設定に戻す：100%、ステレオ、ナイトモードと低音ブーストはオフ、バランスは中央、イコライザーはフラット"
   },
   "release": {
     "message": "オフにする"
@@ -244,5 +244,29 @@
   },
   "linkSource": {
     "message": "ソースコード"
+  },
+  "eqTitle": {
+    "message": "イコライザー"
+  },
+  "eqFlat": {
+    "message": "フラット"
+  },
+  "eqMusic": {
+    "message": "音楽"
+  },
+  "eqMovie": {
+    "message": "映画"
+  },
+  "eqVoice": {
+    "message": "ポッドキャスト"
+  },
+  "eqMeeting": {
+    "message": "会議"
+  },
+  "eqCustom": {
+    "message": "カスタム"
+  },
+  "eqBandHint": {
+    "message": "ドラッグしてこの帯域を強めたり弱めたりします。ダブルクリックで 0 dB。"
   }
 }
