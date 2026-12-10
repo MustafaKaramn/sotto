@@ -197,6 +197,24 @@
   "welcomeOpenShortcuts": {
     "message": "Cambiar atajos"
   },
+  "welcomeTourTitle": {
+    "message": "Qué hay en el panel"
+  },
+  "welcomeTourLead": {
+    "message": "Cada control actúa solo sobre la pestaña en la que abriste Sotto."
+  },
+  "welcomeEqBody": {
+    "message": "Cinco bandas con ajustes para música, cine, pódcast y reuniones, o tu propia curva."
+  },
+  "welcomeResetBody": {
+    "message": "La flecha circular devuelve la pestaña al 100 % con todos los efectos apagados. El botón de encendido devuelve la pestaña a Chrome."
+  },
+  "whatsNewText": {
+    "message": "Novedades de Sotto 2.0: ecualizador, nivelado automático, temporizador, modo enfoque y elección de salida."
+  },
+  "whatsNewTour": {
+    "message": "Ver la guía"
+  },
   "welcomePrivacy": {
     "message": "Sin recopilación de datos, sin conexiones a internet, código abierto."
   },

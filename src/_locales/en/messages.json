@@ -203,6 +203,24 @@
   "welcomeOpenShortcuts": {
     "message": "Change shortcuts"
   },
+  "welcomeTourTitle": {
+    "message": "What's on the panel"
+  },
+  "welcomeTourLead": {
+    "message": "Every control works on the tab you opened Sotto on, and only that tab."
+  },
+  "welcomeEqBody": {
+    "message": "Five bands with presets for music, film, podcasts and meetings, or your own curve."
+  },
+  "welcomeResetBody": {
+    "message": "The round arrow puts the tab back to 100% with every effect off. The power button hands the tab back to Chrome."
+  },
+  "whatsNewText": {
+    "message": "New in Sotto 2.0: equalizer, auto level, sleep timer, focus mode and output device choice."
+  },
+  "whatsNewTour": {
+    "message": "Take the tour"
+  },
   "welcomePrivacy": {
     "message": "No data collection, no network requests, open source."
   },

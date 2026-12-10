@@ -197,6 +197,24 @@
   "welcomeOpenShortcuts": {
     "message": "Ubah pintasan"
   },
+  "welcomeTourTitle": {
+    "message": "Isi panel"
+  },
+  "welcomeTourLead": {
+    "message": "Setiap kontrol hanya berlaku untuk tab tempat Anda membuka Sotto."
+  },
+  "welcomeEqBody": {
+    "message": "Lima band dengan preset untuk musik, film, podcast, dan rapat, atau kurva Anda sendiri."
+  },
+  "welcomeResetBody": {
+    "message": "Panah bundar mengembalikan tab ke 100% dengan semua efek mati. Tombol daya mengembalikan tab ke Chrome."
+  },
+  "whatsNewText": {
+    "message": "Baru di Sotto 2.0: equalizer, perata otomatis, timer tidur, mode fokus, dan pilihan perangkat output."
+  },
+  "whatsNewTour": {
+    "message": "Lihat tur"
+  },
   "welcomePrivacy": {
     "message": "Tanpa pengumpulan data, tanpa permintaan jaringan, sumber terbuka."
   },

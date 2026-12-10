@@ -64,9 +64,17 @@ listen(Target.BACKGROUND, (message) => {
   }
 });
 
-chrome.runtime.onInstalled.addListener(({ reason }) => {
+chrome.runtime.onInstalled.addListener(({ reason, previousVersion }) => {
   if (reason === chrome.runtime.OnInstalledReason.INSTALL) {
     chrome.tabs.create({ url: WELCOME_URL }).catch(() => {});
+  }
+  // An update to 2.0 adds several controls; the popup offers a short tour
+  // once instead of opening a tab nobody asked for.
+  if (
+    reason === chrome.runtime.OnInstalledReason.UPDATE &&
+    Number.parseInt(previousVersion ?? '', 10) < 2
+  ) {
+    void chrome.storage.local.set({ [StorageKey.WHATS_NEW]: true });
   }
 });
 

@@ -114,7 +114,7 @@
     "message": "Oto seviye"
   },
   "levelHint": {
-    "message": "Otomatik seviye: sessiz ve yüksek bölümleri eşitler, sesi sürekli açıp kısmana gerek kalmaz"
+    "message": "Otomatik seviye: sessiz ve yüksek bölümleri eşitler, sesi sürekli açıp kısmanıza gerek kalmaz"
   },
   "presets": {
     "message": "Hızlı ses düzeyleri"
@@ -196,6 +196,24 @@
   },
   "welcomeOpenShortcuts": {
     "message": "Kısayolları değiştir"
+  },
+  "welcomeTourTitle": {
+    "message": "Panelde neler var"
+  },
+  "welcomeTourLead": {
+    "message": "Her kontrol yalnızca Sotto'yu açtığınız sekmeyi etkiler."
+  },
+  "welcomeEqBody": {
+    "message": "Müzik, film, podcast ve toplantı için hazır ayarlı beş bant ya da kendi eğriniz."
+  },
+  "welcomeResetBody": {
+    "message": "Yuvarlak ok sekmeyi %100'e ve tüm efektler kapalı hâle döndürür. Güç düğmesi sekmeyi Chrome'a geri bırakır."
+  },
+  "whatsNewText": {
+    "message": "Sotto 2.0'da yeni: ekolayzer, oto seviye, uyku zamanlayıcısı, odak modu ve çıkış cihazı seçimi."
+  },
+  "whatsNewTour": {
+    "message": "Tanıtımı gör"
   },
   "welcomePrivacy": {
     "message": "Veri toplamaz, ağ isteği yapmaz, açık kaynaktır."
@@ -315,21 +333,21 @@
     "message": "Varsayılan"
   },
   "outputAsk": {
-    "message": "Chrome, hoparlör ve kulaklıklarını ancak Sotto'ya bir kez mikrofon izni verildikten sonra listeler. Sotto hiçbir şey kaydetmez, dinlemez."
+    "message": "Chrome, hoparlör ve kulaklıklarınızı ancak Sotto'ya bir kez mikrofon izni verildikten sonra listeler. Sotto hiçbir şey kaydetmez, dinlemez."
   },
   "outputAllow": {
     "message": "Cihazlarımı göster"
   },
   "outputAllowed": {
-    "message": "İzin verildi. Her sekmenin cihazını popup'tan seçebilirsin."
+    "message": "İzin verildi. Her sekmenin cihazını açılır pencereden seçebilirsiniz."
   },
   "outputDenied": {
-    "message": "İzin verilmedi. Chrome'un site ayarlarından Sotto için mikrofonu açabilirsin."
+    "message": "İzin verilmedi. Chrome'un site ayarlarından Sotto için mikrofonu açabilirsiniz."
   },
   "outputNoMic": {
     "message": "Bu bilgisayarda mikrofon yok, bu yüzden Chrome çıkış cihazlarını listelemiyor."
   },
   "outputBody": {
-    "message": "Her sekmeyi seçtiğin hoparlörde veya kulaklıkta çal. Chrome cihaz adlarını yalnızca mikrofon izni olan eklentilerle paylaşır, bu yüzden Sotto bir kez sorar. Hiçbir şey kaydetmez, dinlemez."
+    "message": "Her sekmeyi seçtiğiniz hoparlörde veya kulaklıkta çalın. Chrome cihaz adlarını yalnızca mikrofon izni olan eklentilerle paylaşır, bu yüzden Sotto bir kez sorar. Hiçbir şey kaydetmez, dinlemez."
   }
 }

@@ -210,7 +210,9 @@ async function main() {
   );
   setUpOtherTabs(tabs.filter((controlled) => controlled.tabId !== tab.id));
   await setUpAudibleTabs(new Set([tab.id, ...tabs.map((controlled) => controlled.tabId)]));
-  void setUpRating();
+  void setUpWhatsNew().then((shown) => {
+    if (!shown) void setUpRating();
+  });
   showLimiter(limiting, limiterEnabled);
   ui.limiter.addEventListener('click', toggleLimiter);
   await showShortcuts();
@@ -810,6 +812,29 @@ function setUpPlayButton(row, tabId, paused) {
 }
 
 /** Asks once, after a few days of use, whether Sotto is useful. */
+/**
+ * After an update that added controls, offers the welcome page's tour once.
+ * @returns {Promise<boolean>} Whether it is showing (the rating prompt then waits).
+ */
+async function setUpWhatsNew() {
+  const stored = await chrome.storage.local.get(StorageKey.WHATS_NEW);
+  if (!stored[StorageKey.WHATS_NEW]) return false;
+  const box = /** @type {HTMLElement} */ (document.getElementById('whats-new'));
+  box.hidden = false;
+  /** @param {boolean} tour */
+  const finish = (tour) => {
+    box.hidden = true;
+    void chrome.storage.local.remove(StorageKey.WHATS_NEW);
+    if (tour) {
+      chrome.tabs.create({ url: chrome.runtime.getURL('welcome/welcome.html#tour') });
+      window.close();
+    }
+  };
+  document.getElementById('whats-new-tour')?.addEventListener('click', () => finish(true));
+  document.getElementById('whats-new-close')?.addEventListener('click', () => finish(false));
+  return true;
+}
+
 async function setUpRating() {
   if (chrome.runtime.id !== CHROME_STORE_ID) return;
   const stored = await chrome.storage.local.get([StorageKey.USAGE_DAYS, StorageKey.RATING_DONE]);
