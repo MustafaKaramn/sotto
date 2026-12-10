@@ -27,12 +27,14 @@
     bass = false,
     eq = [0, 0, 0, 0, 0],
     level = false,
+    duck = false,
   ) => ({
     volume,
     mono,
     night,
     bass,
     level,
+    duck,
     balance,
     eq,
   });
@@ -47,7 +49,7 @@
   const scenes = {
     boost: { current: settings(320), others: [other(2, 60)], limiting: true },
     tools: {
-      current: settings(130, true, true, -30, true, [4, 1, -1, 1, 3], true),
+      current: settings(130, true, true, -30, true, [4, 1, -1, 1, 3], true, true),
       others: [],
       limiting: false,
     },

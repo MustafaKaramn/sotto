@@ -60,7 +60,7 @@
     "message": "Reset"
   },
   "resetHint": {
-    "message": "Kembali ke bawaan: 100%, stereo, mode malam, penguat bass, dan perata otomatis mati, keseimbangan di tengah, equalizer datar"
+    "message": "Kembali ke bawaan: 100%, stereo, mode malam, penguat bass, perata otomatis, dan mode fokus mati, keseimbangan di tengah, equalizer datar"
   },
   "release": {
     "message": "Matikan"
@@ -154,6 +154,9 @@
   },
   "commandLevel": {
     "message": "Nyalakan/matikan perata otomatis"
+  },
+  "commandDuck": {
+    "message": "Nyalakan/matikan mode fokus"
   },
   "welcomeTitle": {
     "message": "Sotto siap dipakai"
@@ -292,5 +295,14 @@
   },
   "sleepLeft": {
     "message": "sisa $1 mnt"
+  },
+  "duckTitle": {
+    "message": "Mode fokus"
+  },
+  "duckHint": {
+    "message": "Menjadikan tab ini suara latar: suaranya mengecil saat tab lain berbunyi, lalu kembali saat tab itu diam"
+  },
+  "duckOn": {
+    "message": "Nyala"
   }
 }

@@ -60,7 +60,7 @@
     "message": "Zurücksetzen"
   },
   "resetHint": {
-    "message": "Zurück zu den Standardwerten: 100 %, Stereo, Nachtmodus, Bass-Boost und Auto-Pegel aus, Balance mittig, Equalizer neutral"
+    "message": "Zurück zu den Standardwerten: 100 %, Stereo, Nachtmodus, Bass-Boost, Auto-Pegel und Fokusmodus aus, Balance mittig, Equalizer neutral"
   },
   "release": {
     "message": "Ausschalten"
@@ -154,6 +154,9 @@
   },
   "commandLevel": {
     "message": "Auto-Pegel ein/aus"
+  },
+  "commandDuck": {
+    "message": "Fokusmodus ein/aus"
   },
   "welcomeTitle": {
     "message": "Sotto ist bereit"
@@ -292,5 +295,14 @@
   },
   "sleepLeft": {
     "message": "noch $1 Min."
+  },
+  "duckTitle": {
+    "message": "Fokusmodus"
+  },
+  "duckHint": {
+    "message": "Macht diesen Tab zur Hintergrundmusik: Er wird leiser, während ein anderer Tab spielt, und kommt danach zurück"
+  },
+  "duckOn": {
+    "message": "An"
   }
 }

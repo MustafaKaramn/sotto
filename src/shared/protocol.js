@@ -32,6 +32,8 @@ export const Msg = Object.freeze({
   SET_SLEEP: 'set-sleep',
   /** Service worker -> offscreen: ramp a tab's output to silence (0) or back (1). */
   FADE: 'fade',
+  /** Service worker -> offscreen: lower a focus-mode tab while others play, or bring it back. */
+  DUCK: 'duck',
 });
 
 /** Volume is expressed in percent; above 100 is boost. */
@@ -55,6 +57,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   night: false,
   bass: false,
   level: false,
+  duck: false,
   balance: Balance.CENTER,
   eq: FLAT,
 });
@@ -71,6 +74,7 @@ export function toSettings(source) {
     night: source.night,
     bass: source.bass ?? false,
     level: source.level ?? false,
+    duck: source.duck ?? false,
     balance: source.balance,
     eq: toGains(source.eq),
   };
@@ -84,6 +88,7 @@ export function isDefault(settings) {
     settings.night === DEFAULT_SETTINGS.night &&
     settings.bass === DEFAULT_SETTINGS.bass &&
     (settings.level ?? false) === DEFAULT_SETTINGS.level &&
+    (settings.duck ?? false) === DEFAULT_SETTINGS.duck &&
     settings.balance === DEFAULT_SETTINGS.balance &&
     isFlat(settings.eq ?? FLAT)
   );
@@ -134,6 +139,7 @@ export function clampVolume(volume) {
  * @property {boolean} night Night mode: tame loud effects, bring dialogue forward.
  * @property {boolean} bass Bass boost: lift the low end.
  * @property {boolean} level Automatic level: keep quiet and loud parts near one loudness.
+ * @property {boolean} duck Focus mode: turn this tab down while another tab plays sound.
  * @property {number} balance -100 (left only) .. 0 (centre) .. 100 (right only).
  * @property {readonly number[]} eq Equalizer gains in dB, one per band of `EQ_BANDS`.
  */

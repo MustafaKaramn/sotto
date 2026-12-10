@@ -80,3 +80,12 @@ test('equalizer gains are cleaned up and presets are recognised', async () => {
   assert.ok(isDefault({ ...DEFAULT_SETTINGS, eq: undefined }));
   assert.deepEqual(toSettings({ ...DEFAULT_SETTINGS, eq: undefined }).eq, [...FLAT]);
 });
+
+test('auto level and focus mode count as changes, and default to off', () => {
+  assert.ok(!isDefault({ ...DEFAULT_SETTINGS, level: true }));
+  assert.ok(!isDefault({ ...DEFAULT_SETTINGS, duck: true }));
+  const older = /** @type {any} */ ({ ...DEFAULT_SETTINGS, level: undefined, duck: undefined });
+  assert.ok(isDefault(older));
+  assert.equal(toSettings(older).level, false);
+  assert.equal(toSettings(older).duck, false);
+});

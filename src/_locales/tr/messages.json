@@ -60,7 +60,7 @@
     "message": "Sıfırla"
   },
   "resetHint": {
-    "message": "Varsayılana dön: %100, stereo, gece modu, bas ve oto seviye kapalı, denge ortada, ekolayzer düz"
+    "message": "Varsayılana dön: %100, stereo, gece modu, bas, oto seviye ve odak modu kapalı, denge ortada, ekolayzer düz"
   },
   "release": {
     "message": "Kapat"
@@ -154,6 +154,9 @@
   },
   "commandLevel": {
     "message": "Otomatik seviyeyi aç/kapat"
+  },
+  "commandDuck": {
+    "message": "Odak modunu aç/kapat"
   },
   "welcomeTitle": {
     "message": "Sotto hazır"
@@ -292,5 +295,14 @@
   },
   "sleepLeft": {
     "message": "$1 dk kaldı"
+  },
+  "duckTitle": {
+    "message": "Odak modu"
+  },
+  "duckHint": {
+    "message": "Bu sekmeyi arka plan sesi yapar: başka bir sekme ses çıkarınca kısılır, o susunca geri gelir"
+  },
+  "duckOn": {
+    "message": "Açık"
   }
 }

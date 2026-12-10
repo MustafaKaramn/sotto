@@ -164,6 +164,8 @@ const ui = {
   night: /** @type {HTMLButtonElement} */ (document.getElementById('night')),
   bass: /** @type {HTMLButtonElement} */ (document.getElementById('bass')),
   level: /** @type {HTMLButtonElement} */ (document.getElementById('level')),
+  duck: /** @type {HTMLButtonElement} */ (document.getElementById('duck')),
+  duckState: /** @type {HTMLElement} */ (document.getElementById('duck-state')),
   scale: /** @type {HTMLElement} */ (document.getElementById('scale')),
   balance: /** @type {HTMLInputElement} */ (document.getElementById('balance')),
   reset: /** @type {HTMLButtonElement} */ (document.getElementById('reset')),
@@ -233,6 +235,7 @@ async function showShortcuts() {
   hint(ui.night, [key('toggle-night')]);
   hint(ui.bass, [key('toggle-bass')]);
   hint(ui.level, [key('toggle-level')]);
+  hint(ui.duck, [key('toggle-duck')]);
   hint(ui.reset, [key('reset')]);
   hint(ui.release, [key('release')]);
 
@@ -326,6 +329,7 @@ function setUpCurrentTab(tab, controlled, sleepEndsAt) {
       ui.night,
       ui.bass,
       ui.level,
+      ui.duck,
       ui.balance,
       ui.reset,
       ui.release,
@@ -334,6 +338,7 @@ function setUpCurrentTab(tab, controlled, sleepEndsAt) {
       control.disabled = true;
     }
     void setUpEqualizer(null);
+    ui.duckState.textContent = i18n('sleepOff');
     setUpSleep(null);
     ui.status.textContent = i18n('statusIdle');
     ui.limiter.disabled = true;
@@ -358,7 +363,7 @@ function setUpCurrentTab(tab, controlled, sleepEndsAt) {
   function render() {
     void equalizer.then((eq) => eq.render());
     sleep.render();
-    const { volume, mono, night, bass, level, balance } = controller.settings;
+    const { volume, mono, night, bass, level, duck, balance } = controller.settings;
     renderSlider(ui.volume, volume);
     renderBalance(ui.balance, balance);
     for (const button of presetButtons) {
@@ -374,6 +379,9 @@ function setUpCurrentTab(tab, controlled, sleepEndsAt) {
     ui.night.setAttribute('aria-pressed', String(night));
     ui.bass.setAttribute('aria-pressed', String(bass));
     ui.level.setAttribute('aria-pressed', String(level));
+    ui.duck.setAttribute('aria-pressed', String(duck));
+    ui.duckState.textContent = i18n(duck ? 'duckOn' : 'sleepOff');
+    ui.duckState.toggleAttribute('data-on', duck);
     ui.reset.disabled = !controller.engaged || isDefault(controller.settings);
     ui.release.disabled = !controller.engaged;
     ui.status.textContent = i18n(controller.engaged ? 'statusActive' : 'statusIdle');
@@ -384,6 +392,7 @@ function setUpCurrentTab(tab, controlled, sleepEndsAt) {
   ui.night.addEventListener('click', () => controller.set({ night: !controller.settings.night }));
   ui.bass.addEventListener('click', () => controller.set({ bass: !controller.settings.bass }));
   ui.level.addEventListener('click', () => controller.set({ level: !controller.settings.level }));
+  ui.duck.addEventListener('click', () => controller.set({ duck: !controller.settings.duck }));
   for (const button of presetButtons) {
     button.addEventListener('click', () => controller.set({ volume: Number(button.value) }));
   }
@@ -606,13 +615,14 @@ function createOtherRow(tab) {
       ui.others.hidden = ui.otherList.childElementCount === 0;
       return;
     }
-    const { volume, mono, night, bass, level, balance } = controller.settings;
+    const { volume, mono, night, bass, level, duck, balance } = controller.settings;
     renderSlider(slider, volume);
     const flags = [
       mono && i18n('mono'),
       night && i18n('night'),
       bass && i18n('bass'),
       level && i18n('level'),
+      duck && i18n('duckTitle'),
       !isFlat(controller.settings.eq) && presetName(matchPreset(controller.settings.eq)),
       balance !== Balance.CENTER && describeBalance(balance),
     ].filter(Boolean);

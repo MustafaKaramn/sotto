@@ -60,7 +60,7 @@
     "message": "Réinitialiser"
   },
   "resetHint": {
-    "message": "Retour aux réglages par défaut : 100 %, stéréo, mode nuit, basses et niveau auto désactivés, balance centrée, égaliseur neutre"
+    "message": "Retour aux réglages par défaut : 100 %, stéréo, mode nuit, basses, niveau auto et mode focus désactivés, balance centrée, égaliseur neutre"
   },
   "release": {
     "message": "Désactiver"
@@ -154,6 +154,9 @@
   },
   "commandLevel": {
     "message": "Activer/désactiver le niveau automatique"
+  },
+  "commandDuck": {
+    "message": "Activer/désactiver le mode focus"
   },
   "welcomeTitle": {
     "message": "Sotto est prêt"
@@ -292,5 +295,14 @@
   },
   "sleepLeft": {
     "message": "encore $1 min"
+  },
+  "duckTitle": {
+    "message": "Mode focus"
+  },
+  "duckHint": {
+    "message": "Fait de cet onglet un fond sonore : il baisse quand un autre onglet joue, puis revient quand celui-ci se tait"
+  },
+  "duckOn": {
+    "message": "Oui"
   }
 }

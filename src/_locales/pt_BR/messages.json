@@ -60,7 +60,7 @@
     "message": "Redefinir"
   },
   "resetHint": {
-    "message": "Voltar ao padrão: 100%, estéreo, modo noturno, graves e nivelamento desligados, balanço centralizado, equalizador plano"
+    "message": "Voltar ao padrão: 100%, estéreo, modo noturno, graves, nivelamento e modo foco desligados, balanço centralizado, equalizador plano"
   },
   "release": {
     "message": "Desligar"
@@ -154,6 +154,9 @@
   },
   "commandLevel": {
     "message": "Ligar/desligar nivelamento automático"
+  },
+  "commandDuck": {
+    "message": "Ligar/desligar modo foco"
   },
   "welcomeTitle": {
     "message": "O Sotto está pronto"
@@ -292,5 +295,14 @@
   },
   "sleepLeft": {
     "message": "faltam $1 min"
+  },
+  "duckTitle": {
+    "message": "Modo foco"
+  },
+  "duckHint": {
+    "message": "Torna esta aba um som de fundo: ela abaixa enquanto outra aba toca e volta quando a outra silencia"
+  },
+  "duckOn": {
+    "message": "Ligado"
   }
 }
