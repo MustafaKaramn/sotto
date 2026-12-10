@@ -277,5 +277,20 @@
   },
   "eqBandHint": {
     "message": "Ziehen, um dieses Band anzuheben oder abzusenken. Doppelklick für 0 dB."
+  },
+  "sleepTitle": {
+    "message": "Sleep-Timer"
+  },
+  "sleepHint": {
+    "message": "Blendet diesen Tab in der letzten Minute aus und pausiert ihn dann"
+  },
+  "sleepOff": {
+    "message": "Aus"
+  },
+  "sleepMinutes": {
+    "message": "$1 Min."
+  },
+  "sleepLeft": {
+    "message": "noch $1 Min."
   }
 }

@@ -277,5 +277,20 @@
   },
   "eqBandHint": {
     "message": "Bu bandı yükseltmek ya da kısmak için sürükleyin. 0 dB için çift tıklayın."
+  },
+  "sleepTitle": {
+    "message": "Uyku zamanlayıcısı"
+  },
+  "sleepHint": {
+    "message": "Son dakikada sesi yavaşça kısar, sonra sekmeyi duraklatır"
+  },
+  "sleepOff": {
+    "message": "Kapalı"
+  },
+  "sleepMinutes": {
+    "message": "$1 dk"
+  },
+  "sleepLeft": {
+    "message": "$1 dk kaldı"
   }
 }

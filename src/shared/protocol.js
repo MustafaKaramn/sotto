@@ -28,6 +28,10 @@ export const Msg = Object.freeze({
   SET_LIMITER: 'set-limiter',
   /** Popup -> offscreen: a tab's current output level and whether the limiter is working. */
   GET_LEVEL: 'get-level',
+  /** Popup -> service worker: start (minutes) or cancel (0) a tab's sleep timer. */
+  SET_SLEEP: 'set-sleep',
+  /** Service worker -> offscreen: ramp a tab's output to silence (0) or back (1). */
+  FADE: 'fade',
 });
 
 /** Volume is expressed in percent; above 100 is boost. */
@@ -84,6 +88,11 @@ export function isDefault(settings) {
     isFlat(settings.eq ?? FLAT)
   );
 }
+
+/** Sleep timer lengths the popup offers, in minutes. */
+export const SLEEP_MINUTES = Object.freeze([15, 30, 45, 60, 90]);
+/** The last minute of a sleep timer fades the tab out, so it never cuts off. */
+export const SLEEP_FADE_SECONDS = 60;
 
 /** Levels marked on the slider's scale, in percent; each mark jumps to its level. */
 export const VOLUME_PRESETS = Object.freeze([0, 50, 100, 200, 300, 400, 500]);

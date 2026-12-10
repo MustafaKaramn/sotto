@@ -8,7 +8,7 @@
 /** chrome.storage.session key: ids of tabs Sotto has paused. */
 const PAUSED_KEY = 'pausedTabs';
 /** Needed to run the play/pause lines in another tab. Chrome already warns about it at install. */
-const ALL_SITES = { origins: ['<all_urls>'] };
+export const ALL_SITES = { origins: ['<all_urls>'] };
 
 /** @returns {Promise<number[]>} Tabs Sotto paused that are still open. */
 export async function getPausedTabIds() {
@@ -28,11 +28,13 @@ export async function getPausedTabIds() {
 /**
  * @param {number} tabId
  * @param {boolean} play
+ * @param {{ ask?: boolean }} [options] `ask: false` gives up instead of asking
+ *   for the permission, for callers without a user gesture (the service worker).
  * @returns {Promise<boolean>} Whether any media in the tab was played or paused.
  */
-export async function setTabPlaying(tabId, play) {
+export async function setTabPlaying(tabId, play, { ask = true } = {}) {
   if (!(await chrome.permissions.contains(ALL_SITES))) {
-    if (!(await chrome.permissions.request(ALL_SITES))) return false;
+    if (!ask || !(await chrome.permissions.request(ALL_SITES))) return false;
   }
   const results = await chrome.scripting.executeScript({
     target: { tabId, allFrames: true },

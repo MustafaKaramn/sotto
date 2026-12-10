@@ -277,5 +277,20 @@
   },
   "eqBandHint": {
     "message": "Seret untuk menguatkan atau mengurangi band ini. Klik dua kali untuk 0 dB."
+  },
+  "sleepTitle": {
+    "message": "Timer tidur"
+  },
+  "sleepHint": {
+    "message": "Mengecilkan suara tab ini perlahan di menit terakhir, lalu menjedanya"
+  },
+  "sleepOff": {
+    "message": "Mati"
+  },
+  "sleepMinutes": {
+    "message": "$1 mnt"
+  },
+  "sleepLeft": {
+    "message": "sisa $1 mnt"
   }
 }

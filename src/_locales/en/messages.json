@@ -285,5 +285,20 @@
   },
   "eqBandHint": {
     "message": "Drag to boost or cut this band. Double-click for 0 dB."
+  },
+  "sleepTitle": {
+    "message": "Sleep timer"
+  },
+  "sleepHint": {
+    "message": "Fades this tab out over the last minute, then pauses it"
+  },
+  "sleepOff": {
+    "message": "Off"
+  },
+  "sleepMinutes": {
+    "message": "$1 min"
+  },
+  "sleepLeft": {
+    "message": "$1 min left"
   }
 }

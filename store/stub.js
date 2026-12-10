@@ -66,7 +66,8 @@
 
   window.chrome = {
     i18n: {
-      getMessage: (key) => messages[key]?.message ?? key,
+      getMessage: (key, subs = []) =>
+        (messages[key]?.message ?? key).replace(/\$(\d)/g, (_, i) => subs[i - 1] ?? ''),
       getUILanguage: () => lang.replace('_', '-'),
     },
     tabs: {
@@ -114,7 +115,12 @@
       openOptionsPage: async () => undefined,
       sendMessage: async (message) => {
         if (message.type === 'get-state')
-          return { tabs, limiting, limiterEnabled: params.get('limiter') !== 'off' };
+          return {
+            tabs,
+            limiting,
+            limiterEnabled: params.get('limiter') !== 'off',
+            sleep: scene === 'tools' ? { 1: Date.now() + 28 * 60_000 } : {},
+          };
         if (message.type === 'get-level') return { peak: limiting ? 1.5 : -9, limiting };
         return { ok: true };
       },
