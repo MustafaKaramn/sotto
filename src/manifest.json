@@ -28,7 +28,7 @@
     "page": "options/options.html",
     "open_in_tab": true
   },
-  "permissions": ["activeTab", "tabCapture", "offscreen", "storage", "tabs", "scripting"],
+  "permissions": ["activeTab", "tabCapture", "offscreen", "storage", "tabs", "scripting", "alarms"],
   "optional_host_permissions": ["<all_urls>"],
   "commands": {
     "volume-up": {

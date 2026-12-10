@@ -277,5 +277,20 @@
   },
   "eqBandHint": {
     "message": "Arrastra para realzar o atenuar esta banda. Doble clic para 0 dB."
+  },
+  "sleepTitle": {
+    "message": "Temporizador"
+  },
+  "sleepHint": {
+    "message": "Baja el sonido de esta pestaña durante el último minuto y luego la pausa"
+  },
+  "sleepOff": {
+    "message": "No"
+  },
+  "sleepMinutes": {
+    "message": "$1 min"
+  },
+  "sleepLeft": {
+    "message": "quedan $1 min"
   }
 }

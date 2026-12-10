@@ -277,5 +277,20 @@
   },
   "eqBandHint": {
     "message": "ドラッグしてこの帯域を強めたり弱めたりします。ダブルクリックで 0 dB。"
+  },
+  "sleepTitle": {
+    "message": "スリープタイマー"
+  },
+  "sleepHint": {
+    "message": "最後の1分でこのタブの音を徐々に小さくし、その後一時停止します"
+  },
+  "sleepOff": {
+    "message": "オフ"
+  },
+  "sleepMinutes": {
+    "message": "$1分"
+  },
+  "sleepLeft": {
+    "message": "残り$1分"
   }
 }

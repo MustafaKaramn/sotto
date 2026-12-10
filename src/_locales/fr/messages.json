@@ -277,5 +277,20 @@
   },
   "eqBandHint": {
     "message": "Faites glisser pour renforcer ou atténuer cette bande. Double-clic pour 0 dB."
+  },
+  "sleepTitle": {
+    "message": "Minuterie de veille"
+  },
+  "sleepHint": {
+    "message": "Baisse le son de cet onglet pendant la dernière minute, puis le met en pause"
+  },
+  "sleepOff": {
+    "message": "Non"
+  },
+  "sleepMinutes": {
+    "message": "$1 min"
+  },
+  "sleepLeft": {
+    "message": "encore $1 min"
   }
 }

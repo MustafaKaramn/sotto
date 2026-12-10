@@ -16,6 +16,7 @@ import {
   send,
   toSettings,
 } from '../shared/protocol.js';
+import { cancelSleep, getSleepTimers, onSleepAlarm, startSleep } from './sleep.js';
 
 /**
  * @typedef {import('../shared/protocol.js').Settings} Settings
@@ -56,6 +57,8 @@ listen(Target.BACKGROUND, (message) => {
       return afterRelease(message.tabId, message.remaining);
     case Msg.SET_LIMITER:
       return setLimiterEnabled(message.enabled);
+    case Msg.SET_SLEEP:
+      return setSleep(message.tabId, message.minutes);
     default:
       throw new Error(`Unknown message: ${message.type}`);
   }
@@ -70,6 +73,10 @@ chrome.runtime.onInstalled.addListener(({ reason }) => {
 // Safety net; the offscreen engine also notices when a captured tab goes away.
 chrome.tabs.onRemoved.addListener((tabId) => {
   release(tabId).catch(() => {});
+});
+
+chrome.alarms.onAlarm.addListener((alarm) => {
+  void onSleepAlarm(alarm, silence);
 });
 
 // A shortcut counts as invoking the extension on the active tab, like a click
@@ -121,8 +128,33 @@ async function runCommand(command, tabId) {
 
 async function getState() {
   const limiterEnabled = await isLimiterEnabled();
-  if (!(await hasOffscreenDocument())) return { tabs: [], limiting: false, limiterEnabled };
-  return { ...(await send(Target.OFFSCREEN, Msg.GET_STATE)), limiterEnabled };
+  const sleep = await getSleepTimers();
+  if (!(await hasOffscreenDocument())) return { tabs: [], limiting: false, limiterEnabled, sleep };
+  return { ...(await send(Target.OFFSCREEN, Msg.GET_STATE)), limiterEnabled, sleep };
+}
+
+/**
+ * @param {number} tabId
+ * @param {number} minutes 0 cancels.
+ */
+async function setSleep(tabId, minutes) {
+  if (!minutes) {
+    await cancelSleep(tabId);
+    return { endsAt: null };
+  }
+  return { endsAt: await startSleep(tabId, minutes) };
+}
+
+/**
+ * Where a sleep timer could not pause the tab: its volume goes to 0, which
+ * the popup shows, so the user sees why it is quiet.
+ * @param {number} tabId
+ */
+async function silence(tabId) {
+  /** @type {{ tabs: ControlledTab[] }} */
+  const { tabs } = await getState();
+  const controlled = tabs.find((tab) => tab.tabId === tabId);
+  if (controlled) await update(tabId, { ...toSettings(controlled), volume: 0 });
 }
 
 /** Volume change per keyboard shortcut press, in percent, as chosen in settings. */
@@ -225,6 +257,7 @@ async function release(tabId) {
  * @param {number} remaining Tabs still under control.
  */
 async function afterRelease(tabId, remaining) {
+  await cancelSleep(tabId, { restore: false });
   await chrome.action.setBadgeText({ tabId, text: '' }).catch(() => {});
   if (remaining === 0 && pendingCaptures.size === 0) await closeOffscreenDocument();
   return { ok: true };

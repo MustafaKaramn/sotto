@@ -2,6 +2,7 @@ import {
   Balance,
   DEFAULT_SETTINGS,
   Msg,
+  SLEEP_MINUTES,
   StorageKey,
   Target,
   VOLUME_PRESETS,
@@ -12,7 +13,7 @@ import {
   toSettings,
 } from '../shared/protocol.js';
 import { followTheme, localize } from '../shared/page.js';
-import { getPausedTabIds, setTabPlaying } from './media.js';
+import { ALL_SITES, getPausedTabIds, setTabPlaying } from '../shared/media.js';
 import { SILENCE_DB, nextMeterLevel } from '../shared/meter.js';
 import { EQ_BANDS, EQ_PRESETS, EQ_RANGE, isFlat, matchPreset, toGains } from '../shared/eq.js';
 import { UNITY_POSITION, positionToVolume, volumeToPosition } from '../shared/volume-scale.js';
@@ -197,12 +198,13 @@ async function main() {
 
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   pausedTabs = new Set(await getPausedTabIds());
-  /** @type {{ tabs: ControlledTab[], limiting: boolean, limiterEnabled: boolean }} */
-  const { tabs, limiting, limiterEnabled } = await send(Target.BACKGROUND, Msg.GET_STATE);
+  /** @type {{ tabs: ControlledTab[], limiting: boolean, limiterEnabled: boolean, sleep: Record<string, number> }} */
+  const { tabs, limiting, limiterEnabled, sleep } = await send(Target.BACKGROUND, Msg.GET_STATE);
 
   setUpCurrentTab(
     tab,
     tabs.find((controlled) => controlled.tabId === tab.id),
+    tab.id === undefined ? undefined : sleep?.[tab.id],
   );
   setUpOtherTabs(tabs.filter((controlled) => controlled.tabId !== tab.id));
   await setUpAudibleTabs(new Set([tab.id, ...tabs.map((controlled) => controlled.tabId)]));
@@ -308,8 +310,9 @@ function showLimiter(limiting, enabled) {
 /**
  * @param {chrome.tabs.Tab} tab
  * @param {ControlledTab | undefined} controlled
+ * @param {number | undefined} sleepEndsAt When the tab's sleep timer ends, if it has one.
  */
-function setUpCurrentTab(tab, controlled) {
+function setUpCurrentTab(tab, controlled, sleepEndsAt) {
   ui.title.textContent = tab.title || tab.url || '';
   showFavicon(ui.favicon, tab.favIconUrl);
   setUpSlider(ui.volume);
@@ -331,6 +334,7 @@ function setUpCurrentTab(tab, controlled) {
       control.disabled = true;
     }
     void setUpEqualizer(null);
+    setUpSleep(null);
     ui.status.textContent = i18n('statusIdle');
     ui.limiter.disabled = true;
     ui.hint.hidden = true;
@@ -349,9 +353,11 @@ function setUpCurrentTab(tab, controlled) {
   });
 
   const equalizer = setUpEqualizer(controller);
+  const sleep = setUpSleep(controller, sleepEndsAt);
 
   function render() {
     void equalizer.then((eq) => eq.render());
+    sleep.render();
     const { volume, mono, night, bass, level, balance } = controller.settings;
     renderSlider(ui.volume, volume);
     renderBalance(ui.balance, balance);
@@ -386,6 +392,79 @@ function setUpCurrentTab(tab, controlled) {
   ui.release.addEventListener('click', () => controller.release());
   startLevelMeter(tab.id, () => controller.engaged);
   render();
+}
+
+/**
+ * The sleep timer: a folded row like the equalizer's, with the time left.
+ * @param {TabController | null} controller
+ * @param {number} [endsAt]
+ */
+function setUpSleep(controller, endsAt) {
+  const toggle = /** @type {HTMLButtonElement} */ (document.getElementById('sleep-toggle'));
+  const panel = /** @type {HTMLElement} */ (document.getElementById('sleep-panel'));
+  const current = /** @type {HTMLElement} */ (document.getElementById('sleep-current'));
+  const group = /** @type {HTMLElement} */ (document.getElementById('sleep-options'));
+  /** @type {number | null} */
+  let ends = endsAt ?? null;
+
+  toggle.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(open));
+    panel.hidden = !open;
+  });
+
+  /** @param {number} minutes 0 turns the timer off. */
+  const choose = async (minutes) => {
+    if (!controller) return;
+    // Asked now, while the click still counts, so the timer can pause the tab
+    // at the end; without it, the tab's volume goes to 0 instead.
+    if (minutes && !(await chrome.permissions.contains(ALL_SITES))) {
+      await chrome.permissions.request(ALL_SITES).catch(() => false);
+    }
+    if (minutes && !controller.engaged) controller.set({});
+    try {
+      const { endsAt: next } = await send(Target.BACKGROUND, Msg.SET_SLEEP, {
+        tabId: controller.tabId,
+        minutes,
+      });
+      ends = next;
+    } catch (error) {
+      console.error(error);
+      showNotice(i18n('noticeFailed'));
+    }
+    render();
+  };
+
+  /** @type {[number, HTMLButtonElement][]} */
+  const options = [0, ...SLEEP_MINUTES].map((minutes) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'eq__preset';
+    button.textContent = minutes
+      ? chrome.i18n.getMessage('sleepMinutes', [String(minutes)])
+      : i18n('sleepOff');
+    button.disabled = !controller;
+    button.addEventListener('click', () => void choose(minutes));
+    group.append(button);
+    return [minutes, button];
+  });
+
+  function render() {
+    // Releasing the tab ends its timer too.
+    if (ends !== null && (!controller?.engaged || ends <= Date.now())) ends = null;
+    const left = ends === null ? 0 : Math.max(1, Math.ceil((ends - Date.now()) / 60_000));
+    current.textContent = left
+      ? chrome.i18n.getMessage('sleepLeft', [String(left)])
+      : i18n('sleepOff');
+    current.toggleAttribute('data-on', left > 0);
+    for (const [minutes, button] of options) {
+      button.setAttribute('aria-pressed', String(minutes === 0 ? !left : false));
+    }
+  }
+
+  render();
+  setInterval(render, 15_000);
+  return { render };
 }
 
 /**

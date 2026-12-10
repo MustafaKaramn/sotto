@@ -2,11 +2,11 @@
  * Audio engine. Each controlled tab gets one small graph with its own limiter,
  * and all of them meet in a master limiter on one AudioContext:
  *
- *   tab stream -> [level] -> gain (volume) -> [bass] -> [eq] -> [night mode] -> mixer (stereo | mono) -> balance -> limiter ─┐
- *   tab stream -> [level] -> gain (volume) -> [bass] -> [eq] -> [night mode] -> mixer (stereo | mono) -> balance -> limiter ─┴-> master -> speakers
+ *   tab stream -> [level] -> gain (volume) -> [bass] -> [eq] -> [night mode] -> mixer (stereo | mono) -> balance -> limiter -> fader ─┐
+ *   tab stream -> [level] -> gain (volume) -> [bass] -> [eq] -> [night mode] -> mixer (stereo | mono) -> balance -> limiter -> fader ─┴-> master -> speakers
  *
  * The automatic level comes before the volume, so it evens the tab out and the
- * slider still decides how loud. A tab's limiter keeps its boosted audio from clipping without turning down
+ * slider still decides how loud. The fader is the sleep timer's fade-out. A tab's limiter keeps its boosted audio from clipping without turning down
  * the other tabs; the master limiter only catches their sum. Below the
  * ceiling both pass audio through untouched.
  *
@@ -40,6 +40,7 @@ import { SILENCE_DB, amplitudeToDecibels } from '../shared/meter.js';
  * @property {BalanceStage} balance
  * @property {AnalyserNode} analyser Taps the tab's output for the popup's level meter.
  * @property {AudioWorkletNode} limiter This tab's own limiter.
+ * @property {GainNode} fader The sleep timer's fade; 1 otherwise.
  * @property {boolean} limiting Whether this tab's limiter is holding it down.
  * @property {BiquadFilterNode | null} bass Created the first time bass boost is used.
  * @property {NightChain | null} night Created the first time night mode is used.
@@ -98,6 +99,8 @@ listen(Target.OFFSCREEN, async (message) => {
       return { ok: true };
     case Msg.APPLY:
       return { applied: apply(message.tabId, message.settings) };
+    case Msg.FADE:
+      return { faded: fade(message.tabId, message.to, message.seconds) };
     case Msg.RELEASE:
       release(message.tabId);
       return { remaining: channels.size };
@@ -195,7 +198,8 @@ async function capture(tabId, streamId, settings, meta) {
     mixer.connect(balance.input);
     balance.output.connect(limiter);
     balance.output.connect(analyser);
-    limiter.connect(master);
+    const fader = context.createGain();
+    limiter.connect(fader).connect(master);
     /** @type {Channel} */
     const channel = {
       stream,
@@ -205,6 +209,7 @@ async function capture(tabId, streamId, settings, meta) {
       balance,
       analyser,
       limiter,
+      fader,
       limiting: false,
       bass: null,
       night: null,
@@ -357,9 +362,28 @@ function release(tabId) {
   channel.analyser.disconnect();
   channel.limiter.disconnect();
   channel.limiter.port.close();
+  channel.fader.disconnect();
   for (const track of channel.stream.getTracks()) track.stop();
 
   if (channels.size === 0 && pendingCaptures === 0) void closeEngine();
+}
+
+/**
+ * Ramps a tab's output towards silence (0) or back to normal (1).
+ * @param {number} tabId
+ * @param {number} to
+ * @param {number} seconds
+ * @returns {boolean} Whether the tab is controlled.
+ */
+function fade(tabId, to, seconds) {
+  const channel = channels.get(tabId);
+  if (!channel) return false;
+  const { gain, context } = channel.fader;
+  const now = context.currentTime;
+  gain.cancelScheduledValues(now);
+  gain.setValueAtTime(gain.value, now);
+  gain.linearRampToValueAtTime(to, now + seconds);
+  return true;
 }
 
 /** Reused by peakDecibels, so reading the level allocates nothing. */

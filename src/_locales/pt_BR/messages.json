@@ -277,5 +277,20 @@
   },
   "eqBandHint": {
     "message": "Arraste para reforçar ou cortar esta banda. Clique duas vezes para 0 dB."
+  },
+  "sleepTitle": {
+    "message": "Timer de desligamento"
+  },
+  "sleepHint": {
+    "message": "Abaixa o som desta aba no último minuto e depois pausa"
+  },
+  "sleepOff": {
+    "message": "Desligado"
+  },
+  "sleepMinutes": {
+    "message": "$1 min"
+  },
+  "sleepLeft": {
+    "message": "faltam $1 min"
   }
 }

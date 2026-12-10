@@ -147,6 +147,31 @@
             <div class="eq__bands" id="eq-bands"></div>
           </div>
         </div>
+
+        <div class="eq sleep">
+          <button
+            class="eq__toggle"
+            id="sleep-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="sleep-panel"
+            data-i18n-title="sleepHint"
+          >
+            <span class="eq__title" data-i18n="sleepTitle"></span>
+            <span class="eq__current" id="sleep-current"></span>
+            <svg class="eq__chevron" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 10l4 4 4-4" />
+            </svg>
+          </button>
+          <div class="eq__panel" id="sleep-panel" hidden>
+            <div
+              class="eq__presets"
+              id="sleep-options"
+              role="group"
+              data-i18n-label="sleepTitle"
+            ></div>
+          </div>
+        </div>
       </section>
 
       <p class="notice" id="notice" role="status" hidden></p>

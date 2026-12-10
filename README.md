@@ -26,6 +26,7 @@
 - **Bass boost**: lifts the low end by 6 dB below about 120 Hz, for laptop speakers and small headphones. The limiter catches the extra peaks. While it's off, it's out of the audio path.
 - **Equalizer**: five bands (60 Hz to 14 kHz, ±12 dB) with Music, Movie, Podcast and Meeting presets, or your own curve, which Sotto remembers. While it's flat, it's out of the audio path.
 - **Auto level**: evens out quiet and loud parts, so a quiet scene comes up and a loud advert goes down without reaching for the volume. It steers each tab towards one loudness (up to 12 dB either way), comes down within about half a second and rises slowly over a few seconds, so speech doesn't pump. Silence and pauses are never pulled up. It works before the volume, so the slider still decides how loud. While it's off, it's out of the audio path.
+- **Sleep timer**: 15 to 90 minutes. The last minute fades the tab out, then Sotto pauses it (or, without site access, turns it down to 0%), so nothing cuts off mid-sentence and nothing plays all night. The popup shows the minutes left.
 - **Night mode**: tames loud effects and brings dialogue forward, for films where the voices are too quiet and the explosions too loud. It lowers the bass a little, lifts the speech range and narrows the dynamic range. Measured in Chrome, quiet speech comes up about 8 dB and full-scale hits drop about 8–10 dB. While it's off, none of its processing runs.
 - **Reset** (the round arrow beside the power button): back to 100%, stereo, night mode, bass boost and auto level off, balance centred, equalizer flat.
 - **Turn off** (the power button in the header): stops controlling the tab completely. The capture ends, Chrome's "sharing this tab" indicator goes away, and the tab plays exactly as it did before.
@@ -96,16 +97,17 @@ The version lives in both `src/manifest.json` and `package.json`. `npm run pack`
 
 ## Permissions
 
-| Permission   | Why                                                                                            |
-| ------------ | ---------------------------------------------------------------------------------------------- |
-| `activeTab`  | Read the current tab's title and icon when you open the popup, and allow capturing it.         |
-| `tabCapture` | Capture the tab's audio so its volume and channels can be changed.                             |
-| `offscreen`  | Run the Web Audio engine in a hidden page. Manifest V3 service workers can't play audio.       |
-| `storage`    | Remember the settings, the data the one-time rating question needs, and which tabs you paused. |
-| `tabs`       | Show the titles and icons of tabs that are playing sound.                                      |
-| `scripting`  | Pause or resume a tab's media when you press its play/pause button.                            |
+| Permission   | Why                                                                                             |
+| ------------ | ----------------------------------------------------------------------------------------------- |
+| `activeTab`  | Read the current tab's title and icon when you open the popup, and allow capturing it.          |
+| `tabCapture` | Capture the tab's audio so its volume and channels can be changed.                              |
+| `offscreen`  | Run the Web Audio engine in a hidden page. Manifest V3 service workers can't play audio.        |
+| `storage`    | Remember the settings, the data the one-time rating question needs, and which tabs you paused.  |
+| `tabs`       | Show the titles and icons of tabs that are playing sound.                                       |
+| `scripting`  | Pause or resume a tab's media when you press its play/pause button, or when a sleep timer ends. |
+| `alarms`     | End a sleep timer on time, even while the extension is idle.                                    |
 
-Site access (`<all_urls>`) is optional: Sotto asks for it the first time you press play/pause, and uses it only for that. It adds nothing to Chrome's install warning, which `tabCapture` already shows. Sotto runs nothing in a page unless you press that button.
+Site access (`<all_urls>`) is optional: Sotto asks for it the first time you press play/pause or set a sleep timer, and uses it only to pause and resume media. It adds nothing to Chrome's install warning, which `tabCapture` already shows. Sotto runs nothing in a page unless you press that button or a timer you set ends.
 
 ## Publishing
 

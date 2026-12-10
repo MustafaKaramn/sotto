@@ -35,11 +35,12 @@ Reviews usually take from a few hours to a few days. Narrow permissions and a cl
 
 - `activeTab`: Read the title and icon of the tab the user opened the popup on, and allow capturing that tab's audio when the user moves a control.
 - `tabCapture`: Capture the audio of the tab the user chose, so the extension can change its volume and channel layout. The audio is processed locally and played back immediately. It is never recorded or transmitted.
-- `storage`: Remember the user's settings (limiter on or off, light or dark look, shortcut step), the days (dates only) on which the extension was used, so it can ask once whether it is useful, and, until the browser closes, which tabs the user paused from the popup. Nothing leaves the device.
+- `storage`: Remember the user's settings (limiter on or off, light or dark look, shortcut step), the days (dates only) on which the extension was used, so it can ask once whether it is useful, and, until the browser closes, which tabs the user paused from the popup and when each sleep timer ends. Nothing leaves the device.
 - `offscreen`: Host the Web Audio engine that processes the captured tab audio. Manifest V3 service workers cannot process or play audio.
 - `tabs`: Show the title and icon of each tab that is playing sound, in the popup's list, so the user can tell them apart. Nothing is stored or transmitted.
-- `scripting`: When the user presses a tab's play/pause button in the popup, run a short function in that tab that pauses or resumes its video and audio elements. No other code is injected and nothing is read from the page.
-- **Host permission** (`<all_urls>`, optional, requested the first time the user presses play/pause): needed for `scripting` to reach the tab the user chose, which can be on any site. It is never used for anything else.
+- `scripting`: When the user presses a tab's play/pause button in the popup, or a sleep timer the user set ends, run a short function in that tab that pauses or resumes its video and audio elements. No other code is injected and nothing is read from the page.
+- `alarms`: End a sleep timer the user set: fade the tab out over the last minute, then pause it. Alarms keep the timer running while the service worker sleeps.
+- **Host permission** (`<all_urls>`, optional, requested the first time the user presses play/pause or sets a sleep timer): needed for `scripting` to reach the tab the user chose, which can be on any site, to pause it. It is never used for anything else.
 
 **Remote code**: No, I am not using remote code.
 
