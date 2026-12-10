@@ -66,7 +66,7 @@
     "message": "Reset"
   },
   "resetHint": {
-    "message": "Back to defaults: 100%, stereo, night mode and bass boost off, balance centred, equalizer flat"
+    "message": "Back to defaults: 100%, stereo, night mode, bass boost and auto level off, balance centred, equalizer flat"
   },
   "release": {
     "message": "Turn off"
@@ -116,6 +116,12 @@
   "bassHint": {
     "message": "Bass boost: lifts the low end for laptop speakers and small headphones"
   },
+  "level": {
+    "message": "Auto level"
+  },
+  "levelHint": {
+    "message": "Auto level: evens out quiet and loud parts, so you don't keep reaching for the volume"
+  },
   "presets": {
     "message": "Quick volume levels"
   },
@@ -151,6 +157,9 @@
   },
   "commandBass": {
     "message": "Toggle bass boost"
+  },
+  "commandLevel": {
+    "message": "Toggle auto level"
   },
   "welcomeTitle": {
     "message": "Sotto is ready"

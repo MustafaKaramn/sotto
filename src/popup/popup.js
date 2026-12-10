@@ -155,12 +155,14 @@ const ui = {
   lampMono: /** @type {HTMLElement} */ (document.getElementById('lamp-mono')),
   lampNight: /** @type {HTMLElement} */ (document.getElementById('lamp-night')),
   lampBass: /** @type {HTMLElement} */ (document.getElementById('lamp-bass')),
+  lampLevel: /** @type {HTMLElement} */ (document.getElementById('lamp-level')),
   limiter: /** @type {HTMLButtonElement} */ (document.getElementById('limiter')),
   value: /** @type {HTMLOutputElement} */ (document.getElementById('volume-value')),
   volume: /** @type {HTMLInputElement} */ (document.getElementById('volume')),
   mono: /** @type {HTMLButtonElement} */ (document.getElementById('mono')),
   night: /** @type {HTMLButtonElement} */ (document.getElementById('night')),
   bass: /** @type {HTMLButtonElement} */ (document.getElementById('bass')),
+  level: /** @type {HTMLButtonElement} */ (document.getElementById('level')),
   scale: /** @type {HTMLElement} */ (document.getElementById('scale')),
   balance: /** @type {HTMLInputElement} */ (document.getElementById('balance')),
   reset: /** @type {HTMLButtonElement} */ (document.getElementById('reset')),
@@ -228,6 +230,7 @@ async function showShortcuts() {
   hint(ui.mono, [key('toggle-mono')]);
   hint(ui.night, [key('toggle-night')]);
   hint(ui.bass, [key('toggle-bass')]);
+  hint(ui.level, [key('toggle-level')]);
   hint(ui.reset, [key('reset')]);
   hint(ui.release, [key('release')]);
 
@@ -314,7 +317,16 @@ function setUpCurrentTab(tab, controlled) {
 
   const url = tab.url ?? '';
   if (tab.id === undefined || !CAPTURABLE_URL.test(url) || STORE_URL.test(url)) {
-    const controls = [ui.volume, ui.mono, ui.night, ui.bass, ui.balance, ui.reset, ui.release];
+    const controls = [
+      ui.volume,
+      ui.mono,
+      ui.night,
+      ui.bass,
+      ui.level,
+      ui.balance,
+      ui.reset,
+      ui.release,
+    ];
     for (const control of [...controls, ...presetButtons]) {
       control.disabled = true;
     }
@@ -340,7 +352,7 @@ function setUpCurrentTab(tab, controlled) {
 
   function render() {
     void equalizer.then((eq) => eq.render());
-    const { volume, mono, night, bass, balance } = controller.settings;
+    const { volume, mono, night, bass, level, balance } = controller.settings;
     renderSlider(ui.volume, volume);
     renderBalance(ui.balance, balance);
     for (const button of presetButtons) {
@@ -351,9 +363,11 @@ function setUpCurrentTab(tab, controlled) {
     ui.lampMono.toggleAttribute('data-on', mono);
     ui.lampNight.toggleAttribute('data-on', night);
     ui.lampBass.toggleAttribute('data-on', bass);
+    ui.lampLevel.toggleAttribute('data-on', level);
     ui.mono.setAttribute('aria-pressed', String(mono));
     ui.night.setAttribute('aria-pressed', String(night));
     ui.bass.setAttribute('aria-pressed', String(bass));
+    ui.level.setAttribute('aria-pressed', String(level));
     ui.reset.disabled = !controller.engaged || isDefault(controller.settings);
     ui.release.disabled = !controller.engaged;
     ui.status.textContent = i18n(controller.engaged ? 'statusActive' : 'statusIdle');
@@ -363,6 +377,7 @@ function setUpCurrentTab(tab, controlled) {
   ui.mono.addEventListener('click', () => controller.set({ mono: !controller.settings.mono }));
   ui.night.addEventListener('click', () => controller.set({ night: !controller.settings.night }));
   ui.bass.addEventListener('click', () => controller.set({ bass: !controller.settings.bass }));
+  ui.level.addEventListener('click', () => controller.set({ level: !controller.settings.level }));
   for (const button of presetButtons) {
     button.addEventListener('click', () => controller.set({ volume: Number(button.value) }));
   }
@@ -512,12 +527,13 @@ function createOtherRow(tab) {
       ui.others.hidden = ui.otherList.childElementCount === 0;
       return;
     }
-    const { volume, mono, night, bass, balance } = controller.settings;
+    const { volume, mono, night, bass, level, balance } = controller.settings;
     renderSlider(slider, volume);
     const flags = [
       mono && i18n('mono'),
       night && i18n('night'),
       bass && i18n('bass'),
+      level && i18n('level'),
       !isFlat(controller.settings.eq) && presetName(matchPreset(controller.settings.eq)),
       balance !== Balance.CENTER && describeBalance(balance),
     ].filter(Boolean);

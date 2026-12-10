@@ -60,7 +60,7 @@
     "message": "Reset"
   },
   "resetHint": {
-    "message": "Kembali ke bawaan: 100%, stereo, mode malam dan penguat bass mati, keseimbangan di tengah, equalizer datar"
+    "message": "Kembali ke bawaan: 100%, stereo, mode malam, penguat bass, dan perata otomatis mati, keseimbangan di tengah, equalizer datar"
   },
   "release": {
     "message": "Matikan"
@@ -110,6 +110,12 @@
   "bassHint": {
     "message": "Penguat bass: mempertebal nada rendah untuk speaker laptop dan headphone kecil"
   },
+  "level": {
+    "message": "Ratakan"
+  },
+  "levelHint": {
+    "message": "Perata otomatis: menyamakan bagian pelan dan keras, jadi tidak perlu terus mengatur volume"
+  },
   "presets": {
     "message": "Level volume cepat"
   },
@@ -145,6 +151,9 @@
   },
   "commandBass": {
     "message": "Nyalakan/matikan penguat bass"
+  },
+  "commandLevel": {
+    "message": "Nyalakan/matikan perata otomatis"
   },
   "welcomeTitle": {
     "message": "Sotto siap dipakai"

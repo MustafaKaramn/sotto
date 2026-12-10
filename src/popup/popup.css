@@ -122,6 +122,14 @@ svg {
   filter: drop-shadow(0 0 3px var(--amber-glow));
 }
 
+.power--plain {
+  color: var(--ink);
+}
+
+.power--plain svg {
+  filter: none;
+}
+
 .power:active:not(:disabled) {
   box-shadow:
     inset 0 2px 3px rgb(0 0 0 / 0.3),
@@ -468,10 +476,6 @@ svg {
   transition:
     background 0.15s,
     box-shadow 0.15s;
-}
-
-.key--plain::before {
-  visibility: hidden;
 }
 
 .key[aria-pressed='true']::before {

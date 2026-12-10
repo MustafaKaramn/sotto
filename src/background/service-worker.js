@@ -110,6 +110,8 @@ async function runCommand(command, tabId) {
       return update(tabId, { ...settings, night: !settings.night });
     case 'toggle-bass':
       return update(tabId, { ...settings, bass: !settings.bass });
+    case 'toggle-level':
+      return update(tabId, { ...settings, level: !settings.level });
     case 'reset':
       return controlled && update(tabId, { ...DEFAULT_SETTINGS });
     case 'release':
@@ -279,7 +281,7 @@ async function ensureOffscreenDocument() {
       url: OFFSCREEN_URL,
       reasons: [chrome.offscreen.Reason.USER_MEDIA],
       justification:
-        'Processes tab audio captured with chrome.tabCapture (volume, mono, night mode, balance).',
+        'Processes tab audio captured with chrome.tabCapture (volume, mono, night mode, automatic level, balance).',
     })
     .finally(() => {
       creatingOffscreen = null;

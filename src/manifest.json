@@ -55,6 +55,9 @@
     "toggle-bass": {
       "description": "__MSG_commandBass__"
     },
+    "toggle-level": {
+      "description": "__MSG_commandLevel__"
+    },
     "release": {
       "suggested_key": {
         "default": "Alt+Shift+0"
