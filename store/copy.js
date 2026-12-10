@@ -10,7 +10,7 @@ window.STORE_COPY = {
       ],
       tools: [
         'Make it sound right.',
-        'Bass for small speakers, night mode for quiet dialogue, mono and balance for one-sided sound.',
+        'An equalizer, auto level for uneven videos, focus mode for music under a call, a sleep timer, and a speaker or headphones for each tab.',
       ],
       release: [
         'Every tab at its own level.',
@@ -39,7 +39,7 @@ window.STORE_COPY = {
       ],
       tools: [
         'Sesi kulağınıza göre ayarlayın.',
-        'Küçük hoparlörler için bas, kısık diyalog için gece modu, tek taraflı ses için mono ve denge.',
+        'Ekolayzer, dengesiz videolar için oto seviye, görüşme altında müzik için odak modu, uyku zamanlayıcısı ve her sekmeye ayrı hoparlör ya da kulaklık.',
       ],
       release: [
         'Her sekme kendi seviyesinde.',
@@ -68,7 +68,7 @@ window.STORE_COPY = {
       ],
       tools: [
         'Que suene como tú quieres.',
-        'Graves para altavoces pequeños, modo noche para diálogos bajos, mono y balance para el sonido que se oye por un lado.',
+        'Ecualizador, nivelado automático para vídeos desiguales, modo enfoque para música durante una llamada, temporizador y un altavoz o auriculares para cada pestaña.',
       ],
       release: [
         'Cada pestaña, a su volumen.',
@@ -97,7 +97,7 @@ window.STORE_COPY = {
       ],
       tools: [
         'Deixe o som do seu jeito.',
-        'Graves para alto-falantes pequenos, modo noturno para diálogos baixos, mono e balanço para som de um lado só.',
+        'Equalizador, nivelamento automático para vídeos irregulares, modo foco para música durante uma chamada, timer e um alto-falante ou fone para cada aba.',
       ],
       release: [
         'Cada aba no seu volume.',
@@ -126,7 +126,7 @@ window.STORE_COPY = {
       ],
       tools: [
         'So klingt es richtig.',
-        'Bass für kleine Lautsprecher, Nachtmodus für leise Dialoge, Mono und Balance für einseitigen Ton.',
+        'Equalizer, Auto-Pegel für ungleichmäßige Videos, Fokusmodus für Musik beim Telefonieren, Sleep-Timer und ein eigener Lautsprecher oder Kopfhörer pro Tab.',
       ],
       release: [
         'Jeder Tab in seiner eigenen Lautstärke.',
@@ -155,7 +155,7 @@ window.STORE_COPY = {
       ],
       tools: [
         'Un son qui vous va.',
-        'Des basses pour les petits haut-parleurs, le mode nuit pour les dialogues faibles, mono et balance pour un son d’un seul côté.',
+        'Égaliseur, niveau auto pour les vidéos inégales, mode focus pour la musique pendant un appel, minuterie de veille et un haut-parleur ou casque par onglet.',
       ],
       release: [
         'Chaque onglet à son niveau.',
@@ -184,7 +184,7 @@ window.STORE_COPY = {
       ],
       tools: [
         'Настройте звук под себя.',
-        'Басы для маленьких динамиков, ночной режим для тихих диалогов, моно и баланс для звука с одной стороны.',
+        'Эквалайзер, автоуровень для неровных видео, режим фокуса для музыки во время звонка, таймер сна и свой динамик или наушники для каждой вкладки.',
       ],
       release: [
         'У каждой вкладки своя громкость.',
@@ -213,7 +213,7 @@ window.STORE_COPY = {
       ],
       tools: [
         'आवाज़ को अपने हिसाब से सेट करें।',
-        'छोटे स्पीकर के लिए बेस, धीमी बातचीत के लिए नाइट मोड, एक तरफ़ की आवाज़ के लिए मोनो और बैलेंस।',
+        'इक्वलाइज़र, असमान वीडियो के लिए ऑटो लेवल, कॉल के दौरान संगीत के लिए फ़ोकस मोड, स्लीप टाइमर, और हर टैब के लिए अलग स्पीकर या हेडफ़ोन।',
       ],
       release: [
         'हर टैब की अपनी आवाज़।',
@@ -242,7 +242,7 @@ window.STORE_COPY = {
       ],
       tools: [
         'Atur suara sesuai selera.',
-        'Bass untuk speaker kecil, mode malam untuk dialog pelan, mono dan keseimbangan untuk suara yang hanya di satu sisi.',
+        'Equalizer, perata otomatis untuk video yang tidak rata, mode fokus untuk musik saat panggilan, timer tidur, dan speaker atau headphone sendiri untuk tiap tab.',
       ],
       release: [
         'Setiap tab dengan volumenya sendiri.',
@@ -271,7 +271,7 @@ window.STORE_COPY = {
       ],
       tools: [
         '聞きやすい音に整える。',
-        '小さなスピーカーには低音、小さなセリフにはナイトモード、片側だけの音にはモノラルとバランス。',
+        'イコライザー、音量差のある動画には自動音量、通話中のBGMにはフォーカスモード、スリープタイマー、タブごとのスピーカーやヘッドホン。',
       ],
       release: [
         'タブごとに、ちょうどいい音量。',
