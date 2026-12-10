@@ -29,7 +29,7 @@ Reviews usually take from a few hours to a few days. Narrow permissions and a cl
 
 **Single purpose**
 
-> Sotto controls the sound of individual browser tabs the user chooses: volume (including boost above 100% with a limiter), bass boost, mono, night mode (dialogue clarity) and left/right balance. It also lists tabs that are playing sound so the user can switch to, pause or mute them.
+> Sotto controls the sound of individual browser tabs the user chooses: volume (including boost above 100% with a limiter), equalizer, bass boost, automatic level, mono, night mode (dialogue clarity), left/right balance, focus mode (lowering a tab while another plays), a sleep timer and the output device. It also lists tabs that are playing sound so the user can switch to, pause or mute them.
 
 **Permission justifications**
 
