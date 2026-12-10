@@ -197,6 +197,24 @@
   "welcomeOpenShortcuts": {
     "message": "ショートカットを変更"
   },
+  "welcomeTourTitle": {
+    "message": "パネルの使い方"
+  },
+  "welcomeTourLead": {
+    "message": "どの操作も、Sottoを開いたタブだけに効きます。"
+  },
+  "welcomeEqBody": {
+    "message": "音楽・映画・ポッドキャスト・会議のプリセット付き5バンド、または自分だけのカーブ。"
+  },
+  "welcomeResetBody": {
+    "message": "丸い矢印はタブを100%・効果すべてオフに戻します。電源ボタンはタブをChromeに返します。"
+  },
+  "whatsNewText": {
+    "message": "Sotto 2.0の新機能：イコライザー、自動音量、スリープタイマー、フォーカスモード、出力先の選択。"
+  },
+  "whatsNewTour": {
+    "message": "ガイドを見る"
+  },
   "welcomePrivacy": {
     "message": "データ収集なし、通信なし、オープンソース。"
   },

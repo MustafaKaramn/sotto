@@ -157,6 +157,58 @@ p {
   color: var(--engrave);
 }
 
+.tour {
+  display: grid;
+  gap: 14px;
+}
+
+.tour__head h2 {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.tour__head p {
+  color: var(--engrave);
+}
+
+/* Each control in the popup's own words: name in engraved caps weight, what it does beneath. */
+.tour__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.tour__item {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--inset);
+  box-shadow:
+    inset 0 1px 3px rgb(0 0 0 / 0.12),
+    0 1px 0 var(--emboss);
+}
+
+.tour__item dt {
+  font-weight: 600;
+}
+
+.tour__item dt::before {
+  content: '';
+  display: block;
+  width: 14px;
+  height: 3px;
+  margin-bottom: 6px;
+  border-radius: 2px;
+  background: var(--amber);
+  box-shadow: 0 0 6px var(--amber);
+}
+
+.tour__item dd {
+  margin: 2px 0 0;
+  color: var(--engrave);
+  font-size: 15px;
+}
+
 .notes {
   display: grid;
   gap: 12px;

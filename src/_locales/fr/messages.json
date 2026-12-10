@@ -197,6 +197,24 @@
   "welcomeOpenShortcuts": {
     "message": "Modifier les raccourcis"
   },
+  "welcomeTourTitle": {
+    "message": "Ce que fait le panneau"
+  },
+  "welcomeTourLead": {
+    "message": "Chaque commande n'agit que sur l'onglet où vous avez ouvert Sotto."
+  },
+  "welcomeEqBody": {
+    "message": "Cinq bandes avec des préréglages pour la musique, les films, les podcasts et les réunions, ou votre propre courbe."
+  },
+  "welcomeResetBody": {
+    "message": "La flèche ronde remet l'onglet à 100 % avec tous les effets coupés. Le bouton marche/arrêt rend l'onglet à Chrome."
+  },
+  "whatsNewText": {
+    "message": "Nouveau dans Sotto 2.0 : égaliseur, niveau auto, minuterie de veille, mode focus et choix de la sortie."
+  },
+  "whatsNewTour": {
+    "message": "Voir la visite"
+  },
   "welcomePrivacy": {
     "message": "Aucune collecte de données, aucune requête réseau, code source ouvert."
   },

@@ -197,6 +197,24 @@
   "welcomeOpenShortcuts": {
     "message": "Alterar atalhos"
   },
+  "welcomeTourTitle": {
+    "message": "O que tem no painel"
+  },
+  "welcomeTourLead": {
+    "message": "Cada controle age só na aba em que você abriu o Sotto."
+  },
+  "welcomeEqBody": {
+    "message": "Cinco bandas com predefinições para música, filme, podcast e reuniões, ou sua própria curva."
+  },
+  "welcomeResetBody": {
+    "message": "A seta circular volta a aba para 100% com todos os efeitos desligados. O botão liga/desliga devolve a aba ao Chrome."
+  },
+  "whatsNewText": {
+    "message": "Novidades do Sotto 2.0: equalizador, nivelamento automático, timer, modo foco e escolha da saída."
+  },
+  "whatsNewTour": {
+    "message": "Ver o tour"
+  },
   "welcomePrivacy": {
     "message": "Sem coleta de dados, sem conexões à internet, código aberto."
   },

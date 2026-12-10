@@ -197,6 +197,24 @@
   "welcomeOpenShortcuts": {
     "message": "Tastenkombinationen ändern"
   },
+  "welcomeTourTitle": {
+    "message": "Was das Bedienfeld kann"
+  },
+  "welcomeTourLead": {
+    "message": "Jedes Bedienelement wirkt nur auf den Tab, in dem du Sotto geöffnet hast."
+  },
+  "welcomeEqBody": {
+    "message": "Fünf Bänder mit Voreinstellungen für Musik, Film, Podcasts und Meetings oder deiner eigenen Kurve."
+  },
+  "welcomeResetBody": {
+    "message": "Der runde Pfeil setzt den Tab auf 100 % zurück und schaltet alle Effekte aus. Die Ein/Aus-Taste gibt den Tab an Chrome zurück."
+  },
+  "whatsNewText": {
+    "message": "Neu in Sotto 2.0: Equalizer, Auto-Pegel, Sleep-Timer, Fokusmodus und Wahl des Ausgabegeräts."
+  },
+  "whatsNewTour": {
+    "message": "Rundgang ansehen"
+  },
   "welcomePrivacy": {
     "message": "Keine Datenerfassung, keine Netzwerkanfragen, Open Source."
   },

@@ -124,6 +124,8 @@ export const StorageKey = Object.freeze({
   EQ_CUSTOM: 'eqCustom',
   /** Whether the popup's equalizer panel is open. */
   EQ_OPEN: 'eqOpen',
+  /** Set by an update that brought new controls; the popup points to the tour until it's seen. */
+  WHATS_NEW: 'whatsNew',
 });
 
 /** Colour themes the settings page offers; 'system' follows the browser. */
