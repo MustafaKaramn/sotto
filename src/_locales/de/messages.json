@@ -60,7 +60,7 @@
     "message": "Zurücksetzen"
   },
   "resetHint": {
-    "message": "Zurück zu den Standardwerten: 100 %, Stereo, Nachtmodus und Bass-Boost aus, Balance mittig, Equalizer neutral"
+    "message": "Zurück zu den Standardwerten: 100 %, Stereo, Nachtmodus, Bass-Boost und Auto-Pegel aus, Balance mittig, Equalizer neutral"
   },
   "release": {
     "message": "Ausschalten"
@@ -110,6 +110,12 @@
   "bassHint": {
     "message": "Bass-Boost: hebt die Tiefen für Laptop-Lautsprecher und kleine Kopfhörer an"
   },
+  "level": {
+    "message": "Auto-Pegel"
+  },
+  "levelHint": {
+    "message": "Auto-Pegel: gleicht leise und laute Stellen an, damit du nicht ständig nachregeln musst"
+  },
   "presets": {
     "message": "Schnellwahl Lautstärke"
   },
@@ -145,6 +151,9 @@
   },
   "commandBass": {
     "message": "Bass-Boost ein/aus"
+  },
+  "commandLevel": {
+    "message": "Auto-Pegel ein/aus"
   },
   "welcomeTitle": {
     "message": "Sotto ist bereit"

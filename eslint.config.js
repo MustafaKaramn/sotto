@@ -16,7 +16,7 @@ export default [
     languageOptions: { sourceType: 'script', globals: globals.browser },
   },
   {
-    files: ['src/offscreen/limiter-processor.js'],
+    files: ['src/offscreen/limiter-processor.js', 'src/offscreen/leveler-processor.js'],
     languageOptions: { globals: globals.audioWorklet },
   },
   {

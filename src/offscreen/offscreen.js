@@ -2,10 +2,11 @@
  * Audio engine. Each controlled tab gets one small graph with its own limiter,
  * and all of them meet in a master limiter on one AudioContext:
  *
- *   tab stream -> gain (volume) -> [bass] -> [eq] -> [night mode] -> mixer (stereo | mono) -> balance -> limiter ─┐
- *   tab stream -> gain (volume) -> [bass] -> [eq] -> [night mode] -> mixer (stereo | mono) -> balance -> limiter ─┴-> master -> speakers
+ *   tab stream -> [level] -> gain (volume) -> [bass] -> [eq] -> [night mode] -> mixer (stereo | mono) -> balance -> limiter ─┐
+ *   tab stream -> [level] -> gain (volume) -> [bass] -> [eq] -> [night mode] -> mixer (stereo | mono) -> balance -> limiter ─┴-> master -> speakers
  *
- * A tab's limiter keeps its boosted audio from clipping without turning down
+ * The automatic level comes before the volume, so it evens the tab out and the
+ * slider still decides how loud. A tab's limiter keeps its boosted audio from clipping without turning down
  * the other tabs; the master limiter only catches their sum. Below the
  * ceiling both pass audio through untouched.
  *
@@ -43,7 +44,8 @@ import { SILENCE_DB, amplitudeToDecibels } from '../shared/meter.js';
  * @property {BiquadFilterNode | null} bass Created the first time bass boost is used.
  * @property {NightChain | null} night Created the first time night mode is used.
  * @property {Equalizer | null} eq Created the first time the equalizer leaves flat.
- * @property {{ bass: boolean, eq: boolean, night: boolean }} wired Which optional stages are in the path.
+ * @property {AudioWorkletNode | null} leveler Created the first time automatic level is used.
+ * @property {{ level: boolean, bass: boolean, eq: boolean, night: boolean }} wired Which optional stages are in the path.
  * @property {boolean} rewiring
  * @property {TabMeta} meta
  * @property {Settings} settings
@@ -113,6 +115,7 @@ function getEngine() {
 async function createEngine() {
   const context = new AudioContext({ latencyHint: 'interactive' });
   await context.audioWorklet.addModule('limiter-processor.js');
+  await context.audioWorklet.addModule('leveler-processor.js');
   const limiter = createLimiter(context, (active) => (masterLimiting = active));
   limiter.connect(context.destination);
   return { context, limiter };
@@ -189,7 +192,6 @@ async function capture(tabId, streamId, settings, meta) {
       const current = channels.get(tabId);
       if (current) current.limiting = active;
     });
-    source.connect(gain);
     mixer.connect(balance.input);
     balance.output.connect(limiter);
     balance.output.connect(analyser);
@@ -207,7 +209,8 @@ async function capture(tabId, streamId, settings, meta) {
       bass: null,
       night: null,
       eq: null,
-      wired: { bass: false, eq: false, night: false },
+      leveler: null,
+      wired: { level: false, bass: false, eq: false, night: false },
       rewiring: false,
       meta,
       settings,
@@ -255,16 +258,21 @@ function apply(tabId, settings) {
 
   channel.settings = toSettings(settings);
   channel.eq?.set(channel.settings.eq);
-  const { bass, night, eq } = channel.settings;
+  const { level, bass, night, eq } = channel.settings;
   const { wired } = channel;
-  if (night !== wired.night || bass !== wired.bass || isFlat(eq) === wired.eq) {
+  if (
+    level !== wired.level ||
+    night !== wired.night ||
+    bass !== wired.bass ||
+    isFlat(eq) === wired.eq
+  ) {
     rewire(tabId, channel);
   }
   return true;
 }
 
 /**
- * Switches a channel's path to match its bass, equalizer and night settings: fade out, reconnect,
+ * Switches a channel's path to match its level, bass, equalizer and night settings: fade out, reconnect,
  * fade back in. Toggles that arrive meanwhile are picked up at the end.
  * @param {number} tabId
  * @param {Channel} channel
@@ -284,14 +292,26 @@ function rewire(tabId, channel) {
 }
 
 /**
- * Connects gain -> mixer, through the bass, equalizer and night stages that
- * are on. Stages that are off are left out of the path entirely.
+ * Connects source -> gain -> mixer, through the level, bass, equalizer and
+ * night stages that are on. Stages that are off are left out of the path entirely.
  * @param {Channel} channel
  * @param {Settings} settings
  */
-function wire(channel, { bass, night, eq }) {
+function wire(channel, { level, bass, night, eq }) {
   const { context } = channel.gain;
   const equalize = !isFlat(eq);
+  channel.source.disconnect();
+  channel.leveler?.disconnect();
+  if (level) {
+    channel.leveler ??= new AudioWorkletNode(context, 'sotto-leveler', {
+      outputChannelCount: [2],
+      channelCount: 2,
+      channelCountMode: 'explicit',
+    });
+    channel.source.connect(channel.leveler).connect(channel.gain);
+  } else {
+    channel.source.connect(channel.gain);
+  }
   channel.gain.disconnect();
   channel.bass?.disconnect();
   channel.eq?.output.disconnect();
@@ -317,7 +337,7 @@ function wire(channel, { bass, night, eq }) {
     tail = channel.night.output;
   }
   tail.connect(channel.mixer);
-  channel.wired = { bass, eq: equalize, night };
+  channel.wired = { level, bass, eq: equalize, night };
 }
 
 /** @param {number} tabId */
@@ -327,6 +347,7 @@ function release(tabId) {
   channels.delete(tabId);
 
   channel.source.disconnect();
+  channel.leveler?.disconnect();
   channel.gain.disconnect();
   channel.bass?.disconnect();
   for (const node of channel.eq?.nodes ?? []) node.disconnect();

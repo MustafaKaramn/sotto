@@ -60,7 +60,7 @@
     "message": "Réinitialiser"
   },
   "resetHint": {
-    "message": "Retour aux réglages par défaut : 100 %, stéréo, mode nuit et basses désactivés, balance centrée, égaliseur neutre"
+    "message": "Retour aux réglages par défaut : 100 %, stéréo, mode nuit, basses et niveau auto désactivés, balance centrée, égaliseur neutre"
   },
   "release": {
     "message": "Désactiver"
@@ -110,6 +110,12 @@
   "bassHint": {
     "message": "Renfort des basses : relève les graves pour les haut-parleurs d'ordinateur portable et les petits écouteurs"
   },
+  "level": {
+    "message": "Niveau auto"
+  },
+  "levelHint": {
+    "message": "Niveau automatique : égalise les passages faibles et forts, pour ne plus toucher sans cesse au volume"
+  },
   "presets": {
     "message": "Niveaux de volume rapides"
   },
@@ -145,6 +151,9 @@
   },
   "commandBass": {
     "message": "Activer/désactiver le renfort des basses"
+  },
+  "commandLevel": {
+    "message": "Activer/désactiver le niveau automatique"
   },
   "welcomeTitle": {
     "message": "Sotto est prêt"

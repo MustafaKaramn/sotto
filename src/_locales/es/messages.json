@@ -60,7 +60,7 @@
     "message": "Restablecer"
   },
   "resetHint": {
-    "message": "Volver a los valores predeterminados: 100 %, estéreo, modo noche y graves desactivados, balance centrado, ecualizador plano"
+    "message": "Volver a los valores predeterminados: 100 %, estéreo, modo noche, graves y nivelado desactivados, balance centrado, ecualizador plano"
   },
   "release": {
     "message": "Apagar"
@@ -110,6 +110,12 @@
   "bassHint": {
     "message": "Refuerzo de graves: realza los tonos bajos en altavoces de portátil y auriculares pequeños"
   },
+  "level": {
+    "message": "Nivelar"
+  },
+  "levelHint": {
+    "message": "Nivelado automático: iguala las partes bajas y altas para que no tengas que tocar el volumen todo el rato"
+  },
   "presets": {
     "message": "Niveles de volumen rápidos"
   },
@@ -145,6 +151,9 @@
   },
   "commandBass": {
     "message": "Activar o desactivar refuerzo de graves"
+  },
+  "commandLevel": {
+    "message": "Activar o desactivar el nivelado automático"
   },
   "welcomeTitle": {
     "message": "Sotto está listo"

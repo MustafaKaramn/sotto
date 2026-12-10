@@ -60,7 +60,7 @@
     "message": "Sıfırla"
   },
   "resetHint": {
-    "message": "Varsayılana dön: %100, stereo, gece modu ve bas kapalı, denge ortada, ekolayzer düz"
+    "message": "Varsayılana dön: %100, stereo, gece modu, bas ve oto seviye kapalı, denge ortada, ekolayzer düz"
   },
   "release": {
     "message": "Kapat"
@@ -110,6 +110,12 @@
   "bassHint": {
     "message": "Bas güçlendirme: dizüstü hoparlörleri ve küçük kulaklıklar için kalın sesleri yükseltir"
   },
+  "level": {
+    "message": "Oto seviye"
+  },
+  "levelHint": {
+    "message": "Otomatik seviye: sessiz ve yüksek bölümleri eşitler, sesi sürekli açıp kısmana gerek kalmaz"
+  },
   "presets": {
     "message": "Hızlı ses düzeyleri"
   },
@@ -145,6 +151,9 @@
   },
   "commandBass": {
     "message": "Bas güçlendirmeyi aç/kapat"
+  },
+  "commandLevel": {
+    "message": "Otomatik seviyeyi aç/kapat"
   },
   "welcomeTitle": {
     "message": "Sotto hazır"

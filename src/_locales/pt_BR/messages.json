@@ -60,7 +60,7 @@
     "message": "Redefinir"
   },
   "resetHint": {
-    "message": "Voltar ao padrão: 100%, estéreo, modo noturno e graves desligados, balanço centralizado, equalizador plano"
+    "message": "Voltar ao padrão: 100%, estéreo, modo noturno, graves e nivelamento desligados, balanço centralizado, equalizador plano"
   },
   "release": {
     "message": "Desligar"
@@ -110,6 +110,12 @@
   "bassHint": {
     "message": "Reforço de graves: realça os tons baixos em alto-falantes de notebook e fones pequenos"
   },
+  "level": {
+    "message": "Nivelar"
+  },
+  "levelHint": {
+    "message": "Nivelamento automático: equilibra partes baixas e altas para você não precisar mexer no volume toda hora"
+  },
   "presets": {
     "message": "Níveis de volume rápidos"
   },
@@ -145,6 +151,9 @@
   },
   "commandBass": {
     "message": "Ligar/desligar reforço de graves"
+  },
+  "commandLevel": {
+    "message": "Ligar/desligar nivelamento automático"
   },
   "welcomeTitle": {
     "message": "O Sotto está pronto"

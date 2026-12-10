@@ -50,6 +50,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   mono: false,
   night: false,
   bass: false,
+  level: false,
   balance: Balance.CENTER,
   eq: FLAT,
 });
@@ -65,6 +66,7 @@ export function toSettings(source) {
     mono: source.mono,
     night: source.night,
     bass: source.bass ?? false,
+    level: source.level ?? false,
     balance: source.balance,
     eq: toGains(source.eq),
   };
@@ -77,6 +79,7 @@ export function isDefault(settings) {
     settings.mono === DEFAULT_SETTINGS.mono &&
     settings.night === DEFAULT_SETTINGS.night &&
     settings.bass === DEFAULT_SETTINGS.bass &&
+    (settings.level ?? false) === DEFAULT_SETTINGS.level &&
     settings.balance === DEFAULT_SETTINGS.balance &&
     isFlat(settings.eq ?? FLAT)
   );
@@ -121,6 +124,7 @@ export function clampVolume(volume) {
  * @property {boolean} mono Downmix to a single channel played in both ears.
  * @property {boolean} night Night mode: tame loud effects, bring dialogue forward.
  * @property {boolean} bass Bass boost: lift the low end.
+ * @property {boolean} level Automatic level: keep quiet and loud parts near one loudness.
  * @property {number} balance -100 (left only) .. 0 (centre) .. 100 (right only).
  * @property {readonly number[]} eq Equalizer gains in dB, one per band of `EQ_BANDS`.
  */
